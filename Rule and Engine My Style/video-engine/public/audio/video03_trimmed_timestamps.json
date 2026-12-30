@@ -1,0 +1,2567 @@
+{
+  "source_wav": "C:\\Users\\hazoz\\OneDrive\\Desktop\\Social Media\\Rule and Engine My Style\\video-engine\\public\\audio\\video03_trimmed.wav",
+  "language": "ar",
+  "language_probability": 1.0,
+  "duration": 84.124062,
+  "model": "small",
+  "segments": [
+    {
+      "id": 1,
+      "start": 0.0,
+      "end": 7.84,
+      "text": "او اتنسى الاعياد شريعة في شهاب ده يطلع يقول لك السلعدة ممكن وده",
+      "words": [
+        {
+          "word": " او",
+          "start": 0.0,
+          "end": 0.88,
+          "probability": 0.2924
+        },
+        {
+          "word": " اتنسى",
+          "start": 0.88,
+          "end": 3.18,
+          "probability": 0.6619
+        },
+        {
+          "word": " الاعياد",
+          "start": 3.18,
+          "end": 3.88,
+          "probability": 0.7715
+        },
+        {
+          "word": " شريعة",
+          "start": 3.88,
+          "end": 4.4,
+          "probability": 0.8011
+        },
+        {
+          "word": " في",
+          "start": 4.4,
+          "end": 5.66,
+          "probability": 0.1114
+        },
+        {
+          "word": " شهاب",
+          "start": 5.66,
+          "end": 5.9,
+          "probability": 0.5999
+        },
+        {
+          "word": " ده",
+          "start": 5.9,
+          "end": 6.02,
+          "probability": 0.4834
+        },
+        {
+          "word": " يطلع",
+          "start": 6.02,
+          "end": 6.22,
+          "probability": 0.835
+        },
+        {
+          "word": " يقول",
+          "start": 6.22,
+          "end": 6.38,
+          "probability": 0.8729
+        },
+        {
+          "word": " لك",
+          "start": 6.38,
+          "end": 6.52,
+          "probability": 0.7862
+        },
+        {
+          "word": " السلعدة",
+          "start": 6.52,
+          "end": 6.96,
+          "probability": 0.7178
+        },
+        {
+          "word": " ممكن",
+          "start": 6.96,
+          "end": 7.42,
+          "probability": 0.9636
+        },
+        {
+          "word": " وده",
+          "start": 7.42,
+          "end": 7.84,
+          "probability": 0.5807
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "start": 7.84,
+      "end": 15.7,
+      "text": "بما فيش الكلام ده الاعياد شريعة ودين ولكل قوم عيدا لكل قوم",
+      "words": [
+        {
+          "word": " بما",
+          "start": 7.84,
+          "end": 8.24,
+          "probability": 0.1624
+        },
+        {
+          "word": " فيش",
+          "start": 8.24,
+          "end": 8.58,
+          "probability": 0.8648
+        },
+        {
+          "word": " الكلام",
+          "start": 8.58,
+          "end": 9.04,
+          "probability": 0.6946
+        },
+        {
+          "word": " ده",
+          "start": 9.04,
+          "end": 9.98,
+          "probability": 0.9756
+        },
+        {
+          "word": " الاعياد",
+          "start": 9.98,
+          "end": 10.82,
+          "probability": 0.9308
+        },
+        {
+          "word": " شريعة",
+          "start": 10.82,
+          "end": 11.5,
+          "probability": 0.9792
+        },
+        {
+          "word": " ودين",
+          "start": 11.5,
+          "end": 12.22,
+          "probability": 0.8394
+        },
+        {
+          "word": " ولكل",
+          "start": 12.22,
+          "end": 13.18,
+          "probability": 0.6795
+        },
+        {
+          "word": " قوم",
+          "start": 13.18,
+          "end": 13.58,
+          "probability": 0.9578
+        },
+        {
+          "word": " عيدا",
+          "start": 13.58,
+          "end": 14.2,
+          "probability": 0.9068
+        },
+        {
+          "word": " لكل",
+          "start": 14.2,
+          "end": 15.38,
+          "probability": 0.8057
+        },
+        {
+          "word": " قوم",
+          "start": 15.38,
+          "end": 15.7,
+          "probability": 0.9967
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "start": 15.7,
+      "end": 21.48,
+      "text": "عيدهم وهذا عيدونا اهل الاستمع عندنا شلالفطر والاضحة كثير",
+      "words": [
+        {
+          "word": " عيدهم",
+          "start": 15.7,
+          "end": 16.28,
+          "probability": 0.9654
+        },
+        {
+          "word": " وهذا",
+          "start": 16.28,
+          "end": 17.48,
+          "probability": 0.9348
+        },
+        {
+          "word": " عيدونا",
+          "start": 17.48,
+          "end": 17.9,
+          "probability": 0.8329
+        },
+        {
+          "word": " اهل",
+          "start": 17.9,
+          "end": 18.12,
+          "probability": 0.8716
+        },
+        {
+          "word": " الاستمع",
+          "start": 18.12,
+          "end": 18.54,
+          "probability": 0.4478
+        },
+        {
+          "word": " عندنا",
+          "start": 18.54,
+          "end": 18.7,
+          "probability": 0.336
+        },
+        {
+          "word": " شلالفطر",
+          "start": 18.7,
+          "end": 19.36,
+          "probability": 0.7656
+        },
+        {
+          "word": " والاضحة",
+          "start": 19.36,
+          "end": 20.64,
+          "probability": 0.783
+        },
+        {
+          "word": " كثير",
+          "start": 20.64,
+          "end": 21.48,
+          "probability": 0.9132
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "start": 21.48,
+      "end": 24.06,
+      "text": "من يخوى بيقول لك طبانا ليه صاحب في الشغل بيقول لي مبروك يوم",
+      "words": [
+        {
+          "word": " من",
+          "start": 21.48,
+          "end": 21.6,
+          "probability": 0.9587
+        },
+        {
+          "word": " يخوى",
+          "start": 21.6,
+          "end": 21.86,
+          "probability": 0.456
+        },
+        {
+          "word": " بيقول",
+          "start": 21.86,
+          "end": 22.02,
+          "probability": 0.6942
+        },
+        {
+          "word": " لك",
+          "start": 22.02,
+          "end": 22.16,
+          "probability": 0.807
+        },
+        {
+          "word": " طبانا",
+          "start": 22.16,
+          "end": 22.46,
+          "probability": 0.5349
+        },
+        {
+          "word": " ليه",
+          "start": 22.46,
+          "end": 22.6,
+          "probability": 0.4874
+        },
+        {
+          "word": " صاحب",
+          "start": 22.6,
+          "end": 22.86,
+          "probability": 0.8993
+        },
+        {
+          "word": " في",
+          "start": 22.86,
+          "end": 22.96,
+          "probability": 0.6387
+        },
+        {
+          "word": " الشغل",
+          "start": 22.96,
+          "end": 23.22,
+          "probability": 0.5609
+        },
+        {
+          "word": " بيقول",
+          "start": 23.22,
+          "end": 23.48,
+          "probability": 0.7332
+        },
+        {
+          "word": " لي",
+          "start": 23.48,
+          "end": 23.58,
+          "probability": 0.6711
+        },
+        {
+          "word": " مبروك",
+          "start": 23.58,
+          "end": 23.94,
+          "probability": 0.9315
+        },
+        {
+          "word": " يوم",
+          "start": 23.94,
+          "end": 24.06,
+          "probability": 0.6966
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "start": 24.06,
+      "end": 28.28,
+      "text": "الفطر والتلك كلام ده سأل لفاتت فكريم لما يقول لي كل سنة",
+      "words": [
+        {
+          "word": " الفطر",
+          "start": 24.06,
+          "end": 24.48,
+          "probability": 0.8363
+        },
+        {
+          "word": " والتلك",
+          "start": 24.48,
+          "end": 24.74,
+          "probability": 0.4851
+        },
+        {
+          "word": " كلام",
+          "start": 24.74,
+          "end": 24.94,
+          "probability": 0.7937
+        },
+        {
+          "word": " ده",
+          "start": 24.94,
+          "end": 25.06,
+          "probability": 0.9761
+        },
+        {
+          "word": " سأل",
+          "start": 25.06,
+          "end": 25.26,
+          "probability": 0.522
+        },
+        {
+          "word": " لفاتت",
+          "start": 25.26,
+          "end": 25.76,
+          "probability": 0.7529
+        },
+        {
+          "word": " فكريم",
+          "start": 25.76,
+          "end": 26.94,
+          "probability": 0.691
+        },
+        {
+          "word": " لما",
+          "start": 26.94,
+          "end": 27.42,
+          "probability": 0.6733
+        },
+        {
+          "word": " يقول",
+          "start": 27.42,
+          "end": 27.68,
+          "probability": 0.9867
+        },
+        {
+          "word": " لي",
+          "start": 27.68,
+          "end": 27.82,
+          "probability": 0.9863
+        },
+        {
+          "word": " كل",
+          "start": 27.82,
+          "end": 28.0,
+          "probability": 0.8832
+        },
+        {
+          "word": " سنة",
+          "start": 28.0,
+          "end": 28.28,
+          "probability": 0.7517
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "start": 28.28,
+      "end": 32.44,
+      "text": "طيب يوم الفطر من حق يقول لي لي لاننا نعال حق وهو على الباطر",
+      "words": [
+        {
+          "word": " طيب",
+          "start": 28.28,
+          "end": 28.64,
+          "probability": 0.3752
+        },
+        {
+          "word": " يوم",
+          "start": 28.64,
+          "end": 28.8,
+          "probability": 0.2984
+        },
+        {
+          "word": " الفطر",
+          "start": 28.8,
+          "end": 29.14,
+          "probability": 0.6578
+        },
+        {
+          "word": " من",
+          "start": 29.14,
+          "end": 29.26,
+          "probability": 0.7915
+        },
+        {
+          "word": " حق",
+          "start": 29.26,
+          "end": 29.58,
+          "probability": 0.8479
+        },
+        {
+          "word": " يقول",
+          "start": 29.58,
+          "end": 29.96,
+          "probability": 0.3474
+        },
+        {
+          "word": " لي",
+          "start": 29.96,
+          "end": 30.12,
+          "probability": 0.8666
+        },
+        {
+          "word": " لي",
+          "start": 30.12,
+          "end": 30.3,
+          "probability": 0.7545
+        },
+        {
+          "word": " لاننا",
+          "start": 30.3,
+          "end": 30.64,
+          "probability": 0.3886
+        },
+        {
+          "word": " نعال",
+          "start": 30.64,
+          "end": 30.84,
+          "probability": 0.5352
+        },
+        {
+          "word": " حق",
+          "start": 30.84,
+          "end": 31.16,
+          "probability": 0.8449
+        },
+        {
+          "word": " وهو",
+          "start": 31.16,
+          "end": 31.62,
+          "probability": 0.8933
+        },
+        {
+          "word": " على",
+          "start": 31.62,
+          "end": 31.78,
+          "probability": 0.4018
+        },
+        {
+          "word": " الباطر",
+          "start": 31.78,
+          "end": 32.44,
+          "probability": 0.769
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "start": 32.44,
+      "end": 38.44,
+      "text": "زاك عمله لاننا نعال الحق وهو على الباطر بصحر الله فنازدو اموعتزك",
+      "words": [
+        {
+          "word": " زاك",
+          "start": 32.44,
+          "end": 32.88,
+          "probability": 0.5252
+        },
+        {
+          "word": " عمله",
+          "start": 32.88,
+          "end": 33.9,
+          "probability": 0.4371
+        },
+        {
+          "word": " لاننا",
+          "start": 33.9,
+          "end": 35.18,
+          "probability": 0.9246
+        },
+        {
+          "word": " نعال",
+          "start": 35.18,
+          "end": 35.38,
+          "probability": 0.7931
+        },
+        {
+          "word": " الحق",
+          "start": 35.38,
+          "end": 35.72,
+          "probability": 0.9163
+        },
+        {
+          "word": " وهو",
+          "start": 35.72,
+          "end": 35.9,
+          "probability": 0.9255
+        },
+        {
+          "word": " على",
+          "start": 35.9,
+          "end": 36.08,
+          "probability": 0.988
+        },
+        {
+          "word": " الباطر",
+          "start": 36.08,
+          "end": 36.4,
+          "probability": 0.9933
+        },
+        {
+          "word": " بصحر",
+          "start": 36.4,
+          "end": 36.72,
+          "probability": 0.7887
+        },
+        {
+          "word": " الله",
+          "start": 36.72,
+          "end": 36.92,
+          "probability": 0.4287
+        },
+        {
+          "word": " فنازدو",
+          "start": 36.92,
+          "end": 37.88,
+          "probability": 0.4173
+        },
+        {
+          "word": " اموعتزك",
+          "start": 37.88,
+          "end": 38.44,
+          "probability": 0.4962
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "start": 38.44,
+      "end": 42.28,
+      "text": "اه انت تقول لي لكلام مش قول لك وقول له كده بلطف استنى على",
+      "words": [
+        {
+          "word": " اه",
+          "start": 38.44,
+          "end": 38.72,
+          "probability": 0.3117
+        },
+        {
+          "word": " انت",
+          "start": 38.72,
+          "end": 38.94,
+          "probability": 0.9154
+        },
+        {
+          "word": " تقول",
+          "start": 38.94,
+          "end": 39.24,
+          "probability": 0.8999
+        },
+        {
+          "word": " لي",
+          "start": 39.24,
+          "end": 39.44,
+          "probability": 0.8993
+        },
+        {
+          "word": " لكلام",
+          "start": 39.44,
+          "end": 39.78,
+          "probability": 0.5766
+        },
+        {
+          "word": " مش",
+          "start": 39.78,
+          "end": 39.92,
+          "probability": 0.7717
+        },
+        {
+          "word": " قول",
+          "start": 39.92,
+          "end": 40.06,
+          "probability": 0.5435
+        },
+        {
+          "word": " لك",
+          "start": 40.06,
+          "end": 40.34,
+          "probability": 0.6769
+        },
+        {
+          "word": " وقول",
+          "start": 40.34,
+          "end": 40.98,
+          "probability": 0.6654
+        },
+        {
+          "word": " له",
+          "start": 40.98,
+          "end": 41.1,
+          "probability": 0.6694
+        },
+        {
+          "word": " كده",
+          "start": 41.1,
+          "end": 41.28,
+          "probability": 0.817
+        },
+        {
+          "word": " بلطف",
+          "start": 41.28,
+          "end": 41.72,
+          "probability": 0.8325
+        },
+        {
+          "word": " استنى",
+          "start": 41.72,
+          "end": 42.12,
+          "probability": 0.4212
+        },
+        {
+          "word": " على",
+          "start": 42.12,
+          "end": 42.28,
+          "probability": 0.9552
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "start": 42.28,
+      "end": 46.16,
+      "text": "عقيدة صحيحة انما في الحقيقة بانا اسف جدن مدزعش مني يعني",
+      "words": [
+        {
+          "word": " عقيدة",
+          "start": 42.28,
+          "end": 42.76,
+          "probability": 0.925
+        },
+        {
+          "word": " صحيحة",
+          "start": 42.76,
+          "end": 43.72,
+          "probability": 0.9681
+        },
+        {
+          "word": " انما",
+          "start": 43.72,
+          "end": 44.02,
+          "probability": 0.5672
+        },
+        {
+          "word": " في",
+          "start": 44.02,
+          "end": 44.14,
+          "probability": 0.8521
+        },
+        {
+          "word": " الحقيقة",
+          "start": 44.14,
+          "end": 44.5,
+          "probability": 0.8582
+        },
+        {
+          "word": " بانا",
+          "start": 44.5,
+          "end": 44.74,
+          "probability": 0.6533
+        },
+        {
+          "word": " اسف",
+          "start": 44.74,
+          "end": 44.98,
+          "probability": 0.5372
+        },
+        {
+          "word": " جدن",
+          "start": 44.98,
+          "end": 45.28,
+          "probability": 0.4979
+        },
+        {
+          "word": " مدزعش",
+          "start": 45.28,
+          "end": 45.7,
+          "probability": 0.4849
+        },
+        {
+          "word": " مني",
+          "start": 45.7,
+          "end": 46.0,
+          "probability": 0.6805
+        },
+        {
+          "word": " يعني",
+          "start": 46.0,
+          "end": 46.16,
+          "probability": 0.8785
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "start": 46.16,
+      "end": 53.4,
+      "text": "لمؤخزة انت كافر على عقيدة باطلة عقيدتك باطلة عقيدة",
+      "words": [
+        {
+          "word": " لمؤخزة",
+          "start": 46.16,
+          "end": 46.92,
+          "probability": 0.5714
+        },
+        {
+          "word": " انت",
+          "start": 46.92,
+          "end": 47.24,
+          "probability": 0.9871
+        },
+        {
+          "word": " كافر",
+          "start": 47.24,
+          "end": 48.88,
+          "probability": 0.6714
+        },
+        {
+          "word": " على",
+          "start": 48.88,
+          "end": 50.3,
+          "probability": 0.7991
+        },
+        {
+          "word": " عقيدة",
+          "start": 50.3,
+          "end": 50.82,
+          "probability": 0.9942
+        },
+        {
+          "word": " باطلة",
+          "start": 50.82,
+          "end": 51.3,
+          "probability": 0.8505
+        },
+        {
+          "word": " عقيدتك",
+          "start": 51.3,
+          "end": 52.54,
+          "probability": 0.7722
+        },
+        {
+          "word": " باطلة",
+          "start": 52.54,
+          "end": 53.02,
+          "probability": 0.9822
+        },
+        {
+          "word": " عقيدة",
+          "start": 53.02,
+          "end": 53.4,
+          "probability": 0.9483
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "start": 53.4,
+      "end": 57.16,
+      "text": "باطلة وحنا قولنا الكلام ده قبل كده مش كلام ده مش",
+      "words": [
+        {
+          "word": " باطلة",
+          "start": 53.4,
+          "end": 54.5,
+          "probability": 0.8996
+        },
+        {
+          "word": " وحنا",
+          "start": 54.5,
+          "end": 55.58,
+          "probability": 0.6318
+        },
+        {
+          "word": " قولنا",
+          "start": 55.58,
+          "end": 55.78,
+          "probability": 0.7037
+        },
+        {
+          "word": " الكلام",
+          "start": 55.78,
+          "end": 56.02,
+          "probability": 0.7722
+        },
+        {
+          "word": " ده",
+          "start": 56.02,
+          "end": 56.12,
+          "probability": 0.8423
+        },
+        {
+          "word": " قبل",
+          "start": 56.12,
+          "end": 56.24,
+          "probability": 0.6927
+        },
+        {
+          "word": " كده",
+          "start": 56.24,
+          "end": 56.56,
+          "probability": 0.9168
+        },
+        {
+          "word": " مش",
+          "start": 56.56,
+          "end": 56.7,
+          "probability": 0.9682
+        },
+        {
+          "word": " كلام",
+          "start": 56.7,
+          "end": 56.96,
+          "probability": 0.7719
+        },
+        {
+          "word": " ده",
+          "start": 56.96,
+          "end": 57.08,
+          "probability": 0.9963
+        },
+        {
+          "word": " مش",
+          "start": 57.08,
+          "end": 57.16,
+          "probability": 0.9848
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "start": 57.16,
+      "end": 61.28,
+      "text": "عشان احنا عزيني هجم حد لا لو براءهم الله لبرأناهم قال الله",
+      "words": [
+        {
+          "word": " عشان",
+          "start": 57.16,
+          "end": 57.36,
+          "probability": 0.3358
+        },
+        {
+          "word": " احنا",
+          "start": 57.36,
+          "end": 57.48,
+          "probability": 0.5693
+        },
+        {
+          "word": " عزيني",
+          "start": 57.48,
+          "end": 57.82,
+          "probability": 0.7423
+        },
+        {
+          "word": " هجم",
+          "start": 57.82,
+          "end": 58.02,
+          "probability": 0.8261
+        },
+        {
+          "word": " حد",
+          "start": 58.02,
+          "end": 58.26,
+          "probability": 0.8274
+        },
+        {
+          "word": " لا",
+          "start": 58.26,
+          "end": 58.48,
+          "probability": 0.6893
+        },
+        {
+          "word": " لو",
+          "start": 58.48,
+          "end": 59.3,
+          "probability": 0.0731
+        },
+        {
+          "word": " براءهم",
+          "start": 59.3,
+          "end": 59.84,
+          "probability": 0.8133
+        },
+        {
+          "word": " الله",
+          "start": 59.84,
+          "end": 60.06,
+          "probability": 0.9277
+        },
+        {
+          "word": " لبرأناهم",
+          "start": 60.06,
+          "end": 60.86,
+          "probability": 0.7368
+        },
+        {
+          "word": " قال",
+          "start": 60.86,
+          "end": 61.06,
+          "probability": 0.9835
+        },
+        {
+          "word": " الله",
+          "start": 61.06,
+          "end": 61.28,
+          "probability": 0.9691
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "start": 61.28,
+      "end": 65.0,
+      "text": "عز وجل زاك حبيب لقد كافر الذين قالوا ان الله والمسيح",
+      "words": [
+        {
+          "word": " عز",
+          "start": 61.28,
+          "end": 61.54,
+          "probability": 0.9599
+        },
+        {
+          "word": " وجل",
+          "start": 61.54,
+          "end": 61.72,
+          "probability": 0.461
+        },
+        {
+          "word": " زاك",
+          "start": 61.72,
+          "end": 61.96,
+          "probability": 0.8454
+        },
+        {
+          "word": " حبيب",
+          "start": 61.96,
+          "end": 62.76,
+          "probability": 0.7706
+        },
+        {
+          "word": " لقد",
+          "start": 62.76,
+          "end": 62.96,
+          "probability": 0.7079
+        },
+        {
+          "word": " كافر",
+          "start": 62.96,
+          "end": 63.38,
+          "probability": 0.9615
+        },
+        {
+          "word": " الذين",
+          "start": 63.38,
+          "end": 63.72,
+          "probability": 0.765
+        },
+        {
+          "word": " قالوا",
+          "start": 63.72,
+          "end": 64.1,
+          "probability": 0.9256
+        },
+        {
+          "word": " ان",
+          "start": 64.1,
+          "end": 64.24,
+          "probability": 0.9033
+        },
+        {
+          "word": " الله",
+          "start": 64.24,
+          "end": 64.5,
+          "probability": 0.8731
+        },
+        {
+          "word": " والمسيح",
+          "start": 64.5,
+          "end": 65.0,
+          "probability": 0.9405
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "start": 65.0,
+      "end": 68.74,
+      "text": "والمريم وهذا سبب لله ان يدعى علىه لي ندعى علىه الولد",
+      "words": [
+        {
+          "word": " والمريم",
+          "start": 65.0,
+          "end": 65.4,
+          "probability": 0.6111
+        },
+        {
+          "word": " وهذا",
+          "start": 65.4,
+          "end": 65.64,
+          "probability": 0.8344
+        },
+        {
+          "word": " سبب",
+          "start": 65.64,
+          "end": 66.04,
+          "probability": 0.7189
+        },
+        {
+          "word": " لله",
+          "start": 66.04,
+          "end": 66.62,
+          "probability": 0.8598
+        },
+        {
+          "word": " ان",
+          "start": 66.62,
+          "end": 66.8,
+          "probability": 0.9255
+        },
+        {
+          "word": " يدعى",
+          "start": 66.8,
+          "end": 67.22,
+          "probability": 0.8385
+        },
+        {
+          "word": " علىه",
+          "start": 67.22,
+          "end": 67.44,
+          "probability": 0.5172
+        },
+        {
+          "word": " لي",
+          "start": 67.44,
+          "end": 67.64,
+          "probability": 0.3301
+        },
+        {
+          "word": " ندعى",
+          "start": 67.64,
+          "end": 68.26,
+          "probability": 0.7192
+        },
+        {
+          "word": " علىه",
+          "start": 68.26,
+          "end": 68.44,
+          "probability": 0.7035
+        },
+        {
+          "word": " الولد",
+          "start": 68.44,
+          "end": 68.74,
+          "probability": 0.9442
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "start": 68.74,
+      "end": 74.44,
+      "text": "لازم تتقد بعقيدة اكتب ادائما جزواتك حاضرة وإلا زهب الدين",
+      "words": [
+        {
+          "word": " لازم",
+          "start": 68.74,
+          "end": 69.0,
+          "probability": 0.6326
+        },
+        {
+          "word": " تتقد",
+          "start": 69.0,
+          "end": 69.5,
+          "probability": 0.872
+        },
+        {
+          "word": " بعقيدة",
+          "start": 69.5,
+          "end": 70.9,
+          "probability": 0.6626
+        },
+        {
+          "word": " اكتب",
+          "start": 70.9,
+          "end": 71.1,
+          "probability": 0.881
+        },
+        {
+          "word": " ادائما",
+          "start": 71.1,
+          "end": 71.4,
+          "probability": 0.675
+        },
+        {
+          "word": " جزواتك",
+          "start": 71.4,
+          "end": 72.0,
+          "probability": 0.8153
+        },
+        {
+          "word": " حاضرة",
+          "start": 72.0,
+          "end": 72.52,
+          "probability": 0.9192
+        },
+        {
+          "word": " وإلا",
+          "start": 72.52,
+          "end": 73.66,
+          "probability": 0.7766
+        },
+        {
+          "word": " زهب",
+          "start": 73.66,
+          "end": 74.1,
+          "probability": 0.7224
+        },
+        {
+          "word": " الدين",
+          "start": 74.1,
+          "end": 74.44,
+          "probability": 0.9566
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "start": 74.44,
+      "end": 78.48,
+      "text": "ايو الاخوة هذا زمان وفتا يحتاج المرء فيه الى الاستعصام",
+      "words": [
+        {
+          "word": " ايو",
+          "start": 74.44,
+          "end": 74.62,
+          "probability": 0.7341
+        },
+        {
+          "word": " الاخوة",
+          "start": 74.62,
+          "end": 75.0,
+          "probability": 0.6202
+        },
+        {
+          "word": " هذا",
+          "start": 75.0,
+          "end": 75.18,
+          "probability": 0.91
+        },
+        {
+          "word": " زمان",
+          "start": 75.18,
+          "end": 75.52,
+          "probability": 0.8533
+        },
+        {
+          "word": " وفتا",
+          "start": 75.52,
+          "end": 75.92,
+          "probability": 0.8583
+        },
+        {
+          "word": " يحتاج",
+          "start": 75.92,
+          "end": 76.82,
+          "probability": 0.9009
+        },
+        {
+          "word": " المرء",
+          "start": 76.82,
+          "end": 77.14,
+          "probability": 0.6747
+        },
+        {
+          "word": " فيه",
+          "start": 77.14,
+          "end": 77.42,
+          "probability": 0.9752
+        },
+        {
+          "word": " الى",
+          "start": 77.42,
+          "end": 77.64,
+          "probability": 0.6567
+        },
+        {
+          "word": " الاستعصام",
+          "start": 77.64,
+          "end": 78.48,
+          "probability": 0.9258
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "start": 78.48,
+      "end": 82.72,
+      "text": "بالله عز وجل نزاكم الله خيرا وانا اعتذر عن نسي لبعش",
+      "words": [
+        {
+          "word": " بالله",
+          "start": 78.48,
+          "end": 78.84,
+          "probability": 0.9718
+        },
+        {
+          "word": " عز",
+          "start": 78.84,
+          "end": 79.08,
+          "probability": 0.9431
+        },
+        {
+          "word": " وجل",
+          "start": 79.08,
+          "end": 79.5,
+          "probability": 0.9243
+        },
+        {
+          "word": " نزاكم",
+          "start": 79.5,
+          "end": 80.06,
+          "probability": 0.6975
+        },
+        {
+          "word": " الله",
+          "start": 80.06,
+          "end": 80.24,
+          "probability": 0.9739
+        },
+        {
+          "word": " خيرا",
+          "start": 80.24,
+          "end": 80.68,
+          "probability": 0.8983
+        },
+        {
+          "word": " وانا",
+          "start": 80.68,
+          "end": 81.7,
+          "probability": 0.8237
+        },
+        {
+          "word": " اعتذر",
+          "start": 81.7,
+          "end": 82.08,
+          "probability": 0.8267
+        },
+        {
+          "word": " عن",
+          "start": 82.08,
+          "end": 82.2,
+          "probability": 0.8781
+        },
+        {
+          "word": " نسي",
+          "start": 82.2,
+          "end": 82.48,
+          "probability": 0.6408
+        },
+        {
+          "word": " لبعش",
+          "start": 82.48,
+          "end": 82.72,
+          "probability": 0.5497
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "start": 82.72,
+      "end": 84.0,
+      "text": "انتولنا عليكم النارد ان شاء الله",
+      "words": [
+        {
+          "word": " انتولنا",
+          "start": 82.72,
+          "end": 83.1,
+          "probability": 0.2757
+        },
+        {
+          "word": " عليكم",
+          "start": 83.1,
+          "end": 83.32,
+          "probability": 0.918
+        },
+        {
+          "word": " النارد",
+          "start": 83.32,
+          "end": 83.64,
+          "probability": 0.6083
+        },
+        {
+          "word": " ان",
+          "start": 83.64,
+          "end": 83.72,
+          "probability": 0.8032
+        },
+        {
+          "word": " شاء",
+          "start": 83.72,
+          "end": 83.86,
+          "probability": 0.8494
+        },
+        {
+          "word": " الله",
+          "start": 83.86,
+          "end": 84.0,
+          "probability": 0.9646
+        }
+      ]
+    }
+  ],
+  "words": [
+    {
+      "word": " او",
+      "start": 0.0,
+      "end": 0.88,
+      "probability": 0.2924
+    },
+    {
+      "word": " اتنسى",
+      "start": 0.88,
+      "end": 3.18,
+      "probability": 0.6619
+    },
+    {
+      "word": " الاعياد",
+      "start": 3.18,
+      "end": 3.88,
+      "probability": 0.7715
+    },
+    {
+      "word": " شريعة",
+      "start": 3.88,
+      "end": 4.4,
+      "probability": 0.8011
+    },
+    {
+      "word": " في",
+      "start": 4.4,
+      "end": 5.66,
+      "probability": 0.1114
+    },
+    {
+      "word": " شهاب",
+      "start": 5.66,
+      "end": 5.9,
+      "probability": 0.5999
+    },
+    {
+      "word": " ده",
+      "start": 5.9,
+      "end": 6.02,
+      "probability": 0.4834
+    },
+    {
+      "word": " يطلع",
+      "start": 6.02,
+      "end": 6.22,
+      "probability": 0.835
+    },
+    {
+      "word": " يقول",
+      "start": 6.22,
+      "end": 6.38,
+      "probability": 0.8729
+    },
+    {
+      "word": " لك",
+      "start": 6.38,
+      "end": 6.52,
+      "probability": 0.7862
+    },
+    {
+      "word": " السلعدة",
+      "start": 6.52,
+      "end": 6.96,
+      "probability": 0.7178
+    },
+    {
+      "word": " ممكن",
+      "start": 6.96,
+      "end": 7.42,
+      "probability": 0.9636
+    },
+    {
+      "word": " وده",
+      "start": 7.42,
+      "end": 7.84,
+      "probability": 0.5807
+    },
+    {
+      "word": " بما",
+      "start": 7.84,
+      "end": 8.24,
+      "probability": 0.1624
+    },
+    {
+      "word": " فيش",
+      "start": 8.24,
+      "end": 8.58,
+      "probability": 0.8648
+    },
+    {
+      "word": " الكلام",
+      "start": 8.58,
+      "end": 9.04,
+      "probability": 0.6946
+    },
+    {
+      "word": " ده",
+      "start": 9.04,
+      "end": 9.98,
+      "probability": 0.9756
+    },
+    {
+      "word": " الاعياد",
+      "start": 9.98,
+      "end": 10.82,
+      "probability": 0.9308
+    },
+    {
+      "word": " شريعة",
+      "start": 10.82,
+      "end": 11.5,
+      "probability": 0.9792
+    },
+    {
+      "word": " ودين",
+      "start": 11.5,
+      "end": 12.22,
+      "probability": 0.8394
+    },
+    {
+      "word": " ولكل",
+      "start": 12.22,
+      "end": 13.18,
+      "probability": 0.6795
+    },
+    {
+      "word": " قوم",
+      "start": 13.18,
+      "end": 13.58,
+      "probability": 0.9578
+    },
+    {
+      "word": " عيدا",
+      "start": 13.58,
+      "end": 14.2,
+      "probability": 0.9068
+    },
+    {
+      "word": " لكل",
+      "start": 14.2,
+      "end": 15.38,
+      "probability": 0.8057
+    },
+    {
+      "word": " قوم",
+      "start": 15.38,
+      "end": 15.7,
+      "probability": 0.9967
+    },
+    {
+      "word": " عيدهم",
+      "start": 15.7,
+      "end": 16.28,
+      "probability": 0.9654
+    },
+    {
+      "word": " وهذا",
+      "start": 16.28,
+      "end": 17.48,
+      "probability": 0.9348
+    },
+    {
+      "word": " عيدونا",
+      "start": 17.48,
+      "end": 17.9,
+      "probability": 0.8329
+    },
+    {
+      "word": " اهل",
+      "start": 17.9,
+      "end": 18.12,
+      "probability": 0.8716
+    },
+    {
+      "word": " الاستمع",
+      "start": 18.12,
+      "end": 18.54,
+      "probability": 0.4478
+    },
+    {
+      "word": " عندنا",
+      "start": 18.54,
+      "end": 18.7,
+      "probability": 0.336
+    },
+    {
+      "word": " شلالفطر",
+      "start": 18.7,
+      "end": 19.36,
+      "probability": 0.7656
+    },
+    {
+      "word": " والاضحة",
+      "start": 19.36,
+      "end": 20.64,
+      "probability": 0.783
+    },
+    {
+      "word": " كثير",
+      "start": 20.64,
+      "end": 21.48,
+      "probability": 0.9132
+    },
+    {
+      "word": " من",
+      "start": 21.48,
+      "end": 21.6,
+      "probability": 0.9587
+    },
+    {
+      "word": " يخوى",
+      "start": 21.6,
+      "end": 21.86,
+      "probability": 0.456
+    },
+    {
+      "word": " بيقول",
+      "start": 21.86,
+      "end": 22.02,
+      "probability": 0.6942
+    },
+    {
+      "word": " لك",
+      "start": 22.02,
+      "end": 22.16,
+      "probability": 0.807
+    },
+    {
+      "word": " طبانا",
+      "start": 22.16,
+      "end": 22.46,
+      "probability": 0.5349
+    },
+    {
+      "word": " ليه",
+      "start": 22.46,
+      "end": 22.6,
+      "probability": 0.4874
+    },
+    {
+      "word": " صاحب",
+      "start": 22.6,
+      "end": 22.86,
+      "probability": 0.8993
+    },
+    {
+      "word": " في",
+      "start": 22.86,
+      "end": 22.96,
+      "probability": 0.6387
+    },
+    {
+      "word": " الشغل",
+      "start": 22.96,
+      "end": 23.22,
+      "probability": 0.5609
+    },
+    {
+      "word": " بيقول",
+      "start": 23.22,
+      "end": 23.48,
+      "probability": 0.7332
+    },
+    {
+      "word": " لي",
+      "start": 23.48,
+      "end": 23.58,
+      "probability": 0.6711
+    },
+    {
+      "word": " مبروك",
+      "start": 23.58,
+      "end": 23.94,
+      "probability": 0.9315
+    },
+    {
+      "word": " يوم",
+      "start": 23.94,
+      "end": 24.06,
+      "probability": 0.6966
+    },
+    {
+      "word": " الفطر",
+      "start": 24.06,
+      "end": 24.48,
+      "probability": 0.8363
+    },
+    {
+      "word": " والتلك",
+      "start": 24.48,
+      "end": 24.74,
+      "probability": 0.4851
+    },
+    {
+      "word": " كلام",
+      "start": 24.74,
+      "end": 24.94,
+      "probability": 0.7937
+    },
+    {
+      "word": " ده",
+      "start": 24.94,
+      "end": 25.06,
+      "probability": 0.9761
+    },
+    {
+      "word": " سأل",
+      "start": 25.06,
+      "end": 25.26,
+      "probability": 0.522
+    },
+    {
+      "word": " لفاتت",
+      "start": 25.26,
+      "end": 25.76,
+      "probability": 0.7529
+    },
+    {
+      "word": " فكريم",
+      "start": 25.76,
+      "end": 26.94,
+      "probability": 0.691
+    },
+    {
+      "word": " لما",
+      "start": 26.94,
+      "end": 27.42,
+      "probability": 0.6733
+    },
+    {
+      "word": " يقول",
+      "start": 27.42,
+      "end": 27.68,
+      "probability": 0.9867
+    },
+    {
+      "word": " لي",
+      "start": 27.68,
+      "end": 27.82,
+      "probability": 0.9863
+    },
+    {
+      "word": " كل",
+      "start": 27.82,
+      "end": 28.0,
+      "probability": 0.8832
+    },
+    {
+      "word": " سنة",
+      "start": 28.0,
+      "end": 28.28,
+      "probability": 0.7517
+    },
+    {
+      "word": " طيب",
+      "start": 28.28,
+      "end": 28.64,
+      "probability": 0.3752
+    },
+    {
+      "word": " يوم",
+      "start": 28.64,
+      "end": 28.8,
+      "probability": 0.2984
+    },
+    {
+      "word": " الفطر",
+      "start": 28.8,
+      "end": 29.14,
+      "probability": 0.6578
+    },
+    {
+      "word": " من",
+      "start": 29.14,
+      "end": 29.26,
+      "probability": 0.7915
+    },
+    {
+      "word": " حق",
+      "start": 29.26,
+      "end": 29.58,
+      "probability": 0.8479
+    },
+    {
+      "word": " يقول",
+      "start": 29.58,
+      "end": 29.96,
+      "probability": 0.3474
+    },
+    {
+      "word": " لي",
+      "start": 29.96,
+      "end": 30.12,
+      "probability": 0.8666
+    },
+    {
+      "word": " لي",
+      "start": 30.12,
+      "end": 30.3,
+      "probability": 0.7545
+    },
+    {
+      "word": " لاننا",
+      "start": 30.3,
+      "end": 30.64,
+      "probability": 0.3886
+    },
+    {
+      "word": " نعال",
+      "start": 30.64,
+      "end": 30.84,
+      "probability": 0.5352
+    },
+    {
+      "word": " حق",
+      "start": 30.84,
+      "end": 31.16,
+      "probability": 0.8449
+    },
+    {
+      "word": " وهو",
+      "start": 31.16,
+      "end": 31.62,
+      "probability": 0.8933
+    },
+    {
+      "word": " على",
+      "start": 31.62,
+      "end": 31.78,
+      "probability": 0.4018
+    },
+    {
+      "word": " الباطر",
+      "start": 31.78,
+      "end": 32.44,
+      "probability": 0.769
+    },
+    {
+      "word": " زاك",
+      "start": 32.44,
+      "end": 32.88,
+      "probability": 0.5252
+    },
+    {
+      "word": " عمله",
+      "start": 32.88,
+      "end": 33.9,
+      "probability": 0.4371
+    },
+    {
+      "word": " لاننا",
+      "start": 33.9,
+      "end": 35.18,
+      "probability": 0.9246
+    },
+    {
+      "word": " نعال",
+      "start": 35.18,
+      "end": 35.38,
+      "probability": 0.7931
+    },
+    {
+      "word": " الحق",
+      "start": 35.38,
+      "end": 35.72,
+      "probability": 0.9163
+    },
+    {
+      "word": " وهو",
+      "start": 35.72,
+      "end": 35.9,
+      "probability": 0.9255
+    },
+    {
+      "word": " على",
+      "start": 35.9,
+      "end": 36.08,
+      "probability": 0.988
+    },
+    {
+      "word": " الباطر",
+      "start": 36.08,
+      "end": 36.4,
+      "probability": 0.9933
+    },
+    {
+      "word": " بصحر",
+      "start": 36.4,
+      "end": 36.72,
+      "probability": 0.7887
+    },
+    {
+      "word": " الله",
+      "start": 36.72,
+      "end": 36.92,
+      "probability": 0.4287
+    },
+    {
+      "word": " فنازدو",
+      "start": 36.92,
+      "end": 37.88,
+      "probability": 0.4173
+    },
+    {
+      "word": " اموعتزك",
+      "start": 37.88,
+      "end": 38.44,
+      "probability": 0.4962
+    },
+    {
+      "word": " اه",
+      "start": 38.44,
+      "end": 38.72,
+      "probability": 0.3117
+    },
+    {
+      "word": " انت",
+      "start": 38.72,
+      "end": 38.94,
+      "probability": 0.9154
+    },
+    {
+      "word": " تقول",
+      "start": 38.94,
+      "end": 39.24,
+      "probability": 0.8999
+    },
+    {
+      "word": " لي",
+      "start": 39.24,
+      "end": 39.44,
+      "probability": 0.8993
+    },
+    {
+      "word": " لكلام",
+      "start": 39.44,
+      "end": 39.78,
+      "probability": 0.5766
+    },
+    {
+      "word": " مش",
+      "start": 39.78,
+      "end": 39.92,
+      "probability": 0.7717
+    },
+    {
+      "word": " قول",
+      "start": 39.92,
+      "end": 40.06,
+      "probability": 0.5435
+    },
+    {
+      "word": " لك",
+      "start": 40.06,
+      "end": 40.34,
+      "probability": 0.6769
+    },
+    {
+      "word": " وقول",
+      "start": 40.34,
+      "end": 40.98,
+      "probability": 0.6654
+    },
+    {
+      "word": " له",
+      "start": 40.98,
+      "end": 41.1,
+      "probability": 0.6694
+    },
+    {
+      "word": " كده",
+      "start": 41.1,
+      "end": 41.28,
+      "probability": 0.817
+    },
+    {
+      "word": " بلطف",
+      "start": 41.28,
+      "end": 41.72,
+      "probability": 0.8325
+    },
+    {
+      "word": " استنى",
+      "start": 41.72,
+      "end": 42.12,
+      "probability": 0.4212
+    },
+    {
+      "word": " على",
+      "start": 42.12,
+      "end": 42.28,
+      "probability": 0.9552
+    },
+    {
+      "word": " عقيدة",
+      "start": 42.28,
+      "end": 42.76,
+      "probability": 0.925
+    },
+    {
+      "word": " صحيحة",
+      "start": 42.76,
+      "end": 43.72,
+      "probability": 0.9681
+    },
+    {
+      "word": " انما",
+      "start": 43.72,
+      "end": 44.02,
+      "probability": 0.5672
+    },
+    {
+      "word": " في",
+      "start": 44.02,
+      "end": 44.14,
+      "probability": 0.8521
+    },
+    {
+      "word": " الحقيقة",
+      "start": 44.14,
+      "end": 44.5,
+      "probability": 0.8582
+    },
+    {
+      "word": " بانا",
+      "start": 44.5,
+      "end": 44.74,
+      "probability": 0.6533
+    },
+    {
+      "word": " اسف",
+      "start": 44.74,
+      "end": 44.98,
+      "probability": 0.5372
+    },
+    {
+      "word": " جدن",
+      "start": 44.98,
+      "end": 45.28,
+      "probability": 0.4979
+    },
+    {
+      "word": " مدزعش",
+      "start": 45.28,
+      "end": 45.7,
+      "probability": 0.4849
+    },
+    {
+      "word": " مني",
+      "start": 45.7,
+      "end": 46.0,
+      "probability": 0.6805
+    },
+    {
+      "word": " يعني",
+      "start": 46.0,
+      "end": 46.16,
+      "probability": 0.8785
+    },
+    {
+      "word": " لمؤخزة",
+      "start": 46.16,
+      "end": 46.92,
+      "probability": 0.5714
+    },
+    {
+      "word": " انت",
+      "start": 46.92,
+      "end": 47.24,
+      "probability": 0.9871
+    },
+    {
+      "word": " كافر",
+      "start": 47.24,
+      "end": 48.88,
+      "probability": 0.6714
+    },
+    {
+      "word": " على",
+      "start": 48.88,
+      "end": 50.3,
+      "probability": 0.7991
+    },
+    {
+      "word": " عقيدة",
+      "start": 50.3,
+      "end": 50.82,
+      "probability": 0.9942
+    },
+    {
+      "word": " باطلة",
+      "start": 50.82,
+      "end": 51.3,
+      "probability": 0.8505
+    },
+    {
+      "word": " عقيدتك",
+      "start": 51.3,
+      "end": 52.54,
+      "probability": 0.7722
+    },
+    {
+      "word": " باطلة",
+      "start": 52.54,
+      "end": 53.02,
+      "probability": 0.9822
+    },
+    {
+      "word": " عقيدة",
+      "start": 53.02,
+      "end": 53.4,
+      "probability": 0.9483
+    },
+    {
+      "word": " باطلة",
+      "start": 53.4,
+      "end": 54.5,
+      "probability": 0.8996
+    },
+    {
+      "word": " وحنا",
+      "start": 54.5,
+      "end": 55.58,
+      "probability": 0.6318
+    },
+    {
+      "word": " قولنا",
+      "start": 55.58,
+      "end": 55.78,
+      "probability": 0.7037
+    },
+    {
+      "word": " الكلام",
+      "start": 55.78,
+      "end": 56.02,
+      "probability": 0.7722
+    },
+    {
+      "word": " ده",
+      "start": 56.02,
+      "end": 56.12,
+      "probability": 0.8423
+    },
+    {
+      "word": " قبل",
+      "start": 56.12,
+      "end": 56.24,
+      "probability": 0.6927
+    },
+    {
+      "word": " كده",
+      "start": 56.24,
+      "end": 56.56,
+      "probability": 0.9168
+    },
+    {
+      "word": " مش",
+      "start": 56.56,
+      "end": 56.7,
+      "probability": 0.9682
+    },
+    {
+      "word": " كلام",
+      "start": 56.7,
+      "end": 56.96,
+      "probability": 0.7719
+    },
+    {
+      "word": " ده",
+      "start": 56.96,
+      "end": 57.08,
+      "probability": 0.9963
+    },
+    {
+      "word": " مش",
+      "start": 57.08,
+      "end": 57.16,
+      "probability": 0.9848
+    },
+    {
+      "word": " عشان",
+      "start": 57.16,
+      "end": 57.36,
+      "probability": 0.3358
+    },
+    {
+      "word": " احنا",
+      "start": 57.36,
+      "end": 57.48,
+      "probability": 0.5693
+    },
+    {
+      "word": " عزيني",
+      "start": 57.48,
+      "end": 57.82,
+      "probability": 0.7423
+    },
+    {
+      "word": " هجم",
+      "start": 57.82,
+      "end": 58.02,
+      "probability": 0.8261
+    },
+    {
+      "word": " حد",
+      "start": 58.02,
+      "end": 58.26,
+      "probability": 0.8274
+    },
+    {
+      "word": " لا",
+      "start": 58.26,
+      "end": 58.48,
+      "probability": 0.6893
+    },
+    {
+      "word": " لو",
+      "start": 58.48,
+      "end": 59.3,
+      "probability": 0.0731
+    },
+    {
+      "word": " براءهم",
+      "start": 59.3,
+      "end": 59.84,
+      "probability": 0.8133
+    },
+    {
+      "word": " الله",
+      "start": 59.84,
+      "end": 60.06,
+      "probability": 0.9277
+    },
+    {
+      "word": " لبرأناهم",
+      "start": 60.06,
+      "end": 60.86,
+      "probability": 0.7368
+    },
+    {
+      "word": " قال",
+      "start": 60.86,
+      "end": 61.06,
+      "probability": 0.9835
+    },
+    {
+      "word": " الله",
+      "start": 61.06,
+      "end": 61.28,
+      "probability": 0.9691
+    },
+    {
+      "word": " عز",
+      "start": 61.28,
+      "end": 61.54,
+      "probability": 0.9599
+    },
+    {
+      "word": " وجل",
+      "start": 61.54,
+      "end": 61.72,
+      "probability": 0.461
+    },
+    {
+      "word": " زاك",
+      "start": 61.72,
+      "end": 61.96,
+      "probability": 0.8454
+    },
+    {
+      "word": " حبيب",
+      "start": 61.96,
+      "end": 62.76,
+      "probability": 0.7706
+    },
+    {
+      "word": " لقد",
+      "start": 62.76,
+      "end": 62.96,
+      "probability": 0.7079
+    },
+    {
+      "word": " كافر",
+      "start": 62.96,
+      "end": 63.38,
+      "probability": 0.9615
+    },
+    {
+      "word": " الذين",
+      "start": 63.38,
+      "end": 63.72,
+      "probability": 0.765
+    },
+    {
+      "word": " قالوا",
+      "start": 63.72,
+      "end": 64.1,
+      "probability": 0.9256
+    },
+    {
+      "word": " ان",
+      "start": 64.1,
+      "end": 64.24,
+      "probability": 0.9033
+    },
+    {
+      "word": " الله",
+      "start": 64.24,
+      "end": 64.5,
+      "probability": 0.8731
+    },
+    {
+      "word": " والمسيح",
+      "start": 64.5,
+      "end": 65.0,
+      "probability": 0.9405
+    },
+    {
+      "word": " والمريم",
+      "start": 65.0,
+      "end": 65.4,
+      "probability": 0.6111
+    },
+    {
+      "word": " وهذا",
+      "start": 65.4,
+      "end": 65.64,
+      "probability": 0.8344
+    },
+    {
+      "word": " سبب",
+      "start": 65.64,
+      "end": 66.04,
+      "probability": 0.7189
+    },
+    {
+      "word": " لله",
+      "start": 66.04,
+      "end": 66.62,
+      "probability": 0.8598
+    },
+    {
+      "word": " ان",
+      "start": 66.62,
+      "end": 66.8,
+      "probability": 0.9255
+    },
+    {
+      "word": " يدعى",
+      "start": 66.8,
+      "end": 67.22,
+      "probability": 0.8385
+    },
+    {
+      "word": " علىه",
+      "start": 67.22,
+      "end": 67.44,
+      "probability": 0.5172
+    },
+    {
+      "word": " لي",
+      "start": 67.44,
+      "end": 67.64,
+      "probability": 0.3301
+    },
+    {
+      "word": " ندعى",
+      "start": 67.64,
+      "end": 68.26,
+      "probability": 0.7192
+    },
+    {
+      "word": " علىه",
+      "start": 68.26,
+      "end": 68.44,
+      "probability": 0.7035
+    },
+    {
+      "word": " الولد",
+      "start": 68.44,
+      "end": 68.74,
+      "probability": 0.9442
+    },
+    {
+      "word": " لازم",
+      "start": 68.74,
+      "end": 69.0,
+      "probability": 0.6326
+    },
+    {
+      "word": " تتقد",
+      "start": 69.0,
+      "end": 69.5,
+      "probability": 0.872
+    },
+    {
+      "word": " بعقيدة",
+      "start": 69.5,
+      "end": 70.9,
+      "probability": 0.6626
+    },
+    {
+      "word": " اكتب",
+      "start": 70.9,
+      "end": 71.1,
+      "probability": 0.881
+    },
+    {
+      "word": " ادائما",
+      "start": 71.1,
+      "end": 71.4,
+      "probability": 0.675
+    },
+    {
+      "word": " جزواتك",
+      "start": 71.4,
+      "end": 72.0,
+      "probability": 0.8153
+    },
+    {
+      "word": " حاضرة",
+      "start": 72.0,
+      "end": 72.52,
+      "probability": 0.9192
+    },
+    {
+      "word": " وإلا",
+      "start": 72.52,
+      "end": 73.66,
+      "probability": 0.7766
+    },
+    {
+      "word": " زهب",
+      "start": 73.66,
+      "end": 74.1,
+      "probability": 0.7224
+    },
+    {
+      "word": " الدين",
+      "start": 74.1,
+      "end": 74.44,
+      "probability": 0.9566
+    },
+    {
+      "word": " ايو",
+      "start": 74.44,
+      "end": 74.62,
+      "probability": 0.7341
+    },
+    {
+      "word": " الاخوة",
+      "start": 74.62,
+      "end": 75.0,
+      "probability": 0.6202
+    },
+    {
+      "word": " هذا",
+      "start": 75.0,
+      "end": 75.18,
+      "probability": 0.91
+    },
+    {
+      "word": " زمان",
+      "start": 75.18,
+      "end": 75.52,
+      "probability": 0.8533
+    },
+    {
+      "word": " وفتا",
+      "start": 75.52,
+      "end": 75.92,
+      "probability": 0.8583
+    },
+    {
+      "word": " يحتاج",
+      "start": 75.92,
+      "end": 76.82,
+      "probability": 0.9009
+    },
+    {
+      "word": " المرء",
+      "start": 76.82,
+      "end": 77.14,
+      "probability": 0.6747
+    },
+    {
+      "word": " فيه",
+      "start": 77.14,
+      "end": 77.42,
+      "probability": 0.9752
+    },
+    {
+      "word": " الى",
+      "start": 77.42,
+      "end": 77.64,
+      "probability": 0.6567
+    },
+    {
+      "word": " الاستعصام",
+      "start": 77.64,
+      "end": 78.48,
+      "probability": 0.9258
+    },
+    {
+      "word": " بالله",
+      "start": 78.48,
+      "end": 78.84,
+      "probability": 0.9718
+    },
+    {
+      "word": " عز",
+      "start": 78.84,
+      "end": 79.08,
+      "probability": 0.9431
+    },
+    {
+      "word": " وجل",
+      "start": 79.08,
+      "end": 79.5,
+      "probability": 0.9243
+    },
+    {
+      "word": " نزاكم",
+      "start": 79.5,
+      "end": 80.06,
+      "probability": 0.6975
+    },
+    {
+      "word": " الله",
+      "start": 80.06,
+      "end": 80.24,
+      "probability": 0.9739
+    },
+    {
+      "word": " خيرا",
+      "start": 80.24,
+      "end": 80.68,
+      "probability": 0.8983
+    },
+    {
+      "word": " وانا",
+      "start": 80.68,
+      "end": 81.7,
+      "probability": 0.8237
+    },
+    {
+      "word": " اعتذر",
+      "start": 81.7,
+      "end": 82.08,
+      "probability": 0.8267
+    },
+    {
+      "word": " عن",
+      "start": 82.08,
+      "end": 82.2,
+      "probability": 0.8781
+    },
+    {
+      "word": " نسي",
+      "start": 82.2,
+      "end": 82.48,
+      "probability": 0.6408
+    },
+    {
+      "word": " لبعش",
+      "start": 82.48,
+      "end": 82.72,
+      "probability": 0.5497
+    },
+    {
+      "word": " انتولنا",
+      "start": 82.72,
+      "end": 83.1,
+      "probability": 0.2757
+    },
+    {
+      "word": " عليكم",
+      "start": 83.1,
+      "end": 83.32,
+      "probability": 0.918
+    },
+    {
+      "word": " النارد",
+      "start": 83.32,
+      "end": 83.64,
+      "probability": 0.6083
+    },
+    {
+      "word": " ان",
+      "start": 83.64,
+      "end": 83.72,
+      "probability": 0.8032
+    },
+    {
+      "word": " شاء",
+      "start": 83.72,
+      "end": 83.86,
+      "probability": 0.8494
+    },
+    {
+      "word": " الله",
+      "start": 83.86,
+      "end": 84.0,
+      "probability": 0.9646
+    }
+  ]
+}

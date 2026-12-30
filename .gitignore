@@ -1,0 +1,35 @@
+# Dependencies & caches
+**/node_modules/
+**/cache/
+__pycache__/
+*.pyc
+
+# Rendered outputs & working video folders
+my style videos/
+fares montag/
+
+# Heavy media files
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.mpeg
+*.mp3
+
+# Raw source assets (keep clean PNG cutouts in Assets/shared/ tracked)
+Assets/videos/*/raw_flow/
+Assets/videos/*/real_assets/
+Assets/shared/**/*.jpg
+
+# Generated public copies (recreated by scripts/sync_assets.py)
+Rule and Engine My Style/video-engine/public/assets/
+Rule and Engine My Style/video-engine/public/pro_sfx/
+
+# Local voiceover WAVs (keep *_timestamps.json tracked)
+Rule and Engine My Style/video-engine/public/audio/*.wav
+
+# OS & temporary files
+.DS_Store
+Thumbs.db
+*.log
+*.tmp

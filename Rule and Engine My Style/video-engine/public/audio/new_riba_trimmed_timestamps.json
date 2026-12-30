@@ -1,0 +1,2735 @@
+{
+  "source_wav": "C:\\Users\\hazoz\\OneDrive\\Desktop\\Social Media\\Rule and Engine My Style\\video-engine\\public\\audio\\new_riba_trimmed.wav",
+  "language": "ar",
+  "language_probability": 1.0,
+  "duration": 73.910938,
+  "model": "small",
+  "segments": [
+    {
+      "id": 1,
+      "start": 0.0,
+      "end": 3.52,
+      "text": "الأول حاج عمل الشيطان على شان يزيّن الحرم غير اسمه",
+      "words": [
+        {
+          "word": " الأول",
+          "start": 0.0,
+          "end": 0.14,
+          "probability": 0.4968
+        },
+        {
+          "word": " حاج",
+          "start": 0.14,
+          "end": 0.26,
+          "probability": 0.7652
+        },
+        {
+          "word": " عمل",
+          "start": 0.26,
+          "end": 0.42,
+          "probability": 0.3544
+        },
+        {
+          "word": " الشيطان",
+          "start": 0.42,
+          "end": 0.88,
+          "probability": 0.9285
+        },
+        {
+          "word": " على",
+          "start": 0.88,
+          "end": 1.14,
+          "probability": 0.1944
+        },
+        {
+          "word": " شان",
+          "start": 1.14,
+          "end": 1.36,
+          "probability": 0.586
+        },
+        {
+          "word": " يزيّن",
+          "start": 1.36,
+          "end": 1.84,
+          "probability": 0.7539
+        },
+        {
+          "word": " الحرم",
+          "start": 1.84,
+          "end": 2.34,
+          "probability": 0.7938
+        },
+        {
+          "word": " غير",
+          "start": 2.34,
+          "end": 2.9,
+          "probability": 0.9034
+        },
+        {
+          "word": " اسمه",
+          "start": 2.9,
+          "end": 3.52,
+          "probability": 0.9296
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "start": 3.52,
+      "end": 5.98,
+      "text": "وقبله اسمه لطيف ظريف تحبه نفسه كده",
+      "words": [
+        {
+          "word": " وقبله",
+          "start": 3.52,
+          "end": 3.94,
+          "probability": 0.5947
+        },
+        {
+          "word": " اسمه",
+          "start": 3.94,
+          "end": 4.2,
+          "probability": 0.927
+        },
+        {
+          "word": " لطيف",
+          "start": 4.2,
+          "end": 4.42,
+          "probability": 0.683
+        },
+        {
+          "word": " ظريف",
+          "start": 4.42,
+          "end": 4.86,
+          "probability": 0.7826
+        },
+        {
+          "word": " تحبه",
+          "start": 4.86,
+          "end": 5.3,
+          "probability": 0.7839
+        },
+        {
+          "word": " نفسه",
+          "start": 5.3,
+          "end": 5.64,
+          "probability": 0.6248
+        },
+        {
+          "word": " كده",
+          "start": 5.64,
+          "end": 5.98,
+          "probability": 0.8746
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "start": 5.98,
+      "end": 6.68,
+      "text": "أهول لك حاجين",
+      "words": [
+        {
+          "word": " أهول",
+          "start": 5.98,
+          "end": 6.3,
+          "probability": 0.5407
+        },
+        {
+          "word": " لك",
+          "start": 6.3,
+          "end": 6.46,
+          "probability": 0.8463
+        },
+        {
+          "word": " حاجين",
+          "start": 6.46,
+          "end": 6.68,
+          "probability": 0.7048
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "start": 6.68,
+      "end": 9.1,
+      "text": "لو انت ماشي الشارع فلايت يفتى كبيرة كده",
+      "words": [
+        {
+          "word": " لو",
+          "start": 6.68,
+          "end": 6.8,
+          "probability": 0.1485
+        },
+        {
+          "word": " انت",
+          "start": 6.8,
+          "end": 6.94,
+          "probability": 0.6803
+        },
+        {
+          "word": " ماشي",
+          "start": 6.94,
+          "end": 7.14,
+          "probability": 0.558
+        },
+        {
+          "word": " الشارع",
+          "start": 7.14,
+          "end": 7.5,
+          "probability": 0.8021
+        },
+        {
+          "word": " فلايت",
+          "start": 7.5,
+          "end": 7.92,
+          "probability": 0.7081
+        },
+        {
+          "word": " يفتى",
+          "start": 7.92,
+          "end": 8.2,
+          "probability": 0.582
+        },
+        {
+          "word": " كبيرة",
+          "start": 8.2,
+          "end": 8.46,
+          "probability": 0.7326
+        },
+        {
+          "word": " كده",
+          "start": 8.46,
+          "end": 9.1,
+          "probability": 0.9826
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "start": 9.1,
+      "end": 10.56,
+      "text": "فالشارع مكتوب ايه",
+      "words": [
+        {
+          "word": " فالشارع",
+          "start": 9.1,
+          "end": 9.92,
+          "probability": 0.7763
+        },
+        {
+          "word": " مكتوب",
+          "start": 9.92,
+          "end": 10.22,
+          "probability": 0.883
+        },
+        {
+          "word": " ايه",
+          "start": 10.22,
+          "end": 10.56,
+          "probability": 0.7201
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "start": 10.56,
+      "end": 15.4,
+      "text": "البنك الفلاني نتمايز بقع على قيمة ريبة في السوق المشاركة",
+      "words": [
+        {
+          "word": " البنك",
+          "start": 10.56,
+          "end": 11.0,
+          "probability": 0.665
+        },
+        {
+          "word": " الفلاني",
+          "start": 11.0,
+          "end": 11.5,
+          "probability": 0.8777
+        },
+        {
+          "word": " نتمايز",
+          "start": 11.5,
+          "end": 12.02,
+          "probability": 0.6625
+        },
+        {
+          "word": " بقع",
+          "start": 12.02,
+          "end": 12.36,
+          "probability": 0.5463
+        },
+        {
+          "word": " على",
+          "start": 12.36,
+          "end": 12.66,
+          "probability": 0.9238
+        },
+        {
+          "word": " قيمة",
+          "start": 12.66,
+          "end": 13.3,
+          "probability": 0.9716
+        },
+        {
+          "word": " ريبة",
+          "start": 13.3,
+          "end": 13.6,
+          "probability": 0.7685
+        },
+        {
+          "word": " في",
+          "start": 13.6,
+          "end": 13.86,
+          "probability": 0.8749
+        },
+        {
+          "word": " السوق",
+          "start": 13.86,
+          "end": 14.44,
+          "probability": 0.7619
+        },
+        {
+          "word": " المشاركة",
+          "start": 14.44,
+          "end": 15.4,
+          "probability": 0.5356
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "start": 15.4,
+      "end": 16.26,
+      "text": "اليافطي صادمة",
+      "words": [
+        {
+          "word": " اليافطي",
+          "start": 15.4,
+          "end": 15.9,
+          "probability": 0.4215
+        },
+        {
+          "word": " صادمة",
+          "start": 15.9,
+          "end": 16.26,
+          "probability": 0.7873
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "start": 16.26,
+      "end": 17.34,
+      "text": "متخليش حدي روحي",
+      "words": [
+        {
+          "word": " متخليش",
+          "start": 16.26,
+          "end": 16.74,
+          "probability": 0.718
+        },
+        {
+          "word": " حدي",
+          "start": 16.74,
+          "end": 16.96,
+          "probability": 0.8452
+        },
+        {
+          "word": " روحي",
+          "start": 16.96,
+          "end": 17.34,
+          "probability": 0.763
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "start": 17.34,
+      "end": 19.86,
+      "text": "خلاص إحنا بساطا نسمي ريبة فائدة",
+      "words": [
+        {
+          "word": " خلاص",
+          "start": 17.34,
+          "end": 18.04,
+          "probability": 0.676
+        },
+        {
+          "word": " إحنا",
+          "start": 18.04,
+          "end": 18.36,
+          "probability": 0.6838
+        },
+        {
+          "word": " بساطا",
+          "start": 18.36,
+          "end": 18.94,
+          "probability": 0.7612
+        },
+        {
+          "word": " نسمي",
+          "start": 18.94,
+          "end": 19.28,
+          "probability": 0.7842
+        },
+        {
+          "word": " ريبة",
+          "start": 19.28,
+          "end": 19.48,
+          "probability": 0.7761
+        },
+        {
+          "word": " فائدة",
+          "start": 19.48,
+          "end": 19.86,
+          "probability": 0.9265
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "start": 19.86,
+      "end": 21.86,
+      "text": "وكل متفائدة كل مظريفة",
+      "words": [
+        {
+          "word": " وكل",
+          "start": 19.86,
+          "end": 20.66,
+          "probability": 0.8287
+        },
+        {
+          "word": " متفائدة",
+          "start": 20.66,
+          "end": 21.02,
+          "probability": 0.6451
+        },
+        {
+          "word": " كل",
+          "start": 21.02,
+          "end": 21.3,
+          "probability": 0.5378
+        },
+        {
+          "word": " مظريفة",
+          "start": 21.3,
+          "end": 21.86,
+          "probability": 0.8671
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "start": 21.86,
+      "end": 23.5,
+      "text": "الناس كلها تحبها من ما يحبش استفيد",
+      "words": [
+        {
+          "word": " الناس",
+          "start": 21.86,
+          "end": 22.0,
+          "probability": 0.7242
+        },
+        {
+          "word": " كلها",
+          "start": 22.0,
+          "end": 22.2,
+          "probability": 0.8222
+        },
+        {
+          "word": " تحبها",
+          "start": 22.2,
+          "end": 22.58,
+          "probability": 0.9757
+        },
+        {
+          "word": " من",
+          "start": 22.58,
+          "end": 22.72,
+          "probability": 0.5351
+        },
+        {
+          "word": " ما",
+          "start": 22.72,
+          "end": 22.9,
+          "probability": 0.5569
+        },
+        {
+          "word": " يحبش",
+          "start": 22.9,
+          "end": 23.1,
+          "probability": 0.7964
+        },
+        {
+          "word": " استفيد",
+          "start": 23.1,
+          "end": 23.5,
+          "probability": 0.8568
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "start": 23.5,
+      "end": 24.58,
+      "text": "فالريبة سمي فائدة",
+      "words": [
+        {
+          "word": " فالريبة",
+          "start": 23.5,
+          "end": 24.06,
+          "probability": 0.798
+        },
+        {
+          "word": " سمي",
+          "start": 24.06,
+          "end": 24.28,
+          "probability": 0.5271
+        },
+        {
+          "word": " فائدة",
+          "start": 24.28,
+          "end": 24.58,
+          "probability": 0.8919
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "start": 24.58,
+      "end": 27.36,
+      "text": "ويبقى اليافطة مكتوب عليها نتمايز بقع على نسبة فائدة",
+      "words": [
+        {
+          "word": " ويبقى",
+          "start": 24.58,
+          "end": 25.24,
+          "probability": 0.7248
+        },
+        {
+          "word": " اليافطة",
+          "start": 25.24,
+          "end": 25.56,
+          "probability": 0.4612
+        },
+        {
+          "word": " مكتوب",
+          "start": 25.56,
+          "end": 25.72,
+          "probability": 0.7864
+        },
+        {
+          "word": " عليها",
+          "start": 25.72,
+          "end": 26.04,
+          "probability": 0.9418
+        },
+        {
+          "word": " نتمايز",
+          "start": 26.04,
+          "end": 26.5,
+          "probability": 0.4558
+        },
+        {
+          "word": " بقع",
+          "start": 26.5,
+          "end": 26.66,
+          "probability": 0.301
+        },
+        {
+          "word": " على",
+          "start": 26.66,
+          "end": 26.74,
+          "probability": 0.0843
+        },
+        {
+          "word": " نسبة",
+          "start": 26.74,
+          "end": 27.02,
+          "probability": 0.6983
+        },
+        {
+          "word": " فائدة",
+          "start": 27.02,
+          "end": 27.36,
+          "probability": 0.5865
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "start": 27.36,
+      "end": 28.72,
+      "text": "هو مين سمة فائدة",
+      "words": [
+        {
+          "word": " هو",
+          "start": 27.36,
+          "end": 27.88,
+          "probability": 0.7874
+        },
+        {
+          "word": " مين",
+          "start": 27.88,
+          "end": 28.1,
+          "probability": 0.6364
+        },
+        {
+          "word": " سمة",
+          "start": 28.1,
+          "end": 28.4,
+          "probability": 0.3913
+        },
+        {
+          "word": " فائدة",
+          "start": 28.4,
+          "end": 28.72,
+          "probability": 0.9563
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "start": 28.72,
+      "end": 30.52,
+      "text": "هو يعني إنت المضاير اسمه حاجة",
+      "words": [
+        {
+          "word": " هو",
+          "start": 28.72,
+          "end": 29.1,
+          "probability": 0.4365
+        },
+        {
+          "word": " يعني",
+          "start": 29.1,
+          "end": 29.32,
+          "probability": 0.8523
+        },
+        {
+          "word": " إنت",
+          "start": 29.32,
+          "end": 29.46,
+          "probability": 0.1456
+        },
+        {
+          "word": " المضاير",
+          "start": 29.46,
+          "end": 29.84,
+          "probability": 0.614
+        },
+        {
+          "word": " اسمه",
+          "start": 29.84,
+          "end": 30.14,
+          "probability": 0.7066
+        },
+        {
+          "word": " حاجة",
+          "start": 30.14,
+          "end": 30.52,
+          "probability": 0.9583
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "start": 30.52,
+      "end": 31.84,
+      "text": "المسم مضاير أبدا",
+      "words": [
+        {
+          "word": " المسم",
+          "start": 30.52,
+          "end": 30.96,
+          "probability": 0.5075
+        },
+        {
+          "word": " مضاير",
+          "start": 30.96,
+          "end": 31.38,
+          "probability": 0.8712
+        },
+        {
+          "word": " أبدا",
+          "start": 31.38,
+          "end": 31.84,
+          "probability": 0.7425
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "start": 31.84,
+      "end": 35.52,
+      "text": "من الخطأات سمي التبرق والسفور حرية",
+      "words": [
+        {
+          "word": " من",
+          "start": 31.84,
+          "end": 32.22,
+          "probability": 0.7674
+        },
+        {
+          "word": " الخطأات",
+          "start": 32.22,
+          "end": 32.92,
+          "probability": 0.6735
+        },
+        {
+          "word": " سمي",
+          "start": 32.92,
+          "end": 33.64,
+          "probability": 0.6888
+        },
+        {
+          "word": " التبرق",
+          "start": 33.64,
+          "end": 34.4,
+          "probability": 0.58
+        },
+        {
+          "word": " والسفور",
+          "start": 34.4,
+          "end": 34.9,
+          "probability": 0.9034
+        },
+        {
+          "word": " حرية",
+          "start": 34.9,
+          "end": 35.52,
+          "probability": 0.6853
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "start": 35.52,
+      "end": 37.3,
+      "text": "سمي تقدم",
+      "words": [
+        {
+          "word": " سمي",
+          "start": 35.52,
+          "end": 36.32,
+          "probability": 0.9448
+        },
+        {
+          "word": " تقدم",
+          "start": 36.32,
+          "end": 37.3,
+          "probability": 0.9759
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "start": 37.3,
+      "end": 39.38,
+      "text": "واللاتين عكس كده متخلف رجعية",
+      "words": [
+        {
+          "word": " واللاتين",
+          "start": 37.3,
+          "end": 37.82,
+          "probability": 0.3494
+        },
+        {
+          "word": " عكس",
+          "start": 37.82,
+          "end": 37.96,
+          "probability": 0.6294
+        },
+        {
+          "word": " كده",
+          "start": 37.96,
+          "end": 38.14,
+          "probability": 0.473
+        },
+        {
+          "word": " متخلف",
+          "start": 38.14,
+          "end": 38.56,
+          "probability": 0.8286
+        },
+        {
+          "word": " رجعية",
+          "start": 38.56,
+          "end": 39.38,
+          "probability": 0.8259
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "start": 39.38,
+      "end": 41.04,
+      "text": "طبوا مين سمت تقدم",
+      "words": [
+        {
+          "word": " طبوا",
+          "start": 39.38,
+          "end": 39.98,
+          "probability": 0.5289
+        },
+        {
+          "word": " مين",
+          "start": 39.98,
+          "end": 40.18,
+          "probability": 0.9224
+        },
+        {
+          "word": " سمت",
+          "start": 40.18,
+          "end": 40.5,
+          "probability": 0.6944
+        },
+        {
+          "word": " تقدم",
+          "start": 40.5,
+          "end": 41.04,
+          "probability": 0.9717
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "start": 41.04,
+      "end": 42.12,
+      "text": "ومن سمدة",
+      "words": [
+        {
+          "word": " ومن",
+          "start": 41.04,
+          "end": 41.48,
+          "probability": 0.2589
+        },
+        {
+          "word": " سمدة",
+          "start": 41.48,
+          "end": 42.12,
+          "probability": 0.6671
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "start": 42.12,
+      "end": 43.16,
+      "text": "وقيس على ده",
+      "words": [
+        {
+          "word": " وقيس",
+          "start": 42.12,
+          "end": 42.74,
+          "probability": 0.5477
+        },
+        {
+          "word": " على",
+          "start": 42.74,
+          "end": 42.88,
+          "probability": 0.8143
+        },
+        {
+          "word": " ده",
+          "start": 42.88,
+          "end": 43.16,
+          "probability": 0.916
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "start": 43.16,
+      "end": 45.52,
+      "text": "الرشوة يعني لدينا في مصري يسموها اكرمية",
+      "words": [
+        {
+          "word": " الرشوة",
+          "start": 43.16,
+          "end": 43.8,
+          "probability": 0.6902
+        },
+        {
+          "word": " يعني",
+          "start": 43.8,
+          "end": 44.02,
+          "probability": 0.9603
+        },
+        {
+          "word": " لدينا",
+          "start": 44.02,
+          "end": 44.3,
+          "probability": 0.7274
+        },
+        {
+          "word": " في",
+          "start": 44.3,
+          "end": 44.4,
+          "probability": 0.951
+        },
+        {
+          "word": " مصري",
+          "start": 44.4,
+          "end": 44.72,
+          "probability": 0.9546
+        },
+        {
+          "word": " يسموها",
+          "start": 44.72,
+          "end": 45.1,
+          "probability": 0.7808
+        },
+        {
+          "word": " اكرمية",
+          "start": 45.1,
+          "end": 45.52,
+          "probability": 0.6946
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "start": 45.52,
+      "end": 46.94,
+      "text": "يسموها الشي بتاعي",
+      "words": [
+        {
+          "word": " يسموها",
+          "start": 45.52,
+          "end": 46.26,
+          "probability": 0.9639
+        },
+        {
+          "word": " الشي",
+          "start": 46.26,
+          "end": 46.48,
+          "probability": 0.7466
+        },
+        {
+          "word": " بتاعي",
+          "start": 46.48,
+          "end": 46.94,
+          "probability": 0.8285
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "start": 46.94,
+      "end": 47.82,
+      "text": "الديني الشي بتاعي",
+      "words": [
+        {
+          "word": " الديني",
+          "start": 46.94,
+          "end": 47.26,
+          "probability": 0.7172
+        },
+        {
+          "word": " الشي",
+          "start": 47.26,
+          "end": 47.44,
+          "probability": 0.9521
+        },
+        {
+          "word": " بتاعي",
+          "start": 47.44,
+          "end": 47.82,
+          "probability": 0.9915
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "start": 47.82,
+      "end": 50.32,
+      "text": "بس كلمة اكرمية شوف اسمه كويس يعني",
+      "words": [
+        {
+          "word": " بس",
+          "start": 47.82,
+          "end": 48.12,
+          "probability": 0.9586
+        },
+        {
+          "word": " كلمة",
+          "start": 48.12,
+          "end": 48.38,
+          "probability": 0.893
+        },
+        {
+          "word": " اكرمية",
+          "start": 48.38,
+          "end": 48.9,
+          "probability": 0.9811
+        },
+        {
+          "word": " شوف",
+          "start": 48.9,
+          "end": 49.14,
+          "probability": 0.8434
+        },
+        {
+          "word": " اسمه",
+          "start": 49.14,
+          "end": 49.82,
+          "probability": 0.7398
+        },
+        {
+          "word": " كويس",
+          "start": 49.82,
+          "end": 50.14,
+          "probability": 0.8705
+        },
+        {
+          "word": " يعني",
+          "start": 50.14,
+          "end": 50.32,
+          "probability": 0.9859
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "start": 50.32,
+      "end": 51.36,
+      "text": "اكرمني",
+      "words": [
+        {
+          "word": " اكرمني",
+          "start": 50.32,
+          "end": 51.36,
+          "probability": 0.769
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "start": 51.36,
+      "end": 52.7,
+      "text": "في فلسة الرشوة",
+      "words": [
+        {
+          "word": " في",
+          "start": 51.36,
+          "end": 51.52,
+          "probability": 0.1057
+        },
+        {
+          "word": " فلسة",
+          "start": 51.52,
+          "end": 51.78,
+          "probability": 0.2789
+        },
+        {
+          "word": " الرشوة",
+          "start": 51.78,
+          "end": 52.7,
+          "probability": 0.3569
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "start": 52.7,
+      "end": 53.56,
+      "text": "فده اول حاجة",
+      "words": [
+        {
+          "word": " فده",
+          "start": 52.7,
+          "end": 52.92,
+          "probability": 0.3626
+        },
+        {
+          "word": " اول",
+          "start": 52.92,
+          "end": 53.06,
+          "probability": 0.6393
+        },
+        {
+          "word": " حاجة",
+          "start": 53.06,
+          "end": 53.56,
+          "probability": 0.9156
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "start": 53.56,
+      "end": 54.52,
+      "text": "يكتد يعملها الشطن",
+      "words": [
+        {
+          "word": " يكتد",
+          "start": 53.56,
+          "end": 53.88,
+          "probability": 0.5273
+        },
+        {
+          "word": " يعملها",
+          "start": 53.88,
+          "end": 54.2,
+          "probability": 0.7886
+        },
+        {
+          "word": " الشطن",
+          "start": 54.2,
+          "end": 54.52,
+          "probability": 0.8048
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "start": 54.52,
+      "end": 56.26,
+      "text": "وده اول حاجة لازمنا نتبهلها",
+      "words": [
+        {
+          "word": " وده",
+          "start": 54.52,
+          "end": 54.82,
+          "probability": 0.8307
+        },
+        {
+          "word": " اول",
+          "start": 54.82,
+          "end": 55.02,
+          "probability": 0.9927
+        },
+        {
+          "word": " حاجة",
+          "start": 55.02,
+          "end": 55.28,
+          "probability": 0.9889
+        },
+        {
+          "word": " لازمنا",
+          "start": 55.28,
+          "end": 55.48,
+          "probability": 0.5245
+        },
+        {
+          "word": " نتبهلها",
+          "start": 55.48,
+          "end": 56.26,
+          "probability": 0.672
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "start": 56.26,
+      "end": 58.26,
+      "text": "اما نجي نحكم على حاجة ما نحكمش على الاسم",
+      "words": [
+        {
+          "word": " اما",
+          "start": 56.26,
+          "end": 56.48,
+          "probability": 0.6086
+        },
+        {
+          "word": " نجي",
+          "start": 56.48,
+          "end": 56.68,
+          "probability": 0.5063
+        },
+        {
+          "word": " نحكم",
+          "start": 56.68,
+          "end": 56.88,
+          "probability": 0.9645
+        },
+        {
+          "word": " على",
+          "start": 56.88,
+          "end": 57.02,
+          "probability": 0.6396
+        },
+        {
+          "word": " حاجة",
+          "start": 57.02,
+          "end": 57.22,
+          "probability": 0.9017
+        },
+        {
+          "word": " ما",
+          "start": 57.22,
+          "end": 57.28,
+          "probability": 0.7481
+        },
+        {
+          "word": " نحكمش",
+          "start": 57.28,
+          "end": 57.56,
+          "probability": 0.9538
+        },
+        {
+          "word": " على",
+          "start": 57.56,
+          "end": 57.68,
+          "probability": 0.8383
+        },
+        {
+          "word": " الاسم",
+          "start": 57.68,
+          "end": 58.26,
+          "probability": 0.7083
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "start": 58.26,
+      "end": 59.48,
+      "text": "نحكم على المسما",
+      "words": [
+        {
+          "word": " نحكم",
+          "start": 58.26,
+          "end": 58.84,
+          "probability": 0.9521
+        },
+        {
+          "word": " على",
+          "start": 58.84,
+          "end": 59.06,
+          "probability": 0.9729
+        },
+        {
+          "word": " المسما",
+          "start": 59.06,
+          "end": 59.48,
+          "probability": 0.5636
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "start": 59.48,
+      "end": 61.26,
+      "text": "اشرح لي اللي انت بتاعي",
+      "words": [
+        {
+          "word": " اشرح",
+          "start": 59.48,
+          "end": 60.06,
+          "probability": 0.7625
+        },
+        {
+          "word": " لي",
+          "start": 60.06,
+          "end": 60.38,
+          "probability": 0.9437
+        },
+        {
+          "word": " اللي",
+          "start": 60.38,
+          "end": 60.72,
+          "probability": 0.7787
+        },
+        {
+          "word": " انت",
+          "start": 60.72,
+          "end": 60.8,
+          "probability": 0.5959
+        },
+        {
+          "word": " بتاعي",
+          "start": 60.8,
+          "end": 61.26,
+          "probability": 0.4263
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "start": 61.26,
+      "end": 62.98,
+      "text": "بصناها سلفك بس بفائدة",
+      "words": [
+        {
+          "word": " بصناها",
+          "start": 61.26,
+          "end": 62.0,
+          "probability": 0.5895
+        },
+        {
+          "word": " سلفك",
+          "start": 62.0,
+          "end": 62.42,
+          "probability": 0.7412
+        },
+        {
+          "word": " بس",
+          "start": 62.42,
+          "end": 62.58,
+          "probability": 0.9552
+        },
+        {
+          "word": " بفائدة",
+          "start": 62.58,
+          "end": 62.98,
+          "probability": 0.5553
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "start": 62.98,
+      "end": 64.2,
+      "text": "مش مهم يمشان يختلف الاسم",
+      "words": [
+        {
+          "word": " مش",
+          "start": 62.98,
+          "end": 63.2,
+          "probability": 0.8508
+        },
+        {
+          "word": " مهم",
+          "start": 63.2,
+          "end": 63.4,
+          "probability": 0.982
+        },
+        {
+          "word": " يمشان",
+          "start": 63.4,
+          "end": 63.68,
+          "probability": 0.6482
+        },
+        {
+          "word": " يختلف",
+          "start": 63.68,
+          "end": 63.9,
+          "probability": 0.8288
+        },
+        {
+          "word": " الاسم",
+          "start": 63.9,
+          "end": 64.2,
+          "probability": 0.9076
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "start": 64.2,
+      "end": 64.7,
+      "text": "اشرح لي",
+      "words": [
+        {
+          "word": " اشرح",
+          "start": 64.2,
+          "end": 64.54,
+          "probability": 0.9654
+        },
+        {
+          "word": " لي",
+          "start": 64.54,
+          "end": 64.7,
+          "probability": 0.987
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "start": 64.7,
+      "end": 66.26,
+      "text": "يعني هي هتسلفني بفائدة",
+      "words": [
+        {
+          "word": " يعني",
+          "start": 64.7,
+          "end": 65.44,
+          "probability": 0.9246
+        },
+        {
+          "word": " هي",
+          "start": 65.44,
+          "end": 65.54,
+          "probability": 0.5411
+        },
+        {
+          "word": " هتسلفني",
+          "start": 65.54,
+          "end": 65.94,
+          "probability": 0.6741
+        },
+        {
+          "word": " بفائدة",
+          "start": 65.94,
+          "end": 66.26,
+          "probability": 0.873
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "start": 66.26,
+      "end": 68.06,
+      "text": "يعني ما المقابل الزمان نريبة",
+      "words": [
+        {
+          "word": " يعني",
+          "start": 66.26,
+          "end": 66.78,
+          "probability": 0.9896
+        },
+        {
+          "word": " ما",
+          "start": 66.78,
+          "end": 66.98,
+          "probability": 0.781
+        },
+        {
+          "word": " المقابل",
+          "start": 66.98,
+          "end": 67.46,
+          "probability": 0.9809
+        },
+        {
+          "word": " الزمان",
+          "start": 67.46,
+          "end": 67.74,
+          "probability": 0.7251
+        },
+        {
+          "word": " نريبة",
+          "start": 67.74,
+          "end": 68.06,
+          "probability": 0.7647
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "start": 68.06,
+      "end": 69.56,
+      "text": "بس اقفل الملفوه",
+      "words": [
+        {
+          "word": " بس",
+          "start": 68.06,
+          "end": 68.46,
+          "probability": 0.4516
+        },
+        {
+          "word": " اقفل",
+          "start": 68.46,
+          "end": 69.0,
+          "probability": 0.5593
+        },
+        {
+          "word": " الملفوه",
+          "start": 69.0,
+          "end": 69.56,
+          "probability": 0.5327
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "start": 69.56,
+      "end": 70.28,
+      "text": "سمي بقى فائدة",
+      "words": [
+        {
+          "word": " سمي",
+          "start": 69.56,
+          "end": 69.86,
+          "probability": 0.6442
+        },
+        {
+          "word": " بقى",
+          "start": 69.86,
+          "end": 70.0,
+          "probability": 0.7011
+        },
+        {
+          "word": " فائدة",
+          "start": 70.0,
+          "end": 70.28,
+          "probability": 0.738
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "start": 70.28,
+      "end": 71.42,
+      "text": "سمي بابة غنوب",
+      "words": [
+        {
+          "word": " سمي",
+          "start": 70.28,
+          "end": 70.74,
+          "probability": 0.9629
+        },
+        {
+          "word": " بابة",
+          "start": 70.74,
+          "end": 71.02,
+          "probability": 0.5205
+        },
+        {
+          "word": " غنوب",
+          "start": 71.02,
+          "end": 71.42,
+          "probability": 0.7693
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "start": 71.42,
+      "end": 72.34,
+      "text": "سمي زينات سمي",
+      "words": [
+        {
+          "word": " سمي",
+          "start": 71.42,
+          "end": 71.76,
+          "probability": 0.9687
+        },
+        {
+          "word": " زينات",
+          "start": 71.76,
+          "end": 72.02,
+          "probability": 0.7143
+        },
+        {
+          "word": " سمي",
+          "start": 72.02,
+          "end": 72.34,
+          "probability": 0.9699
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "start": 72.34,
+      "end": 72.66,
+      "text": "يعني",
+      "words": [
+        {
+          "word": " يعني",
+          "start": 72.34,
+          "end": 72.66,
+          "probability": 0.9701
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "start": 72.66,
+      "end": 73.88,
+      "text": "سمي لتسمي",
+      "words": [
+        {
+          "word": " سمي",
+          "start": 72.66,
+          "end": 73.52,
+          "probability": 0.314
+        },
+        {
+          "word": " لتسمي",
+          "start": 73.52,
+          "end": 73.88,
+          "probability": 0.6318
+        }
+      ]
+    }
+  ],
+  "words": [
+    {
+      "word": " الأول",
+      "start": 0.0,
+      "end": 0.14,
+      "probability": 0.4968
+    },
+    {
+      "word": " حاج",
+      "start": 0.14,
+      "end": 0.26,
+      "probability": 0.7652
+    },
+    {
+      "word": " عمل",
+      "start": 0.26,
+      "end": 0.42,
+      "probability": 0.3544
+    },
+    {
+      "word": " الشيطان",
+      "start": 0.42,
+      "end": 0.88,
+      "probability": 0.9285
+    },
+    {
+      "word": " على",
+      "start": 0.88,
+      "end": 1.14,
+      "probability": 0.1944
+    },
+    {
+      "word": " شان",
+      "start": 1.14,
+      "end": 1.36,
+      "probability": 0.586
+    },
+    {
+      "word": " يزيّن",
+      "start": 1.36,
+      "end": 1.84,
+      "probability": 0.7539
+    },
+    {
+      "word": " الحرم",
+      "start": 1.84,
+      "end": 2.34,
+      "probability": 0.7938
+    },
+    {
+      "word": " غير",
+      "start": 2.34,
+      "end": 2.9,
+      "probability": 0.9034
+    },
+    {
+      "word": " اسمه",
+      "start": 2.9,
+      "end": 3.52,
+      "probability": 0.9296
+    },
+    {
+      "word": " وقبله",
+      "start": 3.52,
+      "end": 3.94,
+      "probability": 0.5947
+    },
+    {
+      "word": " اسمه",
+      "start": 3.94,
+      "end": 4.2,
+      "probability": 0.927
+    },
+    {
+      "word": " لطيف",
+      "start": 4.2,
+      "end": 4.42,
+      "probability": 0.683
+    },
+    {
+      "word": " ظريف",
+      "start": 4.42,
+      "end": 4.86,
+      "probability": 0.7826
+    },
+    {
+      "word": " تحبه",
+      "start": 4.86,
+      "end": 5.3,
+      "probability": 0.7839
+    },
+    {
+      "word": " نفسه",
+      "start": 5.3,
+      "end": 5.64,
+      "probability": 0.6248
+    },
+    {
+      "word": " كده",
+      "start": 5.64,
+      "end": 5.98,
+      "probability": 0.8746
+    },
+    {
+      "word": " أهول",
+      "start": 5.98,
+      "end": 6.3,
+      "probability": 0.5407
+    },
+    {
+      "word": " لك",
+      "start": 6.3,
+      "end": 6.46,
+      "probability": 0.8463
+    },
+    {
+      "word": " حاجين",
+      "start": 6.46,
+      "end": 6.68,
+      "probability": 0.7048
+    },
+    {
+      "word": " لو",
+      "start": 6.68,
+      "end": 6.8,
+      "probability": 0.1485
+    },
+    {
+      "word": " انت",
+      "start": 6.8,
+      "end": 6.94,
+      "probability": 0.6803
+    },
+    {
+      "word": " ماشي",
+      "start": 6.94,
+      "end": 7.14,
+      "probability": 0.558
+    },
+    {
+      "word": " الشارع",
+      "start": 7.14,
+      "end": 7.5,
+      "probability": 0.8021
+    },
+    {
+      "word": " فلايت",
+      "start": 7.5,
+      "end": 7.92,
+      "probability": 0.7081
+    },
+    {
+      "word": " يفتى",
+      "start": 7.92,
+      "end": 8.2,
+      "probability": 0.582
+    },
+    {
+      "word": " كبيرة",
+      "start": 8.2,
+      "end": 8.46,
+      "probability": 0.7326
+    },
+    {
+      "word": " كده",
+      "start": 8.46,
+      "end": 9.1,
+      "probability": 0.9826
+    },
+    {
+      "word": " فالشارع",
+      "start": 9.1,
+      "end": 9.92,
+      "probability": 0.7763
+    },
+    {
+      "word": " مكتوب",
+      "start": 9.92,
+      "end": 10.22,
+      "probability": 0.883
+    },
+    {
+      "word": " ايه",
+      "start": 10.22,
+      "end": 10.56,
+      "probability": 0.7201
+    },
+    {
+      "word": " البنك",
+      "start": 10.56,
+      "end": 11.0,
+      "probability": 0.665
+    },
+    {
+      "word": " الفلاني",
+      "start": 11.0,
+      "end": 11.5,
+      "probability": 0.8777
+    },
+    {
+      "word": " نتمايز",
+      "start": 11.5,
+      "end": 12.02,
+      "probability": 0.6625
+    },
+    {
+      "word": " بقع",
+      "start": 12.02,
+      "end": 12.36,
+      "probability": 0.5463
+    },
+    {
+      "word": " على",
+      "start": 12.36,
+      "end": 12.66,
+      "probability": 0.9238
+    },
+    {
+      "word": " قيمة",
+      "start": 12.66,
+      "end": 13.3,
+      "probability": 0.9716
+    },
+    {
+      "word": " ريبة",
+      "start": 13.3,
+      "end": 13.6,
+      "probability": 0.7685
+    },
+    {
+      "word": " في",
+      "start": 13.6,
+      "end": 13.86,
+      "probability": 0.8749
+    },
+    {
+      "word": " السوق",
+      "start": 13.86,
+      "end": 14.44,
+      "probability": 0.7619
+    },
+    {
+      "word": " المشاركة",
+      "start": 14.44,
+      "end": 15.4,
+      "probability": 0.5356
+    },
+    {
+      "word": " اليافطي",
+      "start": 15.4,
+      "end": 15.9,
+      "probability": 0.4215
+    },
+    {
+      "word": " صادمة",
+      "start": 15.9,
+      "end": 16.26,
+      "probability": 0.7873
+    },
+    {
+      "word": " متخليش",
+      "start": 16.26,
+      "end": 16.74,
+      "probability": 0.718
+    },
+    {
+      "word": " حدي",
+      "start": 16.74,
+      "end": 16.96,
+      "probability": 0.8452
+    },
+    {
+      "word": " روحي",
+      "start": 16.96,
+      "end": 17.34,
+      "probability": 0.763
+    },
+    {
+      "word": " خلاص",
+      "start": 17.34,
+      "end": 18.04,
+      "probability": 0.676
+    },
+    {
+      "word": " إحنا",
+      "start": 18.04,
+      "end": 18.36,
+      "probability": 0.6838
+    },
+    {
+      "word": " بساطا",
+      "start": 18.36,
+      "end": 18.94,
+      "probability": 0.7612
+    },
+    {
+      "word": " نسمي",
+      "start": 18.94,
+      "end": 19.28,
+      "probability": 0.7842
+    },
+    {
+      "word": " ريبة",
+      "start": 19.28,
+      "end": 19.48,
+      "probability": 0.7761
+    },
+    {
+      "word": " فائدة",
+      "start": 19.48,
+      "end": 19.86,
+      "probability": 0.9265
+    },
+    {
+      "word": " وكل",
+      "start": 19.86,
+      "end": 20.66,
+      "probability": 0.8287
+    },
+    {
+      "word": " متفائدة",
+      "start": 20.66,
+      "end": 21.02,
+      "probability": 0.6451
+    },
+    {
+      "word": " كل",
+      "start": 21.02,
+      "end": 21.3,
+      "probability": 0.5378
+    },
+    {
+      "word": " مظريفة",
+      "start": 21.3,
+      "end": 21.86,
+      "probability": 0.8671
+    },
+    {
+      "word": " الناس",
+      "start": 21.86,
+      "end": 22.0,
+      "probability": 0.7242
+    },
+    {
+      "word": " كلها",
+      "start": 22.0,
+      "end": 22.2,
+      "probability": 0.8222
+    },
+    {
+      "word": " تحبها",
+      "start": 22.2,
+      "end": 22.58,
+      "probability": 0.9757
+    },
+    {
+      "word": " من",
+      "start": 22.58,
+      "end": 22.72,
+      "probability": 0.5351
+    },
+    {
+      "word": " ما",
+      "start": 22.72,
+      "end": 22.9,
+      "probability": 0.5569
+    },
+    {
+      "word": " يحبش",
+      "start": 22.9,
+      "end": 23.1,
+      "probability": 0.7964
+    },
+    {
+      "word": " استفيد",
+      "start": 23.1,
+      "end": 23.5,
+      "probability": 0.8568
+    },
+    {
+      "word": " فالريبة",
+      "start": 23.5,
+      "end": 24.06,
+      "probability": 0.798
+    },
+    {
+      "word": " سمي",
+      "start": 24.06,
+      "end": 24.28,
+      "probability": 0.5271
+    },
+    {
+      "word": " فائدة",
+      "start": 24.28,
+      "end": 24.58,
+      "probability": 0.8919
+    },
+    {
+      "word": " ويبقى",
+      "start": 24.58,
+      "end": 25.24,
+      "probability": 0.7248
+    },
+    {
+      "word": " اليافطة",
+      "start": 25.24,
+      "end": 25.56,
+      "probability": 0.4612
+    },
+    {
+      "word": " مكتوب",
+      "start": 25.56,
+      "end": 25.72,
+      "probability": 0.7864
+    },
+    {
+      "word": " عليها",
+      "start": 25.72,
+      "end": 26.04,
+      "probability": 0.9418
+    },
+    {
+      "word": " نتمايز",
+      "start": 26.04,
+      "end": 26.5,
+      "probability": 0.4558
+    },
+    {
+      "word": " بقع",
+      "start": 26.5,
+      "end": 26.66,
+      "probability": 0.301
+    },
+    {
+      "word": " على",
+      "start": 26.66,
+      "end": 26.74,
+      "probability": 0.0843
+    },
+    {
+      "word": " نسبة",
+      "start": 26.74,
+      "end": 27.02,
+      "probability": 0.6983
+    },
+    {
+      "word": " فائدة",
+      "start": 27.02,
+      "end": 27.36,
+      "probability": 0.5865
+    },
+    {
+      "word": " هو",
+      "start": 27.36,
+      "end": 27.88,
+      "probability": 0.7874
+    },
+    {
+      "word": " مين",
+      "start": 27.88,
+      "end": 28.1,
+      "probability": 0.6364
+    },
+    {
+      "word": " سمة",
+      "start": 28.1,
+      "end": 28.4,
+      "probability": 0.3913
+    },
+    {
+      "word": " فائدة",
+      "start": 28.4,
+      "end": 28.72,
+      "probability": 0.9563
+    },
+    {
+      "word": " هو",
+      "start": 28.72,
+      "end": 29.1,
+      "probability": 0.4365
+    },
+    {
+      "word": " يعني",
+      "start": 29.1,
+      "end": 29.32,
+      "probability": 0.8523
+    },
+    {
+      "word": " إنت",
+      "start": 29.32,
+      "end": 29.46,
+      "probability": 0.1456
+    },
+    {
+      "word": " المضاير",
+      "start": 29.46,
+      "end": 29.84,
+      "probability": 0.614
+    },
+    {
+      "word": " اسمه",
+      "start": 29.84,
+      "end": 30.14,
+      "probability": 0.7066
+    },
+    {
+      "word": " حاجة",
+      "start": 30.14,
+      "end": 30.52,
+      "probability": 0.9583
+    },
+    {
+      "word": " المسم",
+      "start": 30.52,
+      "end": 30.96,
+      "probability": 0.5075
+    },
+    {
+      "word": " مضاير",
+      "start": 30.96,
+      "end": 31.38,
+      "probability": 0.8712
+    },
+    {
+      "word": " أبدا",
+      "start": 31.38,
+      "end": 31.84,
+      "probability": 0.7425
+    },
+    {
+      "word": " من",
+      "start": 31.84,
+      "end": 32.22,
+      "probability": 0.7674
+    },
+    {
+      "word": " الخطأات",
+      "start": 32.22,
+      "end": 32.92,
+      "probability": 0.6735
+    },
+    {
+      "word": " سمي",
+      "start": 32.92,
+      "end": 33.64,
+      "probability": 0.6888
+    },
+    {
+      "word": " التبرق",
+      "start": 33.64,
+      "end": 34.4,
+      "probability": 0.58
+    },
+    {
+      "word": " والسفور",
+      "start": 34.4,
+      "end": 34.9,
+      "probability": 0.9034
+    },
+    {
+      "word": " حرية",
+      "start": 34.9,
+      "end": 35.52,
+      "probability": 0.6853
+    },
+    {
+      "word": " سمي",
+      "start": 35.52,
+      "end": 36.32,
+      "probability": 0.9448
+    },
+    {
+      "word": " تقدم",
+      "start": 36.32,
+      "end": 37.3,
+      "probability": 0.9759
+    },
+    {
+      "word": " واللاتين",
+      "start": 37.3,
+      "end": 37.82,
+      "probability": 0.3494
+    },
+    {
+      "word": " عكس",
+      "start": 37.82,
+      "end": 37.96,
+      "probability": 0.6294
+    },
+    {
+      "word": " كده",
+      "start": 37.96,
+      "end": 38.14,
+      "probability": 0.473
+    },
+    {
+      "word": " متخلف",
+      "start": 38.14,
+      "end": 38.56,
+      "probability": 0.8286
+    },
+    {
+      "word": " رجعية",
+      "start": 38.56,
+      "end": 39.38,
+      "probability": 0.8259
+    },
+    {
+      "word": " طبوا",
+      "start": 39.38,
+      "end": 39.98,
+      "probability": 0.5289
+    },
+    {
+      "word": " مين",
+      "start": 39.98,
+      "end": 40.18,
+      "probability": 0.9224
+    },
+    {
+      "word": " سمت",
+      "start": 40.18,
+      "end": 40.5,
+      "probability": 0.6944
+    },
+    {
+      "word": " تقدم",
+      "start": 40.5,
+      "end": 41.04,
+      "probability": 0.9717
+    },
+    {
+      "word": " ومن",
+      "start": 41.04,
+      "end": 41.48,
+      "probability": 0.2589
+    },
+    {
+      "word": " سمدة",
+      "start": 41.48,
+      "end": 42.12,
+      "probability": 0.6671
+    },
+    {
+      "word": " وقيس",
+      "start": 42.12,
+      "end": 42.74,
+      "probability": 0.5477
+    },
+    {
+      "word": " على",
+      "start": 42.74,
+      "end": 42.88,
+      "probability": 0.8143
+    },
+    {
+      "word": " ده",
+      "start": 42.88,
+      "end": 43.16,
+      "probability": 0.916
+    },
+    {
+      "word": " الرشوة",
+      "start": 43.16,
+      "end": 43.8,
+      "probability": 0.6902
+    },
+    {
+      "word": " يعني",
+      "start": 43.8,
+      "end": 44.02,
+      "probability": 0.9603
+    },
+    {
+      "word": " لدينا",
+      "start": 44.02,
+      "end": 44.3,
+      "probability": 0.7274
+    },
+    {
+      "word": " في",
+      "start": 44.3,
+      "end": 44.4,
+      "probability": 0.951
+    },
+    {
+      "word": " مصري",
+      "start": 44.4,
+      "end": 44.72,
+      "probability": 0.9546
+    },
+    {
+      "word": " يسموها",
+      "start": 44.72,
+      "end": 45.1,
+      "probability": 0.7808
+    },
+    {
+      "word": " اكرمية",
+      "start": 45.1,
+      "end": 45.52,
+      "probability": 0.6946
+    },
+    {
+      "word": " يسموها",
+      "start": 45.52,
+      "end": 46.26,
+      "probability": 0.9639
+    },
+    {
+      "word": " الشي",
+      "start": 46.26,
+      "end": 46.48,
+      "probability": 0.7466
+    },
+    {
+      "word": " بتاعي",
+      "start": 46.48,
+      "end": 46.94,
+      "probability": 0.8285
+    },
+    {
+      "word": " الديني",
+      "start": 46.94,
+      "end": 47.26,
+      "probability": 0.7172
+    },
+    {
+      "word": " الشي",
+      "start": 47.26,
+      "end": 47.44,
+      "probability": 0.9521
+    },
+    {
+      "word": " بتاعي",
+      "start": 47.44,
+      "end": 47.82,
+      "probability": 0.9915
+    },
+    {
+      "word": " بس",
+      "start": 47.82,
+      "end": 48.12,
+      "probability": 0.9586
+    },
+    {
+      "word": " كلمة",
+      "start": 48.12,
+      "end": 48.38,
+      "probability": 0.893
+    },
+    {
+      "word": " اكرمية",
+      "start": 48.38,
+      "end": 48.9,
+      "probability": 0.9811
+    },
+    {
+      "word": " شوف",
+      "start": 48.9,
+      "end": 49.14,
+      "probability": 0.8434
+    },
+    {
+      "word": " اسمه",
+      "start": 49.14,
+      "end": 49.82,
+      "probability": 0.7398
+    },
+    {
+      "word": " كويس",
+      "start": 49.82,
+      "end": 50.14,
+      "probability": 0.8705
+    },
+    {
+      "word": " يعني",
+      "start": 50.14,
+      "end": 50.32,
+      "probability": 0.9859
+    },
+    {
+      "word": " اكرمني",
+      "start": 50.32,
+      "end": 51.36,
+      "probability": 0.769
+    },
+    {
+      "word": " في",
+      "start": 51.36,
+      "end": 51.52,
+      "probability": 0.1057
+    },
+    {
+      "word": " فلسة",
+      "start": 51.52,
+      "end": 51.78,
+      "probability": 0.2789
+    },
+    {
+      "word": " الرشوة",
+      "start": 51.78,
+      "end": 52.7,
+      "probability": 0.3569
+    },
+    {
+      "word": " فده",
+      "start": 52.7,
+      "end": 52.92,
+      "probability": 0.3626
+    },
+    {
+      "word": " اول",
+      "start": 52.92,
+      "end": 53.06,
+      "probability": 0.6393
+    },
+    {
+      "word": " حاجة",
+      "start": 53.06,
+      "end": 53.56,
+      "probability": 0.9156
+    },
+    {
+      "word": " يكتد",
+      "start": 53.56,
+      "end": 53.88,
+      "probability": 0.5273
+    },
+    {
+      "word": " يعملها",
+      "start": 53.88,
+      "end": 54.2,
+      "probability": 0.7886
+    },
+    {
+      "word": " الشطن",
+      "start": 54.2,
+      "end": 54.52,
+      "probability": 0.8048
+    },
+    {
+      "word": " وده",
+      "start": 54.52,
+      "end": 54.82,
+      "probability": 0.8307
+    },
+    {
+      "word": " اول",
+      "start": 54.82,
+      "end": 55.02,
+      "probability": 0.9927
+    },
+    {
+      "word": " حاجة",
+      "start": 55.02,
+      "end": 55.28,
+      "probability": 0.9889
+    },
+    {
+      "word": " لازمنا",
+      "start": 55.28,
+      "end": 55.48,
+      "probability": 0.5245
+    },
+    {
+      "word": " نتبهلها",
+      "start": 55.48,
+      "end": 56.26,
+      "probability": 0.672
+    },
+    {
+      "word": " اما",
+      "start": 56.26,
+      "end": 56.48,
+      "probability": 0.6086
+    },
+    {
+      "word": " نجي",
+      "start": 56.48,
+      "end": 56.68,
+      "probability": 0.5063
+    },
+    {
+      "word": " نحكم",
+      "start": 56.68,
+      "end": 56.88,
+      "probability": 0.9645
+    },
+    {
+      "word": " على",
+      "start": 56.88,
+      "end": 57.02,
+      "probability": 0.6396
+    },
+    {
+      "word": " حاجة",
+      "start": 57.02,
+      "end": 57.22,
+      "probability": 0.9017
+    },
+    {
+      "word": " ما",
+      "start": 57.22,
+      "end": 57.28,
+      "probability": 0.7481
+    },
+    {
+      "word": " نحكمش",
+      "start": 57.28,
+      "end": 57.56,
+      "probability": 0.9538
+    },
+    {
+      "word": " على",
+      "start": 57.56,
+      "end": 57.68,
+      "probability": 0.8383
+    },
+    {
+      "word": " الاسم",
+      "start": 57.68,
+      "end": 58.26,
+      "probability": 0.7083
+    },
+    {
+      "word": " نحكم",
+      "start": 58.26,
+      "end": 58.84,
+      "probability": 0.9521
+    },
+    {
+      "word": " على",
+      "start": 58.84,
+      "end": 59.06,
+      "probability": 0.9729
+    },
+    {
+      "word": " المسما",
+      "start": 59.06,
+      "end": 59.48,
+      "probability": 0.5636
+    },
+    {
+      "word": " اشرح",
+      "start": 59.48,
+      "end": 60.06,
+      "probability": 0.7625
+    },
+    {
+      "word": " لي",
+      "start": 60.06,
+      "end": 60.38,
+      "probability": 0.9437
+    },
+    {
+      "word": " اللي",
+      "start": 60.38,
+      "end": 60.72,
+      "probability": 0.7787
+    },
+    {
+      "word": " انت",
+      "start": 60.72,
+      "end": 60.8,
+      "probability": 0.5959
+    },
+    {
+      "word": " بتاعي",
+      "start": 60.8,
+      "end": 61.26,
+      "probability": 0.4263
+    },
+    {
+      "word": " بصناها",
+      "start": 61.26,
+      "end": 62.0,
+      "probability": 0.5895
+    },
+    {
+      "word": " سلفك",
+      "start": 62.0,
+      "end": 62.42,
+      "probability": 0.7412
+    },
+    {
+      "word": " بس",
+      "start": 62.42,
+      "end": 62.58,
+      "probability": 0.9552
+    },
+    {
+      "word": " بفائدة",
+      "start": 62.58,
+      "end": 62.98,
+      "probability": 0.5553
+    },
+    {
+      "word": " مش",
+      "start": 62.98,
+      "end": 63.2,
+      "probability": 0.8508
+    },
+    {
+      "word": " مهم",
+      "start": 63.2,
+      "end": 63.4,
+      "probability": 0.982
+    },
+    {
+      "word": " يمشان",
+      "start": 63.4,
+      "end": 63.68,
+      "probability": 0.6482
+    },
+    {
+      "word": " يختلف",
+      "start": 63.68,
+      "end": 63.9,
+      "probability": 0.8288
+    },
+    {
+      "word": " الاسم",
+      "start": 63.9,
+      "end": 64.2,
+      "probability": 0.9076
+    },
+    {
+      "word": " اشرح",
+      "start": 64.2,
+      "end": 64.54,
+      "probability": 0.9654
+    },
+    {
+      "word": " لي",
+      "start": 64.54,
+      "end": 64.7,
+      "probability": 0.987
+    },
+    {
+      "word": " يعني",
+      "start": 64.7,
+      "end": 65.44,
+      "probability": 0.9246
+    },
+    {
+      "word": " هي",
+      "start": 65.44,
+      "end": 65.54,
+      "probability": 0.5411
+    },
+    {
+      "word": " هتسلفني",
+      "start": 65.54,
+      "end": 65.94,
+      "probability": 0.6741
+    },
+    {
+      "word": " بفائدة",
+      "start": 65.94,
+      "end": 66.26,
+      "probability": 0.873
+    },
+    {
+      "word": " يعني",
+      "start": 66.26,
+      "end": 66.78,
+      "probability": 0.9896
+    },
+    {
+      "word": " ما",
+      "start": 66.78,
+      "end": 66.98,
+      "probability": 0.781
+    },
+    {
+      "word": " المقابل",
+      "start": 66.98,
+      "end": 67.46,
+      "probability": 0.9809
+    },
+    {
+      "word": " الزمان",
+      "start": 67.46,
+      "end": 67.74,
+      "probability": 0.7251
+    },
+    {
+      "word": " نريبة",
+      "start": 67.74,
+      "end": 68.06,
+      "probability": 0.7647
+    },
+    {
+      "word": " بس",
+      "start": 68.06,
+      "end": 68.46,
+      "probability": 0.4516
+    },
+    {
+      "word": " اقفل",
+      "start": 68.46,
+      "end": 69.0,
+      "probability": 0.5593
+    },
+    {
+      "word": " الملفوه",
+      "start": 69.0,
+      "end": 69.56,
+      "probability": 0.5327
+    },
+    {
+      "word": " سمي",
+      "start": 69.56,
+      "end": 69.86,
+      "probability": 0.6442
+    },
+    {
+      "word": " بقى",
+      "start": 69.86,
+      "end": 70.0,
+      "probability": 0.7011
+    },
+    {
+      "word": " فائدة",
+      "start": 70.0,
+      "end": 70.28,
+      "probability": 0.738
+    },
+    {
+      "word": " سمي",
+      "start": 70.28,
+      "end": 70.74,
+      "probability": 0.9629
+    },
+    {
+      "word": " بابة",
+      "start": 70.74,
+      "end": 71.02,
+      "probability": 0.5205
+    },
+    {
+      "word": " غنوب",
+      "start": 71.02,
+      "end": 71.42,
+      "probability": 0.7693
+    },
+    {
+      "word": " سمي",
+      "start": 71.42,
+      "end": 71.76,
+      "probability": 0.9687
+    },
+    {
+      "word": " زينات",
+      "start": 71.76,
+      "end": 72.02,
+      "probability": 0.7143
+    },
+    {
+      "word": " سمي",
+      "start": 72.02,
+      "end": 72.34,
+      "probability": 0.9699
+    },
+    {
+      "word": " يعني",
+      "start": 72.34,
+      "end": 72.66,
+      "probability": 0.9701
+    },
+    {
+      "word": " سمي",
+      "start": 72.66,
+      "end": 73.52,
+      "probability": 0.314
+    },
+    {
+      "word": " لتسمي",
+      "start": 73.52,
+      "end": 73.88,
+      "probability": 0.6318
+    }
+  ]
+}

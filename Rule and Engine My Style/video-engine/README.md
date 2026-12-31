@@ -20,6 +20,7 @@ video-engine/
 │   ├── cutout_png.py         # #00FFFF background remover (+ --fix-steam flag)
 │   ├── measure_surface.py    # Pixel & % bbox measurement for blank AI surfaces
 │   ├── sync_assets.py        # Sync unified Assets/shared/*.png (+ optional video slug) + pro_sfx into public/
+│   ├── extract_camera_track.py # Per-frame affine/similarity camera tracker (Law 9; OpenCV or pure NumPy/SciPy fallback)
 │   └── render_video.ps1      # QA still & full 60fps MP4 wrapper + ffprobe
 └── src/
     ├── index.ts
@@ -29,6 +30,7 @@ video-engine/
     │   ├── tokens.ts
     │   ├── Typography.tsx
     │   ├── CameraAndTransitions.tsx
+    │   ├── ForensicPrimitives.tsx
     │   └── AudioLayer.tsx
     └── videos/
         └── Video02TazyinAlharam.tsx
@@ -107,7 +109,23 @@ Always review with fast QA stills + a **`30fps` `-Draft` (`486×864`, JPEG ultra
 
 ## Locked Engine Primitives (`src/engine`)
 
-- **`tokens.ts`**: Colors/gradients (`ESPRESSO_BG`, `CRIMSON_BG`, `CREAM_BG`, `COLORS`), fonts (`FONT_AR`, `FONT_EN`, `FONT_QURAN`), physics curves (`midSmooth`, `gentleSin`, `softOut`, `SPRING_MID`), durations (`PAN_SEC = 0.50`, `OTS_SEC = 0.55`, `IRIS_SEC = 0.58`, `FLASH_SEC = 0.38`, `WORD_FADE_SEC = 0.16`, `MAX_CAM_BLUR = 7`), types (`CameraPose`, `ParallaxOrb`, `CameraStation`, `ArToken`, `EnToken`, `QuranWord`, `InfoCardItem`, `SfxCue`), helpers (`prog`, `lerp`, `band`).
-- **`Typography.tsx`**: `ConnectedBilingualBlock`, `SideEditorialCallout`, `BehindHeroText`, `QuranCard` (borderless warm cream), `HorizontalInfoCards`.
-- **`CameraAndTransitions.tsx`**: `LivingCamera3D` (official default 2.5D/3D camera), `LivingCamera2D` & `OpenWorldCanvas` (legacy compatibility), `AmbientParallaxLayer`, `CrimsonMoodLayer`, `CircularIrisWipe`, `LightFlashReveal`, `OverTheShoulderHero`, `ProhibitionStamp`, `PopAsset`.
+- **`tokens.ts`**:
+  - Warm Espresso/Cream channel defaults (`ESPRESSO_BG`, `CRIMSON_BG`, `CREAM_BG`, `LIGHT_FLASH_BG`, `COLORS`) — **never overwritten**.
+  - Optional forensic spotlight & studio backdrop tokens: `BLUE_SPOTLIGHT_TL`, `CRIMSON_SPOTLIGHT_BR`, `STUDIO_WHITE`, `CHARCOAL_STUDIO_BG` (`#353535 -> #272727 -> #212121 -> #161616`), `CRIMSON_STUDIO_BG` (`#E30101 -> #580000`).
+  - Fonts (`FONT_AR`, `FONT_EN`, `FONT_QURAN`), physics curves (`midSmooth`, `gentleSin`, `softOut`, `whipExp`, `heavyEaseOut`, `SPRING_MID`).
+  - Durations & Named Physics Presets (exact measured values): `PAN_SEC = 0.50`, `OTS_SEC = 0.55`, `IRIS_SEC = 0.58`, `FLASH_SEC = 0.38`, `WORD_FADE_SEC = 0.16`, `WHIP_SEC = 0.36`, `WHIP_SNAP_SEC = 0.36`, `WHIP_CINEMATIC_SEC = 0.77` (`23f @ 30fps`), `SLAM_MEDIUM = 1.65` (`3nccz`), `SLAM_DRAMATIC = 2.88` (`fares_ref_1_niqab S04`), `ZOOM_EPIC_DOLLY = 4.35` (`fares_ref_3_mosques S03` cumulative Z-dolly), `IMPULSE_BUMP_FRAMES_30 = 8` (`~0.267s`), `RACK_FOCUS_BLUR_PX = 16` (`>11×` DoF bokeh drop), `FADE_TO_BLACK_SEC = 0.733` (`22f @ 30fps`), `FADE_TO_BLACK_FAST_SEC = 0.667` (`20f @ 30fps`, `fares_ref_3_mosques S11`), `BOTTOM_FEATHER_DEFAULT_PCT = 22`, `SELF_GLOW_BLUR_PX = 50`, `SILHOUETTE_STROBE_SEC = 0.15`, `MAX_CAM_BLUR = 7`.
+  - Types & helpers: `CameraPose`, `CameraZoomKeyframe`, `CameraImpulseBump`, `CamTrackPoint`, `CamTrackSample`, `CharacterShadowMode`, `ParallaxOrb`, `CameraStation`, `ArToken`, `EnToken`, `QuranWord`, `InfoCardItem`, `SfxCue`, `prog`, `lerp`, `band`.
+- **`Typography.tsx`**: `ConnectedBilingualBlock`, `SideEditorialCallout`, `BehindHeroText`, `QuranCard` (borderless warm cream — **locked & untouched**), `HorizontalInfoCards`, `StackedEmphasisList`, `KineticTrackText` (with opt-in `blurFromPx`, `skewXDeg`, `bloomGlow`, `glowColor`), and `PerWordBlurText`.
+- **`CameraAndTransitions.tsx`**: `LivingCamera3D` (official default 2.5D/3D camera), `LivingCamera2D` (with `fps / 60` blur normalization) & `OpenWorldCanvas` (legacy compatibility), `AmbientParallaxLayer`, `CrimsonMoodLayer`, `CircularIrisWipe`, `LightFlashReveal`, `OverTheShoulderHero`, `ProhibitionStamp` (`"filled" | "outlined" | "classic" | "glossy3d"` + optional `slamFromScale` / slam-frame physics), `PopAsset` (with optional `fromX`, `fromY`, `blurStrength`, `shadowMode?: "glow" | "directional" | "none"`, `bottomFeatherPct`, and `selfGlowBlurPx`), `resolveCharacterShadow`, `DirectionalBlurFilter`, `AxisWhipSwap` (with optional `flashCardColor` and `flashCardFrames` for solid card flash wipes), `SilhouetteMatchCut`, `VerticalCollapseWipe` (`preset?: "topDown" | "midline"`), `ZoomLanding`, `CameraImpulseBumps`, `evalCamTrackRelative`, and `CameraZoom` (with opt-in `impulseBumps` & `impulseId`).
+- **`ForensicPrimitives.tsx`** (promoted from `fares_ref_1_niqab` V3 + `fares_ref_3_mosques`):
+  - From `fares_ref_1_niqab`: `CornerSpotlightBackdrop` (`mode="blue" | "crimson" | "white" | "espresso" | "cream" | "charcoal" | "crimsonStudio"`, overscan-safe living spot motion + optional `outro` / `hotGlow`), `PixelMosaicWipe` (`ltr`/`rtl`) + `PixelShatterOverlay`, `PixelSlitPortalReveal`, `RackFocusBackdrop`, `GlowPillMorph` (with `scaleKeys`), `FramedMediaCardExpand`, `RadialAccusationRig`, `ThoughtBubblePop`, `CommentBubbleCard` + `ExclamationBloom`, `CharacterPoseSwap` (multi-pose + `flipX` gaze turn + `shadowMode` + optional `bottomFeatherPct` & `selfGlowBlurPx`), and `FadeToBlack`.
+  - From `fares_ref_3_mosques` (6 brand-new primitives + standalone wrappers): `HorizonStackReveal` (`S03` 3-layer masked Flag/Horizon → Skyline → Characters stack), `DocumentHighlightCard` (`S05/S06/S08` manuscript/book card with hollow highlight boxes & yellow highlighter bar), `PortraitQuoteSwapCard` (`S07a/b` portrait + navy banner + rule + mid-shot `grayscale()` & quote swap), `RadialZoomThroughCut` (`T1`/`T2` radial zoom-blur streak cut), `PixelateRegionOverlay` (`S03`/`S10` parent-locked mosaic censorship), `DiagonalPropFlyIn` (`S01` auto-tangent diagonal fly-in with `heavyEaseOut`), plus standalone wrappers `FeatheredCutout`, `SelfGlowWrapper`, and `WhiteCardFlashWipe`.
 - **`AudioLayer.tsx`**: `MasterAudioTrack`, `OrganicSfxLayer`.
+
+### Forensic Per-Frame Camera Extraction (`scripts/extract_camera_track.py`)
+Extract true per-frame affine/similarity camera motion (`[frame, cum_scale, cum_tx_pct, cum_ty_pct]`) instead of bounding-box heuristics — immune to foreground clipping:
+```powershell
+python scripts/extract_camera_track.py "<video_path>" "<out_json>" --shots "1-104,172-211,..."
+python scripts/extract_camera_track.py --self-test
+```
+Play back any extracted track in Remotion via `evalCamTrackRelative(frame, samples, refFrame)` from `../engine`.

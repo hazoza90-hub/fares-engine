@@ -6,6 +6,10 @@ import { Video02TazyinAlharam } from "./videos/Video02TazyinAlharam";
 import { Video03AlaayadSharia, VIDEO03_DURATION_FRAMES } from "./videos/Video03AlaayadSharia";
 import { Video04AbwabAlnaeim, VIDEO04_DURATION_FRAMES } from "./videos/Video04AbwabAlnaeim";
 import {
+  Video04AbwabAlnaeimV2,
+  VIDEO04_V2_DURATION_FRAMES,
+} from "./videos/Video04AbwabAlnaeimV2";
+import {
   Video04DirectorPreview,
   VIDEO04_PREVIEW_FPS,
   VIDEO04_PREVIEW_FRAMES,
@@ -13,6 +17,17 @@ import {
 import { Preview20sOpenWorld2D } from "./videos/Preview20sOpenWorld2D";
 import { Preview11sAliveCreep } from "./videos/Preview11sAliveCreep";
 import { Preview10sCamera25D } from "./videos/Preview10sCamera25D";
+import { Bench3ncczDub, BENCH_3NCCZ_DURATION_FRAMES } from "./benchmarks/Bench3ncczDub";
+import {
+  BenchFaresNiqab,
+  BENCH_FARES_NIQAB_DURATION_FRAMES,
+  BENCH_FARES_NIQAB_FPS,
+} from "./benchmarks/BenchFaresNiqab";
+import {
+  BenchFaresMosques,
+  BENCH_FARES_MOSQUES_DURATION_FRAMES,
+  BENCH_FARES_MOSQUES_FPS,
+} from "./benchmarks/BenchFaresMosques";
 import {
   ChannelLogoSquare,
   ChannelLogoCircle,
@@ -22,6 +37,30 @@ import {
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="BenchFaresMosques"
+        component={BenchFaresMosques}
+        durationInFrames={BENCH_FARES_MOSQUES_DURATION_FRAMES}
+        fps={BENCH_FARES_MOSQUES_FPS}
+        width={VIDEO_WIDTH}
+        height={VIDEO_HEIGHT}
+      />
+      <Composition
+        id="BenchFaresNiqab"
+        component={BenchFaresNiqab}
+        durationInFrames={BENCH_FARES_NIQAB_DURATION_FRAMES}
+        fps={BENCH_FARES_NIQAB_FPS}
+        width={VIDEO_WIDTH}
+        height={VIDEO_HEIGHT}
+      />
+      <Composition
+        id="Bench3ncczDub"
+        component={Bench3ncczDub}
+        durationInFrames={BENCH_3NCCZ_DURATION_FRAMES}
+        fps={VIDEO_FPS}
+        width={VIDEO_WIDTH}
+        height={VIDEO_HEIGHT}
+      />
       <Composition
         id="Preview10sCamera25D"
         component={Preview10sCamera25D}
@@ -59,6 +98,22 @@ export const RemotionRoot: React.FC = () => {
         component={Video04DirectorPreview}
         durationInFrames={VIDEO04_PREVIEW_FRAMES}
         fps={VIDEO04_PREVIEW_FPS}
+        width={VIDEO_WIDTH}
+        height={VIDEO_HEIGHT}
+      />
+      <Composition
+        id="Video04AbwabAlnaeimV2Draft"
+        component={Video04AbwabAlnaeimV2}
+        durationInFrames={Math.ceil(VIDEO04_V2_DURATION_FRAMES / 2)}
+        fps={30}
+        width={VIDEO_WIDTH}
+        height={VIDEO_HEIGHT}
+      />
+      <Composition
+        id="Video04AbwabAlnaeimV2"
+        component={Video04AbwabAlnaeimV2}
+        durationInFrames={VIDEO04_V2_DURATION_FRAMES}
+        fps={VIDEO_FPS}
         width={VIDEO_WIDTH}
         height={VIDEO_HEIGHT}
       />

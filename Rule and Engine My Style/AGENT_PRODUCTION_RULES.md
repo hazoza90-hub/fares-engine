@@ -39,6 +39,8 @@
   * **Subtle Alive Motion on Characters & Props:** امنح الشخصيات والعناصر الأساسية حركة عضوية ناعمة ومدروسة (تنفّس/طفو خفيف `gentle breathing/floating`، ميل/تأكيد مقياس تفاعلي مع النبرات المنطوقة `subtle reactive tilt/scale emphasis on spoken accents`، وذرّات ضوء عائمة `ambient floating light motes`) حتى تبدو المشاهد مُخرجة وحيّة لا ملصقات صلبة.
 * **إيقاع بصري وكاميرا حيّة إلزامي:** حدث بصري جديد + حركة كاميرا مقصودة كل **`2–3s`** (`Accent Push-In` من `1.22x–1.62x` خلال `0.40–0.55s`، أو `Reframing` بين العناصر، أو `Pull-Back` لـ OTS/مقارنة) — **ممنوع** الزوم البطيء الميت (`1.00 → 1.16` على 10 ثواني)!
 * **قاعدة الزوم المستمر الحيّ بدون انجراف (`Continuous Alive Zoom Creep — Zoom Only, Zero Drift`):** في لحظات الثبات/اللقطات الواسعة بين الحركات، تواصل الكاميرا تقريبًا ناعمًا مستمرًا (`~3.5%/ثانية`) فقط فوق الـ `Accent Push-Ins`، **وممنوع إضافة انجراف X/Y مستمر أثناء الثبات (`Zero Hold Drift`)**.
+* **قانون تعدد الوضعيات والأصول الدقيقة بلا حدّ أقصى (`Unlimited Poses & Assets Law — Anti-Laziness Asset Rule` — إلزامي):**
+  * **NEVER** artificially cap character poses or custom assets to 1–2 reused PNGs! Analyze every script **clause-by-clause** and request as many distinct poses, expressions/gaze directions, context-accurate outfits, or bespoke props as needed — providing ready-to-copy **Gemini Nano Banana** prompts for the user whenever needed — so every single beat lands at peak quality.
 * **أولوية جلب الأصول (بدون استسهال أو رسم مباني بدائية بالكود):**
   1. إعادة الاستخدام أولاً من المكتبة الموحّدة `Assets\shared\{hero,characters,icons,scenes,logos_docs,branding}\`.
   2. البحث على الإنترنت عن اللوجوهات والوثائق والمقالات الحقيقية الشفافة (وحفظها كـ `.png` في `Assets\shared\logos_docs\`).

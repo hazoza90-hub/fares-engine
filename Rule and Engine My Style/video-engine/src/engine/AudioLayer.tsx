@@ -9,6 +9,11 @@ const SFX_FILES: Record<SfxName, string> = {
   cinema_boom: "pro_cinema_boom.wav",
   iris_organic: "pro_iris_organic.wav",
   warm_chime: "pro_warm_chime.wav",
+  whip_fast: "pro_whip_fast.wav",
+  heavy_slam: "pro_heavy_slam.wav",
+  soft_pop: "pro_soft_pop.wav",
+  card_slide: "pro_card_slide.wav",
+  strobe_hit: "pro_strobe_hit.wav",
 };
 
 // ============================================================================

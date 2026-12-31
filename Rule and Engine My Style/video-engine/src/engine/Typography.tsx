@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import {
   ArToken,
   band,
@@ -10,6 +10,7 @@ import {
   FONT_EN,
   FONT_QURAN,
   gentleSin,
+  heavyEaseOut,
   InfoCardItem,
   lerp,
   midSmooth,
@@ -701,6 +702,325 @@ export const HorizontalInfoCards: React.FC<{
           );
         })}
       </div>
+    </div>
+  );
+};
+
+// ============================================================================
+// TYPOGRAPHY 6: STACKED EMPHASIS LIST (Opt-in vertical RTL beat-by-beat list)
+// Promoted from 3nccz benchmark. Heavy ease-out slide-up reveal per beat.
+// ============================================================================
+export const StackedEmphasisList: React.FC<{
+  words: Array<{ text: string; atFrame: number }>;
+  fontFamily?: string;
+  fontSize?: number;
+  fontWeight?: number;
+  color?: string;
+  rightX: number;
+  topY: number;
+  lineGap?: number;
+  textShadow?: string;
+  zIndex?: number;
+}> = ({
+  words,
+  fontFamily = FONT_QURAN,
+  fontSize = 104,
+  fontWeight = 400,
+  color = "#FDFDFF",
+  rightX,
+  topY,
+  lineGap = 112,
+  textShadow = "0 3px 10px rgba(0,0,0,0.22)",
+  zIndex,
+}) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const revealFrames = Math.max(1, Math.round(8 * (fps / 60)));
+
+  return (
+    <div
+      style={{
+        position: "absolute",
+        right: 1080 - rightX,
+        top: topY,
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "flex-start",
+        direction: "rtl",
+        zIndex,
+      }}
+    >
+      {words.map((w, i) => {
+        if (frame < w.atFrame) return null;
+        const p = interpolate(frame, [w.atFrame, w.atFrame + revealFrames], [0, 1], {
+          extrapolateLeft: "clamp",
+          extrapolateRight: "clamp",
+          easing: heavyEaseOut,
+        });
+        const dy = lerp(18, 0, p);
+        return (
+          <div
+            key={i}
+            style={{
+              fontFamily,
+              fontWeight,
+              fontSize,
+              lineHeight: `${lineGap}px`,
+              color,
+              opacity: p,
+              transform: `translateY(${dy.toFixed(1)}px)`,
+              textShadow,
+              whiteSpace: "nowrap",
+            }}
+          >
+            {w.text}
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
+// ============================================================================
+// TYPOGRAPHY 7: KINETIC TRACK TEXT (Opt-in horizontal tracking RTL line)
+// Promoted from 3nccz benchmark. Cumulative rightward shift with entrance blur.
+// ============================================================================
+export const KineticTrackText: React.FC<{
+  words: Array<{ text: string; atFrame: number; shiftRightPx: number }>;
+  fontFamily?: string;
+  fontSize?: number;
+  fontWeight?: number;
+  color?: string;
+  centerY: number;
+  baseCenterX?: number;
+  driftStartFrame?: number;
+  driftEndFrame?: number;
+  driftPx?: number;
+  textShadow?: string;
+  blurFromPx?: number;
+  skewXDeg?: number;
+  bloomGlow?: boolean;
+  glowColor?: string;
+  zIndex?: number;
+}> = ({
+  words,
+  fontFamily = FONT_AR,
+  fontSize = 80,
+  fontWeight = 600,
+  color = "#055D84",
+  centerY,
+  baseCenterX = 540,
+  driftStartFrame = 0,
+  driftEndFrame = 0,
+  driftPx = 0,
+  textShadow = "0 2px 5px rgba(0,0,0,0.22), 0 0 1px rgba(0,0,0,0.35)",
+  blurFromPx,
+  skewXDeg,
+  bloomGlow = false,
+  glowColor = "rgba(255,255,255,0.85)",
+  zIndex,
+}) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const fScale = fps / 60;
+  const shiftFrames = Math.max(1, Math.round(16 * fScale));
+  const revealFrames = Math.max(1, Math.round(9 * fScale));
+
+  let targetShift = 0;
+  for (let i = 0; i < words.length; i++) {
+    const w = words[i];
+    if (frame >= w.atFrame) {
+      const p = interpolate(frame, [w.atFrame, w.atFrame + shiftFrames], [0, 1], {
+        extrapolateLeft: "clamp",
+        extrapolateRight: "clamp",
+        easing: heavyEaseOut,
+      });
+      targetShift = lerp(
+        i === 0 ? 0 : words[i - 1].shiftRightPx,
+        w.shiftRightPx,
+        p
+      );
+    }
+  }
+
+  const drift =
+    driftPx !== 0 && driftEndFrame > driftStartFrame
+      ? interpolate(frame, [driftStartFrame, driftEndFrame], [0, driftPx], {
+          extrapolateLeft: "clamp",
+          extrapolateRight: "clamp",
+          easing: Easing.bezier(0.35, 0.0, 0.85, 0.45),
+        })
+      : 0;
+
+  const resolvedShadow = bloomGlow
+    ? `0 0 22px ${glowColor}, 0 0 10px rgba(255,255,255,0.95), ${textShadow}`
+    : textShadow;
+
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: 0,
+        right: 0,
+        top: centerY - fontSize * 0.65,
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        direction: "rtl",
+        transform: `translateX(${(targetShift * 0.55 + drift).toFixed(1)}px)`,
+        zIndex,
+      }}
+    >
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "row",
+          alignItems: "baseline",
+          gap: 20,
+          marginLeft: (baseCenterX - 540) * 2,
+          whiteSpace: "nowrap",
+        }}
+      >
+        {words.map((w, i) => {
+          if (frame < w.atFrame) return null;
+          const p = interpolate(frame, [w.atFrame, w.atFrame + revealFrames], [0, 1], {
+            extrapolateLeft: "clamp",
+            extrapolateRight: "clamp",
+            easing: heavyEaseOut,
+          });
+          const pPrev = interpolate(frame - 1, [w.atFrame, w.atFrame + revealFrames], [0, 1], {
+            extrapolateLeft: "clamp",
+            extrapolateRight: "clamp",
+            easing: heavyEaseOut,
+          });
+          const dx = lerp(-40, 0, p);
+          const bx = Math.min(12, Math.abs(p - pPrev) * fScale * 80);
+          const resolvedBlur =
+            blurFromPx !== undefined
+              ? lerp(blurFromPx, 0, p) > 0.3
+                ? `blur(${lerp(blurFromPx, 0, p).toFixed(2)}px)`
+                : undefined
+              : bx >= 0.8
+                ? `blur(${(bx * 0.5).toFixed(1)}px)`
+                : undefined;
+          const skewPart =
+            skewXDeg !== undefined
+              ? ` skewX(${lerp(skewXDeg, 0, p).toFixed(2)}deg)`
+              : "";
+
+          return (
+            <span
+              key={i}
+              style={{
+                fontFamily,
+                fontWeight,
+                fontSize,
+                color,
+                opacity: p,
+                transform: `translateX(${dx.toFixed(1)}px)${skewPart}`,
+                textShadow: resolvedShadow,
+                filter: resolvedBlur,
+                display: "inline-block",
+              }}
+            >
+              {w.text}
+            </span>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
+// ============================================================================
+// TYPOGRAPHY 8: PER-WORD BLUR TEXT (Promoted from fares_ref_1_niqab benchmark)
+// Per-word heavy ease-out blur-in + skew + optional radial bloom glow.
+// ============================================================================
+export interface PerWordSpec {
+  text: string;
+  atFrame: number;
+  revealFrames?: number;
+  blurFromPx?: number;
+  skewXDeg?: number;
+  slideXFromPx?: number;
+  dropYFromPx?: number;
+  glow?: boolean;
+  fontSize?: number;
+}
+
+export const PerWordBlurText: React.FC<{
+  words: PerWordSpec[];
+  fontSize?: number;
+  fontWeight?: number;
+  color?: string;
+  glowColor?: string;
+  glowBlur?: number;
+  gap?: number;
+  direction?: "rtl" | "ltr";
+  style?: React.CSSProperties;
+}> = ({
+  words,
+  fontSize = 88,
+  fontWeight = 700,
+  color = "#FFFFFF",
+  glowColor = "rgba(255,255,255,0.85)",
+  glowBlur = 22,
+  gap = 20,
+  direction = "rtl",
+  style,
+}) => {
+  const frame = useCurrentFrame();
+
+  return (
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "row",
+        flexWrap: "nowrap",
+        alignItems: "baseline",
+        justifyContent: "center",
+        direction,
+        gap,
+        whiteSpace: "nowrap",
+        ...style,
+      }}
+    >
+      {words.map((w, idx) => {
+        if (frame < w.atFrame) return null;
+        const dur = w.revealFrames ?? 7;
+        const p = interpolate(frame, [w.atFrame, w.atFrame + dur], [0, 1], {
+          extrapolateLeft: "clamp",
+          extrapolateRight: "clamp",
+          easing: heavyEaseOut,
+        });
+        const blurPx = lerp(w.blurFromPx ?? 14, 0, p);
+        const skewDeg = lerp(w.skewXDeg ?? -8, 0, p);
+        const dx = lerp(w.slideXFromPx ?? 0, 0, p);
+        const dy = lerp(w.dropYFromPx ?? 0, 0, p);
+        const shadow = w.glow
+          ? `0 0 ${glowBlur}px ${glowColor}, 0 0 ${Math.round(glowBlur * 0.45)}px rgba(255,255,255,0.95), 0 4px 16px rgba(0,25,65,0.35)`
+          : "0 4px 16px rgba(0,20,60,0.32)";
+
+        return (
+          <span
+            key={idx}
+            style={{
+              fontFamily: FONT_AR,
+              fontWeight,
+              fontSize: w.fontSize ?? fontSize,
+              color,
+              opacity: Math.min(1, p * 1.15),
+              transform: `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) skewX(${skewDeg.toFixed(2)}deg)`,
+              filter: blurPx > 0.3 ? `blur(${blurPx.toFixed(2)}px)` : undefined,
+              textShadow: shadow,
+              display: "inline-block",
+              lineHeight: 1.25,
+            }}
+          >
+            {w.text}
+          </span>
+        );
+      })}
     </div>
   );
 };

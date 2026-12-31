@@ -19,13 +19,13 @@ import {
   lerp,
   ProhibitionStamp,
   SilhouetteMatchCut,
-  StackedEmphasisList,
   VerticalCollapseWipe,
   VIDEO_HEIGHT,
   VIDEO_WIDTH,
   whipExp,
   ZoomLanding,
 } from "../engine";
+import { StackedEmphasisList } from "./primitives/BenchmarkExtras";
 import { BenchPixelCursor } from "./bench3ncczPrimitives";
 
 // ============================================================================

@@ -4,212 +4,111 @@ import {
   Easing,
   Img,
   interpolate,
-  spring,
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { resolveCharacterShadow } from "./CameraAndTransitions";
 import {
-  BLUE_SPOTLIGHT_TL,
-  BOTTOM_FEATHER_DEFAULT_PCT,
-  CHARCOAL_STUDIO_BG,
-  CharacterShadowMode,
   COLORS,
-  CREAM_BG,
-  CRIMSON_SPOTLIGHT_BR,
-  CRIMSON_STUDIO_BG,
-  ESPRESSO_BG,
-  FADE_TO_BLACK_SEC,
   FONT_AR,
   FONT_EN,
   FONT_QURAN,
   heavyEaseOut,
   lerp,
-  RACK_FOCUS_BLUR_PX,
-  SELF_GLOW_BLUR_PX,
   STUDIO_WHITE,
   VIDEO_HEIGHT,
   VIDEO_WIDTH,
-} from "./tokens";
+} from "../../engine";
 
 // ============================================================================
-// FORENSIC PRIMITIVES (Promoted permanently from fares_ref_1_niqab V3)
-// 100% backward compatible — Warm Espresso/Cream defaults remain untouched.
+// BENCHMARK-ONLY ONE-OFF PRIMITIVES
+// Isolated from src/engine/ so core engine stays focused on channel videos.
+// Used exclusively by Bench3ncczDub, BenchFaresNiqab, BenchFaresMosques.
 // ============================================================================
 
-// ============================================================================
-// CORNER SPOTLIGHT BACKDROP (0% grain, overscan-safe living spot motion)
-// Supports blue, crimson, white, charcoal, crimsonStudio, plus Warm Espresso & Cream.
-// ============================================================================
-export const CornerSpotlightBackdrop: React.FC<{
-  mode: "blue" | "crimson" | "white" | "espresso" | "cream" | "charcoal" | "crimsonStudio";
-  tintBlueProgress?: number; // 0..1 (#FCFCFC -> #C5E0F8 for white->blue pre-shift)
-  /** Darkened charcoal variant for outro frames (used when mode="charcoal"). */
-  outro?: boolean;
-  /** Backlight glow intensity 0.4..1.0 (used when mode="crimsonStudio"). */
-  hotGlow?: number;
-  spotScale?: number;
-  spotShiftX?: number;
-  spotShiftY?: number;
-  style?: React.CSSProperties;
-}> = ({
-  mode,
-  tintBlueProgress = 0,
-  outro = false,
-  hotGlow = 1,
-  spotScale = 1,
-  spotShiftX = 0,
-  spotShiftY = 0,
-  style,
-}) => {
-  let background = STUDIO_WHITE;
-  if (mode === "blue") background = BLUE_SPOTLIGHT_TL;
-  else if (mode === "crimson") background = CRIMSON_SPOTLIGHT_BR;
-  else if (mode === "espresso") background = ESPRESSO_BG;
-  else if (mode === "cream") background = CREAM_BG;
-  else if (mode === "charcoal") {
-    background = outro
-      ? "radial-gradient(ellipse 105% 78% at 32% 84%, #262626 0%, #1A1A1A 40%, #121212 76%, #080808 100%)"
-      : CHARCOAL_STUDIO_BG;
-  } else if (mode === "crimsonStudio") {
-    const glowA = Math.min(1, Math.max(0.4, hotGlow));
-    background =
-      hotGlow === 1
-        ? CRIMSON_STUDIO_BG
-        : [
-            `radial-gradient(ellipse 110% 52% at 38% 92%, rgba(227,1,1,${glowA.toFixed(2)}) 0%, rgba(213,1,2,${(glowA * 0.65).toFixed(2)}) 40%, rgba(140,0,1,0) 78%)`,
-            `radial-gradient(ellipse 72% 62% at 96% 8%, #580000 0%, #6A0001 38%, rgba(140,0,1,0) 80%)`,
-            `radial-gradient(ellipse 90% 80% at 14% 38%, #C50102 0%, #AA0102 36%, #8C0001 74%, #590000 100%)`,
-          ].join(", ");
-  } else if (tintBlueProgress > 0.005) {
-    const r = Math.round(lerp(252, 197, tintBlueProgress));
-    const g = Math.round(lerp(252, 224, tintBlueProgress));
-    const b = Math.round(lerp(252, 248, tintBlueProgress));
-    background = `rgb(${r}, ${g}, ${b})`;
-  }
-  const minOverscan = Math.max(
-    1,
-    1 + (Math.abs(spotShiftX) / (VIDEO_WIDTH / 2)) * 1.05,
-    1 + (Math.abs(spotShiftY) / (VIDEO_HEIGHT / 2)) * 1.05
-  );
-  const safeScale = Math.max(spotScale, minOverscan);
-  const hasMotion =
-    Math.abs(safeScale - 1) > 0.001 ||
-    Math.abs(spotShiftX) > 0.1 ||
-    Math.abs(spotShiftY) > 0.1;
-  return (
-    <AbsoluteFill
-      style={{
-        background,
-        pointerEvents: "none",
-        transform: hasMotion
-          ? `translate3d(${spotShiftX.toFixed(1)}px, ${spotShiftY.toFixed(1)}px, 0) scale(${safeScale.toFixed(4)})`
-          : undefined,
-        ...style,
-      }}
-    />
-  );
-};
-
-// ============================================================================
-// #1: PIXEL MOSAIC WIPE (L->R / R->L discrete square tiles) + ELEMENT SHATTER
-// ============================================================================
 function tileHash(c: number, r: number, seed = 17): number {
   let h = (c * 374761393 + r * 668265263 + seed * 1442695041) | 0;
   h = ((h ^ (h >> 13)) * 1274126177) | 0;
   return ((h ^ (h >> 16)) >>> 0) / 4294967295;
 }
 
-export const PixelMosaicWipe: React.FC<{
-  startFrame: number;
-  endFrame: number;
-  tileSize?: number;
-  direction?: "ltr" | "rtl";
-  accentColor?: string;
-  children: React.ReactNode;
+// ============================================================================
+// STACKED EMPHASIS LIST (Benchmark-only — banned for channel videos)
+// ============================================================================
+/** @deprecated Benchmark-only stacked list (BANNED for channel videos). Use PerWordBlurText / ConnectedBilingualBlock instead. */
+export const StackedEmphasisList: React.FC<{
+  words: Array<{ text: string; atFrame: number }>;
+  fontFamily?: string;
+  fontSize?: number;
+  fontWeight?: number;
+  color?: string;
+  rightX: number;
+  topY: number;
+  lineGap?: number;
+  textShadow?: string;
+  zIndex?: number;
 }> = ({
-  startFrame,
-  endFrame,
-  tileSize = 28,
-  direction = "ltr",
-  accentColor = "#2C1B12",
-  children,
+  words,
+  fontFamily = FONT_QURAN,
+  fontSize = 104,
+  fontWeight = 400,
+  color = "#FDFDFF",
+  rightX,
+  topY,
+  lineGap = 112,
+  textShadow = "0 3px 10px rgba(0,0,0,0.22)",
+  zIndex,
 }) => {
   const frame = useCurrentFrame();
-  if (frame < startFrame) return null;
-  if (frame >= endFrame) return <AbsoluteFill>{children}</AbsoluteFill>;
-
-  // Exact S-curve progress matching f0285(14%) -> f0287(51%) -> f0288(86%) -> f0289(95%)
-  const t = (frame - startFrame) / Math.max(1, endFrame - startFrame);
-  const progress = interpolate(
-    t,
-    [0, 0.25, 0.45, 0.56, 0.67, 0.85, 1.0],
-    [0.0, 0.14, 0.51, 0.86, 0.95, 0.995, 1.0],
-    { extrapolateLeft: "clamp", extrapolateRight: "clamp" }
-  );
-
-  const cols = Math.ceil(VIDEO_WIDTH / tileSize);
-  const rows = Math.ceil(VIDEO_HEIGHT / tileSize);
-  const maskId = `pmw_mask_${startFrame}`;
-  const rects: React.ReactNode[] = [];
-  const sparkles: React.ReactNode[] = [];
-
-  for (let r = 0; r < rows; r++) {
-    for (let c = 0; c < cols; c++) {
-      const u = direction === "rtl" ? 1 - (c + 0.5) / cols : (c + 0.5) / cols;
-      const jitter = (tileHash(c, r, 41) - 0.5) * 0.58;
-      const threshold = u + jitter;
-      if (progress >= threshold) {
-        rects.push(
-          <rect
-            key={`${c}_${r}`}
-            x={c * tileSize}
-            y={r * tileSize}
-            width={tileSize + 0.5}
-            height={tileSize + 0.5}
-            fill="white"
-          />
-        );
-      } else if (progress >= threshold - 0.16 && tileHash(c, r, 99) > 0.62) {
-        sparkles.push(
-          <rect
-            key={`s_${c}_${r}`}
-            x={c * tileSize}
-            y={r * tileSize}
-            width={tileSize * 0.92}
-            height={tileSize * 0.92}
-            fill={tileHash(c, r, 13) > 0.45 ? "#B80102" : accentColor}
-            opacity={0.95}
-          />
-        );
-      }
-    }
-  }
+  const { fps } = useVideoConfig();
+  const revealFrames = Math.max(1, Math.round(8 * (fps / 60)));
 
   return (
-    <AbsoluteFill style={{ pointerEvents: "none" }}>
-      <svg width={0} height={0} style={{ position: "absolute" }}>
-        <defs>
-          <mask id={maskId}>
-            <rect width={VIDEO_WIDTH} height={VIDEO_HEIGHT} fill="black" />
-            {rects}
-          </mask>
-        </defs>
-      </svg>
-      <AbsoluteFill style={{ mask: `url(#${maskId})`, WebkitMask: `url(#${maskId})` }}>
-        {children}
-      </AbsoluteFill>
-      <svg
-        width={VIDEO_WIDTH}
-        height={VIDEO_HEIGHT}
-        style={{ position: "absolute", inset: 0, pointerEvents: "none" }}
-      >
-        {sparkles}
-      </svg>
-    </AbsoluteFill>
+    <div
+      style={{
+        position: "absolute",
+        right: 1080 - rightX,
+        top: topY,
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "flex-start",
+        direction: "rtl",
+        zIndex,
+      }}
+    >
+      {words.map((w, i) => {
+        if (frame < w.atFrame) return null;
+        const p = interpolate(frame, [w.atFrame, w.atFrame + revealFrames], [0, 1], {
+          extrapolateLeft: "clamp",
+          extrapolateRight: "clamp",
+          easing: heavyEaseOut,
+        });
+        const dy = lerp(18, 0, p);
+        return (
+          <div
+            key={i}
+            style={{
+              fontFamily,
+              fontWeight,
+              fontSize,
+              lineHeight: `${lineGap}px`,
+              color,
+              opacity: p,
+              transform: `translateY(${dy.toFixed(1)}px)`,
+              textShadow,
+              whiteSpace: "nowrap",
+            }}
+          >
+            {w.text}
+          </div>
+        );
+      })}
+    </div>
   );
 };
 
+// ============================================================================
+// PIXEL SHATTER OVERLAY
+// ============================================================================
 export const PixelShatterOverlay: React.FC<{
   startFrame: number;
   endFrame: number;
@@ -276,186 +175,7 @@ export const PixelShatterOverlay: React.FC<{
 };
 
 // ============================================================================
-// #2: PIXEL SLIT PORTAL REVEAL (Center-out glowing vertical pixel-slit reveal)
-// ============================================================================
-export const PixelSlitPortalReveal: React.FC<{
-  startFrame: number;
-  endFrame: number;
-  finalWidthPx: number;
-  finalHeightPx: number;
-  centerX?: number;
-  centerY?: number;
-  glowColor?: string;
-  children: React.ReactNode;
-}> = ({
-  startFrame,
-  endFrame,
-  finalWidthPx,
-  finalHeightPx,
-  centerX = VIDEO_WIDTH / 2,
-  centerY = VIDEO_HEIGHT / 2,
-  glowColor = "rgba(255, 220, 210, 0.9)",
-  children,
-}) => {
-  const frame = useCurrentFrame();
-  if (frame < startFrame) return null;
-
-  const p = interpolate(
-    (frame - startFrame) / Math.max(1, endFrame - startFrame),
-    [0, 0.14, 0.30, 0.45, 0.65, 0.85, 1.0],
-    [0.02, 0.18, 0.46, 0.68, 0.84, 0.95, 1.0],
-    { extrapolateLeft: "clamp", extrapolateRight: "clamp" }
-  );
-
-  const curW = Math.max(6, finalWidthPx * p);
-  const left = centerX - curW / 2;
-  const top = centerY - finalHeightPx / 2;
-  const activeReveal = frame < endFrame + 2;
-
-  const tile = 24;
-  const fringeBlocks: React.ReactNode[] = [];
-  if (activeReveal) {
-    const rows = Math.ceil(finalHeightPx / tile);
-    for (let r = 0; r < rows; r++) {
-      const hL = tileHash(r, frame, 5);
-      const hR = tileHash(r, frame, 19);
-      if (hL > 0.18) {
-        const off = (hL - 0.18) * 145 * (1 - p * 0.42);
-        fringeBlocks.push(
-          <div
-            key={`l_${r}`}
-            style={{
-              position: "absolute",
-              left: left - off - tile * 0.6,
-              top: top + r * tile,
-              width: tile * (0.55 + hL * 0.6),
-              height: tile * 0.9,
-              backgroundColor: hL > 0.72 ? "#FFEAEA" : hL > 0.48 ? "#7D8B99" : "#3E4A56",
-              opacity: (1 - p * 0.35) * 0.92,
-              boxShadow: hL > 0.76 ? `0 0 18px ${glowColor}` : undefined,
-            }}
-          />
-        );
-      }
-      if (hR > 0.55) {
-        const off = (hR - 0.55) * 55 * (1 - p * 0.55);
-        fringeBlocks.push(
-          <div
-            key={`r_${r}`}
-            style={{
-              position: "absolute",
-              left: left + curW + off - tile * 0.4,
-              top: top + r * tile,
-              width: tile * (0.5 + hR * 0.45),
-              height: tile * 0.8,
-              backgroundColor: hR > 0.82 ? "#FFE6E6" : "#8FA8B8",
-              opacity: (1 - p * 0.45) * 0.78,
-              boxShadow: hR > 0.84 ? `0 0 14px ${glowColor}` : undefined,
-            }}
-          />
-        );
-      }
-    }
-  }
-
-  return (
-    <AbsoluteFill style={{ pointerEvents: "none" }}>
-      {activeReveal && (
-        <div
-          style={{
-            position: "absolute",
-            left: left - 22,
-            top: top - 16,
-            width: curW + 44,
-            height: finalHeightPx + 32,
-            borderRadius: 34,
-            boxShadow: `0 0 ${Math.round(52 * (1 - p * 0.45))}px ${glowColor}, 0 0 28px rgba(255,60,60,0.55)`,
-            opacity: 1 - p * 0.65,
-          }}
-        />
-      )}
-
-      <div
-        style={{
-          position: "absolute",
-          left,
-          top,
-          width: curW,
-          height: finalHeightPx,
-          overflow: "hidden",
-          borderRadius: p > 0.85 ? 28 : 8,
-          boxShadow: "0 20px 60px rgba(0,0,0,0.45)",
-        }}
-      >
-        <div
-          style={{
-            position: "absolute",
-            left: -(finalWidthPx - curW) / 2,
-            top: 0,
-            width: finalWidthPx,
-            height: finalHeightPx,
-          }}
-        >
-          {children}
-        </div>
-      </div>
-
-      {fringeBlocks}
-    </AbsoluteFill>
-  );
-};
-
-// ============================================================================
-// #3: RACK FOCUS BACKDROP (Animated DoF bokeh blur + optional 1f dark blink)
-// ============================================================================
-export const RackFocusBackdrop: React.FC<{
-  blurStartFrame: number;
-  blurEndFrame: number;
-  maxBlurPx?: number;
-  blinkFrame?: number;
-  blinkOpacity?: number;
-  children: React.ReactNode;
-}> = ({
-  blurStartFrame,
-  blurEndFrame,
-  maxBlurPx = RACK_FOCUS_BLUR_PX,
-  blinkFrame,
-  blinkOpacity = 0.56,
-  children,
-}) => {
-  const frame = useCurrentFrame();
-  const blur = interpolate(frame, [blurStartFrame, blurEndFrame], [0, maxBlurPx], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-    easing: Easing.bezier(0.25, 0.1, 0.25, 1.0),
-  });
-  const isBlink = blinkFrame !== undefined && frame === blinkFrame;
-
-  return (
-    <AbsoluteFill>
-      <AbsoluteFill
-        style={{
-          filter: blur > 0.25 ? `blur(${blur.toFixed(2)}px)` : undefined,
-          transform: blur > 0.5 ? `scale(${(1 + blur * 0.0025).toFixed(4)})` : undefined,
-        }}
-      >
-        {children}
-      </AbsoluteFill>
-      {isBlink && (
-        <AbsoluteFill
-          style={{
-            backgroundColor: "#141C28",
-            opacity: blinkOpacity,
-            pointerEvents: "none",
-          }}
-        />
-      )}
-    </AbsoluteFill>
-  );
-};
-
-// ============================================================================
-// #4: GLOW PILL MORPH (Speech pill -> blur-morph -> ticking analog clock -> exit)
+// GLOW PILL MORPH (Speech pill -> blur-morph -> ticking analog clock -> exit)
 // ============================================================================
 export const GlowPillMorph: React.FC<{
   appearFrame: number;
@@ -466,10 +186,8 @@ export const GlowPillMorph: React.FC<{
   morphEndFrame: number;
   exitStartFrame: number;
   exitEndFrame: number;
-  /** Center X/Y keyframes across the shot so pill drifts cleanly into layout */
   centerXKeys: Array<[number, number]>;
   centerYKeys: Array<[number, number]>;
-  /** Optional scale keyframes for living zoom motion */
   scaleKeys?: Array<[number, number]>;
   words?: [string, string, string];
   textColor?: string;
@@ -670,7 +388,8 @@ export const GlowPillMorph: React.FC<{
 };
 
 // ============================================================================
-// #5: FRAMED MEDIA CARD EXPAND (Vertical framed card -> full-bleed / letterbox)
+// FRAMED MEDIA CARD EXPAND (Vertical framed card -> full-bleed / letterbox)
+// FPS-normalized frame intervals preserving exact 30fps benchmark timing.
 // ============================================================================
 export const FramedMediaCardExpand: React.FC<{
   expandStartFrame: number;
@@ -698,18 +417,24 @@ export const FramedMediaCardExpand: React.FC<{
   children,
 }) => {
   const frame = useCurrentFrame();
-  const pW = interpolate(frame, [expandStartFrame, expandStartFrame + 7], [0, 1], {
+  const { fps } = useVideoConfig();
+  const fScale = fps / 30;
+  const wDur = Math.max(1, Math.round(7 * fScale));
+  const hTail = Math.max(1, Math.round(6 * fScale));
+  const whiteDur = Math.max(1, Math.round(4 * fScale));
+
+  const pW = interpolate(frame, [expandStartFrame, expandStartFrame + wDur], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.bezier(0.32, 0.0, 0.25, 1.0),
   });
-  const pH = interpolate(frame, [expandStartFrame + 7, expandEndFrame + 6], [0, 1], {
+  const pH = interpolate(frame, [expandStartFrame + wDur, expandEndFrame + hTail], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.bezier(0.32, 0.0, 0.25, 1.0),
   });
 
-  const whiteOp = interpolate(frame, [expandStartFrame, expandStartFrame + 4], [0, 1], {
+  const whiteOp = interpolate(frame, [expandStartFrame, expandStartFrame + whiteDur], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
@@ -758,7 +483,7 @@ export const FramedMediaCardExpand: React.FC<{
 };
 
 // ============================================================================
-// #6: RADIAL ACCUSATION RIG (4 corner pointing hands + rotated labels + top icon)
+// RADIAL ACCUSATION RIG (4 corner pointing hands + rotated labels + top icon)
 // ============================================================================
 export interface AccusationHandSpec {
   src: string;
@@ -769,7 +494,7 @@ export interface AccusationHandSpec {
   labelOffsetXPct: number;
   labelOffsetYPct: number;
   labelRotateDeg: number;
-  driftDirX: number; // +1 right, -1 left
+  driftDirX: number;
 }
 
 export const RadialAccusationRig: React.FC<{
@@ -849,130 +574,7 @@ export const RadialAccusationRig: React.FC<{
 };
 
 // ============================================================================
-// #7: THOUGHT BUBBLE POP (Sequential dot1 -> dot2 -> scalloped cloud pop-in)
-// Proportional dot offsets — place inside character's parent coordinate group!
-// ============================================================================
-export const ThoughtBubblePop: React.FC<{
-  dot1Frame: number;
-  dot2Frame: number;
-  cloudFrame: number;
-  iconSrc: string;
-  x: number;
-  y: number;
-  cloudWidth?: number;
-  cloudHeight?: number;
-  hideAtFrame?: number;
-}> = ({
-  dot1Frame,
-  dot2Frame,
-  cloudFrame,
-  iconSrc,
-  x,
-  y,
-  cloudWidth = 365,
-  cloudHeight = 325,
-  hideAtFrame,
-}) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  if (frame < dot1Frame) return null;
-  if (hideAtFrame !== undefined && frame >= hideAtFrame) return null;
-
-  const popScale = (f0: number) =>
-    frame < f0
-      ? 0
-      : spring({
-          frame: frame - f0,
-          fps,
-          config: { damping: 14, stiffness: 260, mass: 0.6 },
-        });
-
-  const s1 = popScale(dot1Frame);
-  const s2 = popScale(dot2Frame);
-  const sC = popScale(cloudFrame);
-
-  return (
-    <div style={{ position: "absolute", left: x, top: y, pointerEvents: "none" }}>
-      {sC > 0.01 && (
-        <div
-          style={{
-            position: "absolute",
-            left: -cloudWidth / 2,
-            top: -cloudHeight / 2,
-            width: cloudWidth,
-            height: cloudHeight,
-            transform: `scale(${sC.toFixed(3)})`,
-            transformOrigin: "72% 88%",
-          }}
-        >
-          <svg
-            width={cloudWidth}
-            height={cloudHeight}
-            viewBox="0 0 260 220"
-            style={{
-              overflow: "visible",
-              filter: "drop-shadow(0 12px 24px rgba(18,10,6,0.45))",
-            }}
-          >
-            <path
-              d="M 55 170 C 16 170 4 134 22 106 C 12 68 42 36 80 42 C 98 12 146 8 172 34 C 214 26 244 62 232 98 C 254 128 238 172 198 176 C 176 202 128 202 104 182 C 86 196 62 188 55 170 Z"
-              fill="#FFFFFF"
-              stroke="#0E1A2A"
-              strokeWidth="4.5"
-              strokeLinejoin="round"
-            />
-          </svg>
-          <Img
-            src={iconSrc}
-            style={{
-              position: "absolute",
-              left: "50%",
-              top: "49%",
-              height: cloudHeight * 0.62,
-              width: "auto",
-              transform: "translate(-50%, -50%)",
-            }}
-          />
-        </div>
-      )}
-
-      {s2 > 0.01 && (
-        <div
-          style={{
-            position: "absolute",
-            left: cloudWidth * 0.3,
-            top: cloudHeight * 0.44,
-            width: Math.round(cloudWidth * 0.125),
-            height: Math.round(cloudWidth * 0.125),
-            borderRadius: "50%",
-            backgroundColor: "#FFFFFF",
-            border: "4px solid #0E1A2A",
-            transform: `translate(-50%, -50%) scale(${s2.toFixed(3)})`,
-          }}
-        />
-      )}
-
-      {s1 > 0.01 && (
-        <div
-          style={{
-            position: "absolute",
-            left: cloudWidth * 0.47,
-            top: cloudHeight * 0.61,
-            width: Math.round(cloudWidth * 0.082),
-            height: Math.round(cloudWidth * 0.082),
-            borderRadius: "50%",
-            backgroundColor: "#FFFFFF",
-            border: "3.5px solid #0E1A2A",
-            transform: `translate(-50%, -50%) scale(${s1.toFixed(3)})`,
-          }}
-        />
-      )}
-    </div>
-  );
-};
-
-// ============================================================================
-// #8: COMMENT BUBBLE CARD + EXCLAMATION BLOOM (Social reply cards + glowing !)
+// COMMENT BUBBLE CARD + EXCLAMATION BLOOM (Social reply cards + glowing !)
 // ============================================================================
 export const CommentBubbleCard: React.FC<{
   avatarSrc: string;
@@ -1150,267 +752,8 @@ export const ExclamationBloom: React.FC<{
 };
 
 // ============================================================================
-// #9: CHARACTER POSE SWAP (Emotion-driven multi-pose + flipX gaze-turn swap)
+// HORIZON STACK REVEAL (3-layer masked Z-depth horizon stack)
 // ============================================================================
-export const CharacterPoseSwap: React.FC<{
-  poseASrc: string;
-  poseBSrc: string;
-  pose: "A" | "B";
-  /** Horizontal center X (px @1080p) */
-  cx: number;
-  /** Vertical center Y (px @1080p) */
-  cy: number;
-  /** Character height (px @1080p) */
-  heightPx: number;
-  /** Horizontal mirror (true = facing RIGHT, false = default facing LEFT) */
-  flipX?: boolean;
-  /** Subtle head/body tilt in degrees */
-  rotateDeg?: number;
-  shadowMode?: CharacterShadowMode;
-  /** Optional soft bottom alpha linear-gradient fade percentage (0..100). */
-  bottomFeatherPct?: number;
-  /** Optional color-matched outer halo blur radius (px @1080w) behind crisp figure. */
-  selfGlowBlurPx?: number;
-  style?: React.CSSProperties;
-}> = ({
-  poseASrc,
-  poseBSrc,
-  pose,
-  cx,
-  cy,
-  heightPx,
-  flipX = false,
-  rotateDeg = 0,
-  shadowMode = "directional",
-  bottomFeatherPct,
-  selfGlowBlurPx = 0,
-  style,
-}) => {
-  const src = pose === "A" ? poseASrc : poseBSrc;
-  const rot = rotateDeg !== 0 ? ` rotate(${rotateDeg.toFixed(2)}deg)` : "";
-  const flip = flipX ? " scaleX(-1)" : "";
-  const resolvedMask =
-    bottomFeatherPct !== undefined && bottomFeatherPct > 0
-      ? `linear-gradient(to bottom, #000000 0%, #000000 ${Math.max(0, 100 - bottomFeatherPct)}%, transparent 100%)`
-      : undefined;
-  const maskStyle: React.CSSProperties = resolvedMask
-    ? { WebkitMaskImage: resolvedMask, maskImage: resolvedMask }
-    : {};
-
-  if (selfGlowBlurPx > 0) {
-    return (
-      <div
-        style={{
-          position: "absolute",
-          left: cx,
-          top: cy,
-          transform: `translate(-50%, -50%)${rot}${flip}`,
-          pointerEvents: "none",
-          ...style,
-        }}
-      >
-        <Img
-          aria-hidden
-          src={src}
-          style={{
-            position: "absolute",
-            inset: 0,
-            height: heightPx,
-            width: "auto",
-            filter: `blur(${selfGlowBlurPx}px) saturate(1.25)`,
-            opacity: 0.85,
-            transform: "scale(1.06)",
-            pointerEvents: "none",
-            ...maskStyle,
-          }}
-        />
-        <Img
-          src={src}
-          style={{
-            position: "relative",
-            height: heightPx,
-            width: "auto",
-            filter: resolveCharacterShadow(shadowMode),
-            display: "block",
-            ...maskStyle,
-          }}
-        />
-      </div>
-    );
-  }
-
-  return (
-    <Img
-      src={src}
-      style={{
-        position: "absolute",
-        left: cx,
-        top: cy,
-        height: heightPx,
-        width: "auto",
-        transform: `translate(-50%, -50%)${rot}${flip}`,
-        filter: resolveCharacterShadow(shadowMode),
-        pointerEvents: "none",
-        ...maskStyle,
-        ...style,
-      }}
-    />
-  );
-};
-
-// ============================================================================
-// #10: FADE TO BLACK (Linear fade-to-black outro overlay, default FADE_TO_BLACK_SEC)
-// ============================================================================
-export const FadeToBlack: React.FC<{
-  startFrame: number;
-  endFrame?: number;
-}> = ({ startFrame, endFrame }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  if (frame < startFrame) return null;
-  const resolvedEnd = endFrame ?? startFrame + Math.max(1, Math.round(FADE_TO_BLACK_SEC * fps));
-  const opacity = interpolate(frame, [startFrame, resolvedEnd], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
-  return (
-    <AbsoluteFill
-      style={{
-        backgroundColor: "#000000",
-        opacity,
-        pointerEvents: "none",
-        zIndex: 999,
-      }}
-    />
-  );
-};
-
-// ============================================================================
-// PROMOTED FROM fares_ref_3_mosques (100% backward compatible)
-// Standalone wrappers + 6 Brand-New Primitives
-// ============================================================================
-
-// ----------------------------------------------------------------------------
-// WRAPPER: FeatheredCutout (soft bottom alpha fade for dark studio blends)
-// ----------------------------------------------------------------------------
-export const FeatheredCutout: React.FC<{
-  src: string;
-  width: number | string;
-  height?: number | string;
-  bottomFeatherPct?: number;
-  style?: React.CSSProperties;
-}> = ({ src, width, height, bottomFeatherPct = BOTTOM_FEATHER_DEFAULT_PCT, style }) => {
-  const solidStop = Math.max(0, 100 - bottomFeatherPct);
-  const mask = `linear-gradient(to bottom, #000000 0%, #000000 ${solidStop}%, transparent 100%)`;
-  return (
-    <Img
-      src={src}
-      style={{
-        width,
-        height: height ?? "auto",
-        objectFit: "contain",
-        display: "block",
-        WebkitMaskImage: mask,
-        maskImage: mask,
-        ...style,
-      }}
-    />
-  );
-};
-
-// ----------------------------------------------------------------------------
-// WRAPPER: SelfGlowWrapper (multi-band color-matched outer halo behind child)
-// ----------------------------------------------------------------------------
-export const SelfGlowWrapper: React.FC<{
-  selfGlowBlurPx?: number;
-  glowOpacity?: number;
-  glowScale?: number;
-  style?: React.CSSProperties;
-  children: React.ReactNode;
-}> = ({
-  selfGlowBlurPx = SELF_GLOW_BLUR_PX,
-  glowOpacity = 0.85,
-  glowScale = 1.06,
-  style,
-  children,
-}) => {
-  return (
-    <div style={{ position: "relative", display: "inline-block", ...style }}>
-      {selfGlowBlurPx > 0 && (
-        <div
-          aria-hidden
-          style={{
-            position: "absolute",
-            inset: 0,
-            filter: `blur(${selfGlowBlurPx}px) saturate(1.25)`,
-            opacity: glowOpacity,
-            transform: `scale(${glowScale})`,
-            pointerEvents: "none",
-            zIndex: 0,
-          }}
-        >
-          {children}
-        </div>
-      )}
-      <div style={{ position: "relative", width: "100%", height: "100%", zIndex: 1 }}>
-        {children}
-      </div>
-    </div>
-  );
-};
-
-// ----------------------------------------------------------------------------
-// WRAPPER: WhiteCardFlashWipe (T4 signature solid #FCFCFC card wipe)
-// ----------------------------------------------------------------------------
-export const WhiteCardFlashWipe: React.FC<{
-  flashFrame: number;
-  durationFrames?: number;
-  color?: string;
-  leftPct?: number;
-  topPct?: number;
-  widthPct?: number;
-  heightPct?: number;
-}> = ({
-  flashFrame,
-  durationFrames,
-  color = STUDIO_WHITE,
-  leftPct = 21.5,
-  topPct = 25.5,
-  widthPct = 56,
-  heightPct = 49,
-}) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const resolvedDuration = durationFrames ?? Math.max(1, Math.round(2 * (fps / 30)));
-  if (frame < flashFrame || frame >= flashFrame + resolvedDuration) return null;
-  const p = (frame - flashFrame) / Math.max(1, resolvedDuration);
-  const opacity = p === 0 ? 1 : lerp(0.92, 0.0, p);
-  const scaleX = p === 0 ? 1.0 : 0.96;
-  const xOffset = p === 0 ? 0 : 12;
-
-  return (
-    <div
-      style={{
-        position: "absolute",
-        left: `${leftPct}%`,
-        top: `${topPct}%`,
-        width: `${widthPct}%`,
-        height: `${heightPct}%`,
-        backgroundColor: color,
-        opacity,
-        transform: `translate3d(${xOffset}px, 0, 0) scaleX(${scaleX})`,
-        boxShadow: "0 18px 60px rgba(0,0,0,0.45)",
-        pointerEvents: "none",
-        zIndex: 50,
-      }}
-    />
-  );
-};
-
-// ----------------------------------------------------------------------------
-// #11: HorizonStackReveal
-// 3-layer masked Z-depth horizon stack (Foreground -> Midground -> Background).
-// ----------------------------------------------------------------------------
 export const HorizonStackReveal: React.FC<{
   flagWidthPx: number;
   flagHeightPx: number;
@@ -1507,10 +850,9 @@ export const HorizonStackReveal: React.FC<{
   );
 };
 
-// ----------------------------------------------------------------------------
-// #12: DocumentHighlightCard
-// Scanned manuscript evidence card with hollow highlight boxes & highlighter bar.
-// ----------------------------------------------------------------------------
+// ============================================================================
+// DOCUMENT HIGHLIGHT CARD (Evidence card with boxes & highlighter markers)
+// ============================================================================
 export type DocBoxHighlight = {
   xPct: number;
   yPct: number;
@@ -1673,10 +1015,9 @@ export const DocumentHighlightCard: React.FC<{
   );
 };
 
-// ----------------------------------------------------------------------------
-// #13: PortraitQuoteSwapCard
-// Layered portrait quote card + navy banner + rule + mid-shot grayscale & quote swap.
-// ----------------------------------------------------------------------------
+// ============================================================================
+// PORTRAIT QUOTE SWAP CARD (FPS-normalized, preserving exact 30fps timing)
+// ============================================================================
 export const PortraitQuoteSwapCard: React.FC<{
   heading: string;
   headingTopPct?: number;
@@ -1709,7 +1050,11 @@ export const PortraitQuoteSwapCard: React.FC<{
   swapEndFrame,
 }) => {
   const frame = useCurrentFrame();
-  const resolvedSwapEnd = swapEndFrame ?? swapStartFrame + 3;
+  const { fps } = useVideoConfig();
+  const fScale = fps / 30;
+  const resolvedSwapEnd = swapEndFrame ?? swapStartFrame + Math.max(1, Math.round(3 * fScale));
+  const blurLead = Math.max(1, Math.round(1 * fScale));
+  const blurTail = Math.max(1, Math.round(2 * fScale));
 
   const swapP = interpolate(frame, [swapStartFrame, resolvedSwapEnd], [0, 1], {
     extrapolateLeft: "clamp",
@@ -1718,12 +1063,17 @@ export const PortraitQuoteSwapCard: React.FC<{
   });
 
   const swapBlur =
-    frame >= swapStartFrame - 1 && frame <= resolvedSwapEnd + 2
+    frame >= swapStartFrame - blurLead && frame <= resolvedSwapEnd + blurTail
       ? Math.sin(
-          interpolate(frame, [swapStartFrame - 1, resolvedSwapEnd + 2], [0, Math.PI], {
-            extrapolateLeft: "clamp",
-            extrapolateRight: "clamp",
-          })
+          interpolate(
+            frame,
+            [swapStartFrame - blurLead, resolvedSwapEnd + blurTail],
+            [0, Math.PI],
+            {
+              extrapolateLeft: "clamp",
+              extrapolateRight: "clamp",
+            }
+          )
         ) * 5.5
       : 0;
 
@@ -1867,87 +1217,9 @@ export const PortraitQuoteSwapCard: React.FC<{
   );
 };
 
-// ----------------------------------------------------------------------------
-// #14: RadialZoomThroughCut
-// Fast radial zoom-blur streak explosion into the next shot (T1 / T2).
-// ----------------------------------------------------------------------------
-export const RadialZoomThroughCut: React.FC<{
-  mode: "out" | "in";
-  startFrame: number;
-  endFrame: number;
-  maxScale?: number;
-  maxBlurPx?: number;
-  echoCount?: number;
-  originX?: string;
-  originY?: string;
-  children: React.ReactNode;
-}> = ({
-  mode,
-  startFrame,
-  endFrame,
-  maxScale = 2.65,
-  maxBlurPx = 18,
-  echoCount = 4,
-  originX = "50%",
-  originY = "50%",
-  children,
-}) => {
-  const frame = useCurrentFrame();
-  const p = interpolate(frame, [startFrame, endFrame], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-    easing: mode === "out" ? Easing.in(Easing.cubic) : heavyEaseOut,
-  });
-
-  const active = frame >= startFrame && frame <= endFrame;
-  if (!active) return <>{children}</>;
-
-  const scale = mode === "out" ? lerp(1.0, maxScale, p) : lerp(1.18, 1.0, p);
-  const blurPx = mode === "out" ? lerp(0, maxBlurPx, p) : lerp(maxBlurPx * 0.68, 0, p);
-  const strength = mode === "out" ? p : 1 - p;
-
-  return (
-    <AbsoluteFill style={{ pointerEvents: "none" }}>
-      {strength > 0.08 &&
-        Array.from({ length: echoCount }).map((_, i) => {
-          const frac = (i + 1) / echoCount;
-          const echoScale =
-            mode === "out"
-              ? scale * (1 + frac * 0.28 * strength)
-              : scale * (1 + frac * 0.22 * strength);
-          const echoOp = strength * (0.28 * (1 - frac * 0.55));
-          return (
-            <AbsoluteFill
-              key={i}
-              style={{
-                transformOrigin: `${originX} ${originY}`,
-                transform: `scale(${echoScale.toFixed(4)})`,
-                opacity: echoOp,
-                filter: `blur(${(blurPx * (0.7 + frac * 0.6)).toFixed(1)}px)`,
-              }}
-            >
-              {children}
-            </AbsoluteFill>
-          );
-        })}
-
-      <AbsoluteFill
-        style={{
-          transformOrigin: `${originX} ${originY}`,
-          transform: `scale(${scale.toFixed(4)})`,
-          filter: blurPx > 0.4 ? `blur(${blurPx.toFixed(1)}px)` : undefined,
-        }}
-      >
-        {children}
-      </AbsoluteFill>
-    </AbsoluteFill>
-  );
-};
-
-// ----------------------------------------------------------------------------
-// #15: PixelateRegionOverlay
-// Deterministic parent-locked mosaic censorship grid (S03 / S10).
-// ----------------------------------------------------------------------------
+// ============================================================================
+// PIXELATE REGION OVERLAY (Parent-locked mosaic censorship grid)
+// ============================================================================
 export const PixelateRegionOverlay: React.FC<{
   regions: Array<{
     leftPct: number;
@@ -1987,10 +1259,9 @@ export const PixelateRegionOverlay: React.FC<{
   );
 };
 
-// ----------------------------------------------------------------------------
-// #16: DiagonalPropFlyIn
-// Parametric diagonal projectile fly-in with auto-tangent rotation + heavyEaseOut.
-// ----------------------------------------------------------------------------
+// ============================================================================
+// DIAGONAL PROP FLY-IN (Parametric projectile fly-in with auto-tangent rot)
+// ============================================================================
 export const DiagonalPropFlyIn: React.FC<{
   src: string;
   startFrame: number;

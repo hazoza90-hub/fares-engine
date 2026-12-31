@@ -8,10 +8,8 @@ import {
   useVideoConfig,
 } from "remotion";
 import {
-  AmbientParallaxLayer,
   band,
   BehindHeroText,
-  CameraPose,
   CircularIrisWipe,
   COLORS,
   ConnectedBilingualBlock,
@@ -24,13 +22,10 @@ import {
   InfoCardItem,
   lerp,
   LightFlashReveal,
-  LivingCamera2D,
-  LivingCamera3D,
   MasterAudioTrack,
   midSmooth,
   OrganicSfxLayer,
   OverTheShoulderHero,
-  ParallaxOrb,
   PopAsset,
   prog,
   ProhibitionStamp,
@@ -41,6 +36,13 @@ import {
   softOut,
   SPRING_MID,
 } from "../engine";
+import {
+  AmbientParallaxLayer,
+  CameraPose,
+  LivingCamera2D,
+  LivingCamera3D,
+  ParallaxOrb,
+} from "../legacy/LegacyOpenWorld";
 
 // ============================================================================
 // VIDEO 01: حب الشهوات — زُيِّنَ لِلنَّاسِ حُبُّ الشَّهَوَاتِ

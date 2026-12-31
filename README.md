@@ -2,7 +2,7 @@
 
 **Remotion 4.0.242** Arabic Islamic Da'wah motion-graphics studio for **«الدعوة إلى الله / CALLING TO ALLAH»**.
 
-Built around the locked 2.5D/3D Espresso visual identity (`LivingCamera3D`, `1080×1920` 9:16, `60fps`, `H.264`, `-14.0 LUFS`, zero background music), reusable engine primitives, automated audio/asset scripts, and shared transparent PNG cutout library.
+Built around the locked isolated Espresso studio stage (`CornerSpotlightBackdrop`, `1080×1920` 9:16, `60fps`, `H.264`, `-14.0 LUFS`, zero music/chimes), reusable modular engine primitives, automated audio/asset scripts, and a shared 100% faceless transparent PNG library.
 
 ---
 
@@ -10,9 +10,9 @@ Built around the locked 2.5D/3D Espresso visual identity (`LivingCamera3D`, `108
 
 Before planning, generating assets, or editing code, read these three documents **in order**:
 
-1. [`CHANNEL_STYLE_BIBLE.md`](CHANNEL_STYLE_BIBLE.md) — Locked visual identity, typography, camera physics, colors, and branding rules.
-2. [`Rule and Engine My Style/AGENT_PRODUCTION_RULES.md`](Rule%20and%20Engine%20My%20Style/AGENT_PRODUCTION_RULES.md) — The 8 mandatory production steps, forbidden list, and permanent workflow rules.
-3. [`Rule and Engine My Style/video-engine/README.md`](Rule%20and%20Engine%20My%20Style/video-engine/README.md) — Engine architecture, scripts, commands, and `src/engine` primitives.
+1. [`CHANNEL_STYLE_BIBLE.md`](CHANNEL_STYLE_BIBLE.md) — Single source of truth for visual identity, palette, framing, typography, pacing grammar, and audio rules.
+2. [`Rule and Engine My Style/AGENT_PRODUCTION_RULES.md`](Rule%20and%20Engine%20My%20Style/AGENT_PRODUCTION_RULES.md) — The 8-step production pipeline, exact render commands, and hard bans.
+3. [`Rule and Engine My Style/video-engine/README.md`](Rule%20and%20Engine%20My%20Style/video-engine/README.md) — Modular engine architecture, scripts, and CLI commands.
 
 ---
 
@@ -22,11 +22,6 @@ Before planning, generating assets, or editing code, read these three documents 
 cd "Rule and Engine My Style/video-engine"
 npm install
 python scripts/sync_assets.py
-```
-
-Verify TypeScript types:
-
-```powershell
 npx tsc --noEmit
 ```
 
@@ -37,7 +32,7 @@ npx tsc --noEmit
 ```text
 Fares Engine/
 ├── README.md                          # You are here
-├── CHANNEL_STYLE_BIBLE.md             # Master style bible
+├── CHANNEL_STYLE_BIBLE.md             # Single source of truth (visual bible + external brief)
 ├── .gitignore
 ├── Assets/
 │   ├── shared/                        # Tracked transparent PNG cutouts + channel branding
@@ -47,16 +42,16 @@ Fares Engine/
 │   │   ├── icons/
 │   │   ├── logos_docs/
 │   │   └── scenes/
-│   └── videos/                        # Per-video asset folders (raw_flow & real_assets ignored)
+│   └── videos/                        # Per-video raw archives (raw_flow & real_assets ignored)
 ├── sound Effect/
 │   └── pro_sfx/                       # Tracked organic SFX WAVs synced to public/pro_sfx/
 └── Rule and Engine My Style/
-    ├── AGENT_PRODUCTION_RULES.md      # Mandatory 8-step production guide
-    ├── CHANNEL_STYLE_BIBLE.md         # Copy of style bible
+    ├── AGENT_PRODUCTION_RULES.md      # Lean 8-step production guide & hard bans
+    ├── FORENSIC_REVERSE_ENGINEERING_PROTOCOL.md
     └── video-engine/                  # Remotion 4.0.242 project
         ├── public/audio/              # Word-timestamp JSONs tracked; *.wav excluded
         ├── scripts/                   # prepare_audio, cutout_png, measure_surface, sync_assets, render_video
-        └── src/                       # Locked engine/ primitives, branding/, videos/
+        └── src/                       # Modular engine/, branding/, videos/, benchmarks/
 ```
 
 ---
@@ -73,7 +68,6 @@ To keep this repository fast and lean, the following are **excluded from Git** v
 
 ---
 
-## GitHub Push Rule (CRITICAL)
+## GitHub Push Rule
 
-> **NEVER run `git push` or push updates to GitHub automatically.**
-> Only push when **explicitly ordered by the user**.
+> **NEVER run `git push` automatically.** Only push when **explicitly ordered by the user**.

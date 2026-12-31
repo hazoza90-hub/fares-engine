@@ -8,10 +8,8 @@ import {
   useVideoConfig,
 } from "remotion";
 import {
-  AmbientParallaxLayer,
   band,
   BehindHeroText,
-  CameraPose,
   CircularIrisWipe,
   COLORS,
   ConnectedBilingualBlock,
@@ -22,12 +20,10 @@ import {
   FONT_EN,
   lerp,
   LightFlashReveal,
-  LivingCamera3D,
   MasterAudioTrack,
   midSmooth,
   OrganicSfxLayer,
   OverTheShoulderHero,
-  ParallaxOrb,
   PopAsset,
   prog,
   ProhibitionStamp,
@@ -38,6 +34,12 @@ import {
   softOut,
   SPRING_MID,
 } from "../engine";
+import {
+  AmbientParallaxLayer,
+  CameraPose,
+  LivingCamera3D,
+  ParallaxOrb,
+} from "../legacy/LegacyOpenWorld";
 
 // ============================================================================
 // VIDEO 03: الأعياد شريعة ودين (03_alaayad_sharia)

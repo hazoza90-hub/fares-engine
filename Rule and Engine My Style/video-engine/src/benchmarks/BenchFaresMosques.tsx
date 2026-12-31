@@ -11,9 +11,7 @@ import {
 import {
   AxisWhipSwap,
   CornerSpotlightBackdrop,
-  DiagonalPropFlyIn,
   DirectionalBlurFilter,
-  DocumentHighlightCard,
   evalCamTrackRelative,
   FADE_TO_BLACK_FAST_SEC,
   FadeToBlack,
@@ -21,11 +19,8 @@ import {
   FONT_AR,
   FONT_QURAN,
   heavyEaseOut,
-  HorizonStackReveal,
   lerp,
   PerWordBlurText,
-  PixelateRegionOverlay,
-  PortraitQuoteSwapCard,
   RadialZoomThroughCut,
   SELF_GLOW_BLUR_PX,
   SelfGlowWrapper,
@@ -35,6 +30,13 @@ import {
   whipExp,
   WhiteCardFlashWipe,
 } from "../engine";
+import {
+  DiagonalPropFlyIn,
+  DocumentHighlightCard,
+  HorizonStackReveal,
+  PixelateRegionOverlay,
+  PortraitQuoteSwapCard,
+} from "./primitives/BenchmarkExtras";
 import {
   CAM_TRACK_S01,
   CAM_TRACK_S02,

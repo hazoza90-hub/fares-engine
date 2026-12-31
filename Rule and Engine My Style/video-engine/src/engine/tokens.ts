@@ -22,7 +22,7 @@ export const { fontFamily: FONT_QURAN } = loadAmiri("normal", {
 });
 
 // ============================================================================
-// LOCKED COLOR SYSTEM & GRADIENTS (CHANNEL_STYLE_BIBLE)
+// LOCKED COLOR SYSTEM & GRADIENTS
 // ============================================================================
 export const ESPRESSO_BG =
   "radial-gradient(circle at 50% 42%, #442B1D 0%, #2C1B12 58%, #21140D 100%)";
@@ -36,7 +36,6 @@ export const CREAM_BG =
 export const LIGHT_FLASH_BG =
   "radial-gradient(circle at 50% 45%, #FFF8EA 0%, #F5D8A8 55%, rgba(245,216,168,0) 100%)";
 
-// Optional forensic spotlight palette tokens (alongside Warm Espresso/Cream defaults)
 export const BLUE_SPOTLIGHT_TL =
   "radial-gradient(ellipse 98% 82% at 12% 10%, #037AFA 0%, #026DE0 32%, #0362C8 56%, #024C9D 100%)";
 
@@ -45,7 +44,6 @@ export const CRIMSON_SPOTLIGHT_BR =
 
 export const STUDIO_WHITE = "#FCFCFC";
 
-// Optional studio backdrop tokens from fares_ref_3_mosques (alongside Warm Espresso/Cream defaults)
 export const CHARCOAL_STUDIO_BG =
   "radial-gradient(ellipse 105% 78% at 32% 84%, #353535 0%, #272727 40%, #212121 76%, #161616 100%)";
 
@@ -74,34 +72,22 @@ export const COLORS = {
 } as const;
 
 // ============================================================================
-// LOCKED VIDEO FORMAT & GOLDEN-MIDDLE PHYSICS
+// LOCKED VIDEO FORMAT & TIMING CONSTANTS
 // ============================================================================
 export const VIDEO_WIDTH = 1080;
 export const VIDEO_HEIGHT = 1920;
 export const VIDEO_FPS = 60;
 
-/** @deprecated Legacy v1 open-world camera pan duration. Use CameraZoom / AxisWhipSwap / CornerSpotlightBackdrop instead. */
-export const PAN_SEC = 0.50;
 export const OTS_SEC = 0.55;
 export const IRIS_SEC = 0.58;
 export const FLASH_SEC = 0.38;
 export const WORD_FADE_SEC = 0.16;
-export const WHIP_SEC = 0.36;
-export const SILHOUETTE_STROBE_SEC = 0.15;
-/** @deprecated Legacy v1 open-world camera blur cap. Use CameraZoom / AxisWhipSwap / CornerSpotlightBackdrop instead. */
-export const MAX_CAM_BLUR = 7;
 
 // ============================================================================
-// NAMED PHYSICS PRESETS (Exact measured values from approved benchmarks)
+// ACTIVE PHYSICS PRESETS
 // ============================================================================
-/** Medium slam scale multiplier (measured in 3nccz benchmark). */
-export const SLAM_MEDIUM = 1.65;
 /** Dramatic slam scale multiplier (measured in fares_ref_1_niqab S04). */
 export const SLAM_DRAMATIC = 2.88;
-/** Fast whip transition duration alias (= WHIP_SEC, 0.36s). */
-export const WHIP_SNAP_SEC = WHIP_SEC;
-/** Cinematic whip-pan duration (23f @ 30fps, measured in fares_ref_1_niqab T14b). */
-export const WHIP_CINEMATIC_SEC = 0.77;
 /** Rhythmic beat-synced camera impact bump duration (~0.267s at 30fps). */
 export const IMPULSE_BUMP_FRAMES_30 = 8;
 /** Rack-focus DoF bokeh blur (>11x sharpness drop, fares_ref_1_niqab S03c->S04). */
@@ -110,8 +96,6 @@ export const RACK_FOCUS_BLUR_PX = 16;
 export const FADE_TO_BLACK_SEC = 0.733;
 /** Fast linear fade-to-black outro duration (20f @ 30fps, fares_ref_3_mosques S11). */
 export const FADE_TO_BLACK_FAST_SEC = 0.667;
-/** Cumulative epic Z-dolly zoom preset (measured in fares_ref_3_mosques S03: 1.000x -> 4.349x). */
-export const ZOOM_EPIC_DOLLY = 4.35;
 /** Default bottom alpha feather percentage for cutout blends (fares_ref_3_mosques S04). */
 export const BOTTOM_FEATHER_DEFAULT_PCT = 22;
 /** Default Gaussian blur radius (px @1080w) for color-matched self-glow halos (fares_ref_3_mosques S09). */
@@ -127,8 +111,11 @@ export const heavyEaseOut = Easing.bezier(0.16, 1.0, 0.30, 1.0);
 export const SPRING_MID = { damping: 18, stiffness: 175, mass: 0.78 };
 
 // ============================================================================
-// MATH & TIMING HELPERS
+// MATH, TIMING & ID HELPERS
 // ============================================================================
+export const sanitizeSvgId = (raw: string): string =>
+  raw.replace(/[^a-zA-Z0-9_-]/g, "_");
+
 export function prog(
   t: number,
   start: number,
@@ -192,18 +179,6 @@ export type InfoCardItem = {
   footerEn?: string;
 };
 
-export type CameraStation = {
-  startSec: number;
-  x: number;
-  y?: number;
-};
-
-export type CameraPose = {
-  x: number;
-  y: number;
-  scale: number;
-};
-
 export interface CameraZoomKeyframe {
   frame: number;
   scale: number;
@@ -214,8 +189,10 @@ export interface CameraZoomKeyframe {
 
 export interface CameraImpulseBump {
   startFrame: number;
-  peakFrame: number;
-  endFrame: number;
+  /** Peak blur frame; defaults to midpoint of FPS-normalized bump window. */
+  peakFrame?: number;
+  /** End frame; defaults to startFrame + IMPULSE_BUMP_FRAMES_30 * (fps / 30). */
+  endFrame?: number;
   /** Persistent horizontal delta (px @1080p) added across startFrame -> endFrame. */
   dxPx: number;
   /** Transient blur peak (SVG stdDeviation X @1080p). */
@@ -228,13 +205,6 @@ export type CamTrackPoint = [number, number, number, number];
 export type CamTrackSample = CamTrackPoint;
 
 export type CharacterShadowMode = "glow" | "directional" | "none";
-
-export type ParallaxOrb = {
-  x: number;
-  y: number;
-  r: number;
-  op: number;
-};
 
 export type SfxName =
   | "whoosh_deep"

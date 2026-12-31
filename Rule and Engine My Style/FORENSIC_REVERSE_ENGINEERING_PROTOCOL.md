@@ -6,7 +6,7 @@
 
 ---
 
-## The 6 Ironclad Laws (Zero-Shortcut Enforcement)
+## The 9 Ironclad Laws (Zero-Shortcut Enforcement)
 
 ### Law 1 — Dense Frame Sampling (NEVER Guess from Sparse Stills)
 You are **STRICTLY FORBIDDEN** from analyzing a reference video using 5–10 random frames or summarizing it from memory.

@@ -8,10 +8,8 @@ import {
   useVideoConfig,
 } from "remotion";
 import {
-  AmbientParallaxLayer,
   band,
   BehindHeroText,
-  CameraPose,
   CircularIrisWipe,
   COLORS,
   ConnectedBilingualBlock,
@@ -23,7 +21,6 @@ import {
   gentleSin,
   lerp,
   LightFlashReveal,
-  LivingCamera2D,
   MasterAudioTrack,
   midSmooth,
   OrganicSfxLayer,
@@ -36,6 +33,11 @@ import {
   softOut,
   SPRING_MID,
 } from "../engine";
+import {
+  AmbientParallaxLayer,
+  CameraPose,
+  LivingCamera2D,
+} from "../legacy/LegacyOpenWorld";
 
 // ============================================================================
 // VIDEO 02: تزيين الحرام (الربا ← فائدة) — 74.57s (4474 frames @ 60fps)

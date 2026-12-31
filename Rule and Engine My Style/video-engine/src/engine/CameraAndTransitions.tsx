@@ -56,6 +56,7 @@ const DEFAULT_PARALLAX_ORBS: ParallaxOrb[] = [
   { x: 7550, y: 540, r: 290, op: 0.06 },
 ];
 
+/** @deprecated Legacy v1 ambient parallax layer. Use CameraZoom / AxisWhipSwap / CornerSpotlightBackdrop instead. */
 export const AmbientParallaxLayer: React.FC<{
   camX: number;
   camY: number;
@@ -139,6 +140,7 @@ export const AmbientParallaxLayer: React.FC<{
 // LIVING CAMERA 2D (True 2D Open-World Camera: X + Y + Scale + Velocity Blur)
 // Moves smoothly across 2D stations with ZERO vertical dividers.
 // ============================================================================
+/** @deprecated Legacy v1 2D open-world camera rig. Use CameraZoom / AxisWhipSwap / CornerSpotlightBackdrop instead. */
 export const LivingCamera2D: React.FC<{
   pose: CameraPose;
   prevPose: CameraPose;
@@ -202,6 +204,7 @@ export const LivingCamera2D: React.FC<{
 //   Z layers (Text +42px, PopAssets +60px, Characters 0px, BehindText -195px)
 //   visibly separate in parallax even during zooms!
 // ============================================================================
+/** @deprecated Legacy v1 3D open-world camera rig. Use CameraZoom / AxisWhipSwap / CornerSpotlightBackdrop instead. */
 export const LivingCamera3D: React.FC<{
   pose: CameraPose;
   prevPose: CameraPose;
@@ -324,6 +327,7 @@ function evaluateCameraPos(
   return { x, y };
 }
 
+/** @deprecated Legacy v1 open-world canvas wrapper. Use CameraZoom / AxisWhipSwap / CornerSpotlightBackdrop instead. */
 export const OpenWorldCanvas: React.FC<{
   stations: CameraStation[];
   panSec?: number;
@@ -1532,6 +1536,8 @@ export const CameraZoom: React.FC<{
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+
+  if (!keys || keys.length === 0) return <>{children}</>;
 
   let scale = keys[0].scale;
   let x = keys[0].x ?? 0;

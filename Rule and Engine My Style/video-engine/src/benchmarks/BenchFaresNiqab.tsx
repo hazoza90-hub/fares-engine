@@ -339,6 +339,7 @@ const ShotsS01S02: React.FC = () => {
             width={cloudW0 * 1.15}
             height={cloudH0 * 1.25}
             tileSize={12}
+            colors={["#037AFA", "#4EA4FF", "#FFFFFF", "#0251A8"]}
           />
 
           {/* Woman Pose A (Upright, looking UP-LEFT toward her thought bubble) */}
@@ -1043,6 +1044,8 @@ const ShotsS09S10: React.FC = () => {
             [650, 1.12],
             [693, 1.10],
           ]}
+          words={["طاعة", "والزواج", "رزق"]}
+          textColor="#0A64C4"
         />
 
         {/* S09 Clock Caption: نفسه نفس باقي الأرزاق (f0656+) */}

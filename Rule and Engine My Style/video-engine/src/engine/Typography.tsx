@@ -696,7 +696,7 @@ export const HorizontalInfoCards: React.FC<{
                   letterSpacing: 1,
                 }}
               >
-                {card.footerEn ?? "CLASSICAL TAFSIR TRADITION"}
+                {card.footerEn ?? ""}
               </div>
             </div>
           );
@@ -707,9 +707,10 @@ export const HorizontalInfoCards: React.FC<{
 };
 
 // ============================================================================
-// TYPOGRAPHY 6: STACKED EMPHASIS LIST (Opt-in vertical RTL beat-by-beat list)
+// TYPOGRAPHY 6: STACKED EMPHASIS LIST (Benchmark-only — banned for channel videos)
 // Promoted from 3nccz benchmark. Heavy ease-out slide-up reveal per beat.
 // ============================================================================
+/** @deprecated Legacy v1 / benchmark-only stacked list (BANNED for channel videos). Use PerWordBlurText / ConnectedBilingualBlock instead. */
 export const StackedEmphasisList: React.FC<{
   words: Array<{ text: string; atFrame: number }>;
   fontFamily?: string;
@@ -807,7 +808,7 @@ export const KineticTrackText: React.FC<{
   fontFamily = FONT_AR,
   fontSize = 80,
   fontWeight = 600,
-  color = "#055D84",
+  color = COLORS.creamText,
   centerY,
   baseCenterX = 540,
   driftStartFrame = 0,
@@ -940,6 +941,8 @@ export interface PerWordSpec {
   text: string;
   atFrame: number;
   revealFrames?: number;
+  /** Optional reveal duration in seconds (default 7/30s -> 7f @ 30fps, 14f @ 60fps). */
+  revealSec?: number;
   blurFromPx?: number;
   skewXDeg?: number;
   slideXFromPx?: number;
@@ -970,6 +973,7 @@ export const PerWordBlurText: React.FC<{
   style,
 }) => {
   const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
 
   return (
     <div
@@ -987,7 +991,8 @@ export const PerWordBlurText: React.FC<{
     >
       {words.map((w, idx) => {
         if (frame < w.atFrame) return null;
-        const dur = w.revealFrames ?? 7;
+        const defaultRevealFrames = Math.max(1, Math.round((w.revealSec ?? 7 / 30) * fps));
+        const dur = w.revealFrames ?? defaultRevealFrames;
         const p = interpolate(frame, [w.atFrame, w.atFrame + dur], [0, 1], {
           extrapolateLeft: "clamp",
           extrapolateRight: "clamp",
@@ -998,8 +1003,8 @@ export const PerWordBlurText: React.FC<{
         const dx = lerp(w.slideXFromPx ?? 0, 0, p);
         const dy = lerp(w.dropYFromPx ?? 0, 0, p);
         const shadow = w.glow
-          ? `0 0 ${glowBlur}px ${glowColor}, 0 0 ${Math.round(glowBlur * 0.45)}px rgba(255,255,255,0.95), 0 4px 16px rgba(0,25,65,0.35)`
-          : "0 4px 16px rgba(0,20,60,0.32)";
+          ? `0 0 ${glowBlur}px ${glowColor}, 0 0 ${Math.round(glowBlur * 0.45)}px rgba(255,255,255,0.95), 0 4px 16px rgba(18,10,6,0.45)`
+          : "0 4px 16px rgba(18,10,6,0.45)";
 
         return (
           <span

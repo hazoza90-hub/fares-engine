@@ -16,7 +16,9 @@ param(
 
     [string]$Frames = "",
 
-    [string]$PatchBaseVideo = ""
+    [string]$PatchBaseVideo = "",
+
+    [double]$Fps = 0
 )
 
 $ErrorActionPreference = "Stop"
@@ -64,7 +66,7 @@ try {
     }
     elseif (-not [string]::IsNullOrWhiteSpace($PatchBaseVideo)) {
         if ($Draft) {
-            throw "-PatchBaseVideo cannot be combined with -Draft (patches must render at full 1080x1920 @ 60fps)."
+            throw "-PatchBaseVideo cannot be combined with -Draft (patches must render at full resolution and source FPS)."
         }
         if ([string]::IsNullOrWhiteSpace($Frames)) {
             throw "-PatchBaseVideo requires -Frames `"start-end`" (e.g. -Frames `"3120-3720`")."
@@ -88,9 +90,28 @@ try {
             throw "Invalid -Frames range: end frame ($EndFrame) is less than start frame ($StartFrame)."
         }
 
+        $ResolvedFps = $Fps
+        if ($ResolvedFps -le 0 -and (Get-Command ffprobe -ErrorAction SilentlyContinue)) {
+            $RateRaw = (& ffprobe -v error -select_streams v:0 -show_entries stream=r_frame_rate -of default=noprint_wrappers=1:nokey=1 "$PatchBaseVideo" 2>$null | Select-Object -First 1)
+            if ($RateRaw -match '^\s*(\d+(?:\.\d+)?)\s*/\s*(\d+(?:\.\d+)?)\s*$') {
+                $Num = [double]::Parse($Matches[1], $Invariant)
+                $Den = [double]::Parse($Matches[2], $Invariant)
+                if ($Den -gt 0) {
+                    $ResolvedFps = $Num / $Den
+                }
+            }
+            elseif ($RateRaw -match '^\s*(\d+(?:\.\d+)?)\s*$') {
+                $ResolvedFps = [double]::Parse($Matches[1], $Invariant)
+            }
+        }
+        if ($ResolvedFps -le 0) {
+            $ResolvedFps = 60.0
+        }
+        $FpsStr = $ResolvedFps.ToString("0.######", $Invariant)
+
         $NextFrame = $EndFrame + 1
-        $StartSec = ($StartFrame / 60.0).ToString("0.######", $Invariant)
-        $EndSec = ($NextFrame / 60.0).ToString("0.######", $Invariant)
+        $StartSec = ($StartFrame / $ResolvedFps).ToString("0.######", $Invariant)
+        $EndSec = ($NextFrame / $ResolvedFps).ToString("0.######", $Invariant)
 
         $PatchDir = Join-Path $EngineDir "cache\patches"
         if (-not (Test-Path -LiteralPath $PatchDir)) {
@@ -110,9 +131,9 @@ try {
 
         $TotalSw = [System.Diagnostics.Stopwatch]::StartNew()
 
-        Write-Host "[PATCH 1/2] Rendering $CompId frames $StartFrame-$EndFrame (${StartSec}s -> ${EndSec}s) -> $PatchPath" -ForegroundColor Cyan
+        Write-Host "[PATCH 1/2] Rendering $CompId frames $StartFrame-$EndFrame (${StartSec}s -> ${EndSec}s @ ${FpsStr}fps) -> $PatchPath" -ForegroundColor Cyan
         $RemotionSw = [System.Diagnostics.Stopwatch]::StartNew()
-        & npx remotion render $Entry $CompId "$PatchPath" --frames="$StartFrame-$EndFrame" --codec=h264 --pixel-format=yuv420p --crf=$Crf --browser-executable="$BrowserExecutable"
+        & npx remotion render $Entry $CompId "$PatchPath" --frames="$StartFrame-$EndFrame" --codec=h264 --pixel-format=yuv420p --image-format=png --crf=$Crf --browser-executable="$BrowserExecutable"
         $RemotionSw.Stop()
         if ($LASTEXITCODE -ne 0) {
             throw "Remotion patch render failed with exit code $LASTEXITCODE"
@@ -131,7 +152,7 @@ try {
         & ffmpeg -y -i "$PatchBaseVideo" -i "$PatchPath" `
             -filter_complex "$FilterComplex" `
             -map "[vout]" -map "[aout]" `
-            -c:v libx264 -preset veryfast -crf $Crf -pix_fmt yuv420p -r 60 `
+            -c:v libx264 -preset veryfast -crf $Crf -pix_fmt yuv420p -r $FpsStr `
             -c:a aac -b:a 192k -ar 48000 -ac 2 `
             "$FfmpegOutPath"
         $FfmpegSw.Stop()
@@ -171,8 +192,8 @@ try {
             Write-Host "[DRAFT 486x864 JPEG ultrafast] $CompId -> $OutPath" -ForegroundColor Cyan
         }
         else {
-            $RenderArgs += @("--codec=h264", "--pixel-format=yuv420p", "--crf=$Crf", "--browser-executable=$BrowserExecutable")
-            Write-Host "[RENDER 60FPS] $CompId -> $OutPath" -ForegroundColor Cyan
+            $RenderArgs += @("--codec=h264", "--pixel-format=yuv420p", "--image-format=png", "--crf=$Crf", "--browser-executable=$BrowserExecutable")
+            Write-Host "[RENDER 60FPS PNG] $CompId -> $OutPath" -ForegroundColor Cyan
         }
 
         $Sw = [System.Diagnostics.Stopwatch]::StartNew()

@@ -13,7 +13,10 @@
 * اقرأ `CHANNEL_STYLE_BIBLE.md` كاملاً قبل أي تخطيط أو توليد أصول أو كتابة كود.
 * تأكد من حفظ القيم المغلقة:
   * الألوان: إسبريسو غامق، Crimson-Espresso، كريمي دافئ `#F4EEE4`، ذهبي `#F5D8A8`، قرمزي `#D23434`.
-  * الفيزياء والكاميرا الحيّة (الافتراضية الرسمية **`LivingCamera3D`** 2.5D/3D): `PAN_SEC = 0.50`، `OTS_SEC = 0.55`، `IRIS_SEC = 0.58`، `FLASH_SEC = 0.38`، `WORD_FADE_SEC = 0.16`، `MAX_CAM_BLUR = 7`، `perspective: 950px`، Optical Z-Dolly، Banking (`rotateY ±9.5°` / `rotateX ±5.5°`)، Z-Arc swoops (حتى `-230px`)، Orbit (`±2.6°` yaw / `±1.1°` pitch)، وطبقات العمق (`--cam-text-z: 42px`, `--cam-pop-z: 60px`, `--cam-card-z: 75px`, `--cam-behind-z: -195px`, الشخصيات `0px`)، وحركة كاميرا مقصودة كل `2–3` ثواني (Accent Push-In `1.22x–1.62x` خلال `0.40–0.55s` + Reframing + Pull-Back).
+  * الفيزياء والكاميرا والتأطير الجريء (**Bold Fares Cinema Framing & Camera Law**):
+    * **التأطير:** الشخصية + النصوص الحركية معاً تحتل **`70–88%` من الكادر**، والشخصيات مؤطّرة قريباً وحميمياً (مقصوصة بشكل طبيعي عند منتصف الساق أو الخصر `mid-calf / waist`).
+    * **الزوم الجريء والانتقالات:** `CameraZoom` جريء **`1.5×–4.35×`** (`ZOOM_EPIC_DOLLY = 4.35`، `SLAM_DRAMATIC = 2.88`، `SLAM_MEDIUM = 1.65`)، `WHIP_SNAP_SEC = 0.36`، `WHIP_CINEMATIC_SEC = 0.77` (`23f @ 30fps`)، `DirectionalBlurFilter` اتجاهي حتى **`42px`** داخل `AxisWhipSwap`، `IMPULSE_BUMP_FRAMES_30 = 8` (`CameraImpulseBumps`)، `RACK_FOCUS_BLUR_PX = 16`، `OTS_SEC = 0.55`، `IRIS_SEC = 0.58`، `FLASH_SEC = 0.38`، `FADE_TO_BLACK_SEC = 0.733` (`FADE_TO_BLACK_FAST_SEC = 0.667`).
+    * **الخلفية:** `CornerSpotlightBackdrop` النظيفة (صفر `dot-grid`/كرات صاخبة افتراضياً). *(تُحفظ `LivingCamera3D` و`LivingCamera2D` و`OpenWorldCanvas` و`AmbientParallaxLayer` كـ legacy/opt-in فقط).*
   * الهوية الرسمية المعتمدة للقناة: **«الدعوة إلى الله / CALLING TO ALLAH»** بأصولها النهائية داخل `Assets\shared\branding\` (`channel_logo_square_1x1.png`, `channel_logo_circle.png`, `channel_banner_16x9.png`).
   * الإخراج: `1080×1920` (9:16)، **`60fps`**، `H.264` (`yuv420p`)، `-14.0 LUFS` (`48000 Hz` Stereo).
 
@@ -28,17 +31,15 @@
   * تفريغ صوتي عبر `faster-whisper` باستخدام مصفوفة `numpy` 16kHz float32 مباشرة (لتفادي خطأ PyAV على Python 3.14) على الـ WAV النهائي المقصوص والمعادل.
 * لا تُقدّر توقيتات الكلمات بالتخمين أبداً — اعتمد على ملف الـ JSON الناتج.
 
-### 3) تحليل السكريبت Beat-by-Beat وخريطة العالم المفتوح الـ 2D وتدقيق الـ Assets
-* اقرأ/اسمع السكريبت كاملاً وقسّمه لمحطات (`Stations`) موزعة في **عالم مفتوح 2D حقيقي (`X + Y`)**:
-  * **ممنوع** رصّ كل المحطات على خط أفقي مسطح واحد (`y = 0`) بمسافات `2400px` فاضية!
-  * ضع المحطات بمسافات قريبة (`~1150–1550px`) قطرياً ورأسياً وأفقياً بحيث يدخل المشهد الجديد الكادر لحظة خروج القديم (**صفر فراغ أسود**).
-* **قانون الإخراج البصري لحظة بلحظة والميتافور الحركي (`Beat-by-Beat Visual Directing & Motion-Graphics Metaphors Law — Anti-Lazy-Sticker Rule` — إلزامي قبل الأصول والكود):**
+### 3) تحليل السكريبت Beat-by-Beat وتصميم اللقطات السينمائية وتدقيق الـ Assets
+* اقرأ/اسمع السكريبت كاملاً وقسّمه إلى لقطات ومشاهد سينمائية جريئة (`Scenes / Shots`) متتابعة بإيقاع سريع وحاد (**صفر فراغ أسود**، وتأطير قريب يملأ **`70–88%`** من الكادر).
+* **قانون السرد السينمائي الصافي لحظة بلحظة (`Pure Fares Cinema Storytelling Law` — إلزامي قبل الأصول والكود):**
   * **Zero "Lazy Noun-Sticker" Scenes (Anti-Template Law):** ممنوع تماماً الاعتماد على القالب الكسول `[Hero on right + 1 literal static icon on left + caption on top]` ثابتاً لمدة `5–8s` بينما الكاميرا فقط تعمل Zoom.
   * **Mandatory Second-by-Second Director Beat Sheet (`1–2s` Micro-Beats):** قبل توليد أي Assets أو كتابة كود Remotion، قسّم كل مشهد إلى نبضات **`1–2 second`** بحيث تضيف **كل نبضة** فعلاً بصرياً متعمداً (action / transformation / comparison / cause-and-effect / reveal) متزامناً مع الكلمات المنطوقة بالضبط. لا يُسمح ببقاء أي كادر ثابت بصرياً لأكثر من **`~2 seconds`** دون تقدّم بصري ذي معنى.
-  * **Visual Metaphors & Kinetic Motion Graphics Over Literal Clipart:** عبّر عن *الفكرة والتباين العاطفي* لا عن الأسماء الحرفية فقط — ادمج رسوم القصة المخصّصة مع موشن جرافيكس تحريري مبرمج بـ Remotion (قوائم تحقق حيّة بعلامات **`✓`/`✗`** متحركة، كشف `comfort-bubble vs. true-scale pull-back`، عدّادات ومؤشرات قياس متحركة `meters/gauges`، خطوط زمنية `1 → 2 → 3`، تحوّلات تباين المقياس `scale-contrast morphs`، انزياح الستائر/انفتاح الأبواب `parting veils / opening doors`).
-  * **Subtle Alive Motion on Characters & Props:** امنح الشخصيات والعناصر الأساسية حركة عضوية ناعمة ومدروسة (تنفّس/طفو خفيف `gentle breathing/floating`، ميل/تأكيد مقياس تفاعلي مع النبرات المنطوقة `subtle reactive tilt/scale emphasis on spoken accents`، وذرّات ضوء عائمة `ambient floating light motes`) حتى تبدو المشاهد مُخرجة وحيّة لا ملصقات صلبة.
-* **إيقاع بصري وكاميرا حيّة إلزامي:** حدث بصري جديد + حركة كاميرا مقصودة كل **`2–3s`** (`Accent Push-In` من `1.22x–1.62x` خلال `0.40–0.55s`، أو `Reframing` بين العناصر، أو `Pull-Back` لـ OTS/مقارنة) — **ممنوع** الزوم البطيء الميت (`1.00 → 1.16` على 10 ثواني)!
-* **قاعدة الزوم المستمر الحيّ بدون انجراف (`Continuous Alive Zoom Creep — Zoom Only, Zero Drift`):** في لحظات الثبات/اللقطات الواسعة بين الحركات، تواصل الكاميرا تقريبًا ناعمًا مستمرًا (`~3.5%/ثانية`) فقط فوق الـ `Accent Push-Ins`، **وممنوع إضافة انجراف X/Y مستمر أثناء الثبات (`Zero Hold Drift`)**.
+  * **Pure Fares Cinema Storytelling (Zero Dashboard/SaaS Widgets):** عبّر عن *العاطفة والتباين الدرامي* عبر **التأطير الحميمي للشخصيات، تبديل الوضعيات واتجاهات النظر (`CharacterPoseSwap` + `flipX`)، التايبوجرافي العربي الضخم الحركي (`PerWordBlurText`)، تحوّلات الإضاءة والسبوتلايت (`CornerSpotlightBackdrop`)، عزل العمق البصري (`RackFocusBackdrop`)، والميتافور البصري النظيف** (`ThoughtBubblePop`، `DocumentHighlightCard`، `PortraitQuoteSwapCard`، `HorizonStackReveal`). **ممنوع نهائياً (BANNED):** أشرطة التقدّم (Dashboard progress bars)، الحلقات الدائرية للنسب المئوية (circular percentage rings)، العدّادات والمؤشرات الرقمية، الخطوط الزمنية بشكل HUD، قوائم التحقق الشركاتية، وودجات SaaS السفلية!
+  * **Subtle Alive Motion on Characters & Props:** امنح الشخصيات والعناصر الأساسية حركة عضوية ناعمة ومدروسة (تنفّس خفيف، ميل/تأكيد مقياس تفاعلي مع النبرات المنطوقة، وتبديل حاد للنظرات والوضعيات عبر `CharacterPoseSwap` + `flipX`) حتى تبدو المشاهد مُخرجة سينمائياً وحيّة لا ملصقات صلبة ولا واجهات PowerPoint.
+* **إيقاع بصري وكاميرا سينمائية جريئة إلزامية:** حدث بصري جديد + حركة كاميرا مقصودة كل **`2–3s`** عبر **`CameraZoom` الجريء (`1.5×–4.35×`)** و`ZoomLanding` و`CameraImpulseBumps` و`AxisWhipSwap` (`WHIP_SNAP_SEC = 0.36s` / `WHIP_CINEMATIC_SEC = 0.77s` مع `42px` `DirectionalBlurFilter`) — **ممنوع** الزوم الخجول أو البطيء الميت (`1.00 → 1.16` أو حصر الزوم تحت `1.62x`)!
+* **قاعدة الزوم المستمر الحيّ بدون انجراف (`Continuous Alive Zoom Creep — Zoom Only, Zero Drift`):** في لحظات الثبات القصيرة بين الحركات، تواصل الكاميرا تقريبًا ناعمًا مستمرًا في الـ `scale` فقط، **وممنوع إضافة انجراف X/Y مستمر أثناء الثبات (`Zero Hold Drift`)**.
 * **قانون تعدد الوضعيات والأصول الدقيقة بلا حدّ أقصى (`Unlimited Poses & Assets Law — Anti-Laziness Asset Rule` — إلزامي):**
   * **NEVER** artificially cap character poses or custom assets to 1–2 reused PNGs! Analyze every script **clause-by-clause** and request as many distinct poses, expressions/gaze directions, context-accurate outfits, or bespoke props as needed — providing ready-to-copy **Gemini Nano Banana** prompts for the user whenever needed — so every single beat lands at peak quality.
 * **أولوية جلب الأصول (بدون استسهال أو رسم مباني بدائية بالكود):**
@@ -82,34 +83,35 @@
   * `sound Effect\pro_sfx\*` → `public\pro_sfx\`
 * ملاحظة: لا يمس السكربت مجلد `public\audio\` لضمان بقاء ملفات الصوت المعايرة. لا تُنسخ ملفات `.jpg` الخام من `raw_flow\` أو `real_assets\` إلى `public\assets\`.
 
-### 7) تركيب الفيديو باستخدام وحدات المحرك المغلقة وقوانين العالم الحيّ والنص المدمج
+### 7) تركيب الفيديو بأدوات المحرك السينمائية المحدّثة (`Fares Cinema Primary Toolkit`)
 * أنشئ ملف الفيديو داخل `src\videos\<VideoName>.tsx` وسجّله في `src\Root.tsx`.
-* **استورد فقط من `../engine`** (`tokens.ts`, `Typography.tsx`, `CameraAndTransitions.tsx`, `AudioLayer.tsx`):
-  * **`LivingCamera3D` (الافتراضية الرسمية 2.5D/3D!) + `AmbientParallaxLayer`** مع `CameraPose` و`ParallaxOrb`:
-    * `perspective: 950px`، Optical Z-Dolly من `pose.scale`، Banking (`rotateY ±9.5°`, `rotateX ±5.5°`)، Z-Arc swoops (حتى `-230px`)، Orbit (`±2.6°` yaw / `±1.1°` pitch)، ومتغيرات العمق (`--cam-text-z: 42px` لمنع قصّ اليمين في OTS، `--cam-pop-z: 60px`، `--cam-card-z: 75px`، `--cam-behind-z: -195px`، الشخصيات `0px`).
-    * *(تُبقى `LivingCamera2D` و`OpenWorldCanvas` فقط للتوافق العكسي مع المشاريع القديمة.)*
-  * `CrimsonMoodLayer`، `CircularIrisWipe`، `LightFlashReveal`، `OverTheShoulderHero` (في `screen-space` خارج `LivingCamera3D` لعمق Parallax حقيقي)، `ProhibitionStamp`، `PopAsset`
-  * `ConnectedBilingualBlock`، `SideEditorialCallout`، `BehindHeroText`، `QuranCard`، `HorizontalInfoCards`
-  * `MasterAudioTrack`، `OrganicSfxLayer`
-* **تنفيذ نبضات الميتافور والحركة الحيّة (إلزامي وفق `Beat Sheet` الخطوة 3):** ابرمج عناصر الموشن جرافيكس التحريرية (`✓`/`✗`، `comfort-bubble`، `meters/gauges`، `1 → 2 → 3`، `morphs`، `parting veils/doors`) وطبقات الحركة الحيّة الناعمة على الشخصيات والعناصر (`gentle breathing/floating`، `reactive tilt/scale` على النبرات، `ambient floating light motes`) بحيث لا يبقى أي كادر ثابتاً لأكثر من `~2 seconds`.
-* **قانون النص كجزء من المشهد (`Scene-Integrated Typography` — إلزامي):**
-  * قرّب النصوص مباشرة (**`40–100px`**) فوق/بجانب/تحت العنصر المتحدث عنه (مثلاً `top: 525–600` فوق الرأس/الأيقونة بدلاً من `top: 280`).
-  * **منع التكرار فوق اليافطات والأختام:** عند كتابة العربي داخل يافطة/تاج يتبني كلمة بكلمة مع زوم الكاميرا، يُكتفى بسطر إنجليزي رشيق فوق حافة اليافطة مباشرة بدون تكرار العربي أعلى الشاشة.
-  * ادمج كلمات المعادلات فوق/تحت الأيقونات مباشرة (`مال` فوق الفلوس + `مقابل الزمن` فوق الساعة الرملية + `= ربا!` تحتهم)، والمقارنات فوق وتحت كل أيقونة مع Reframing، والحوار فوق كل متكلم في جهته.
-  * احسب عرض النصوص وموضعها عند كل Push-In (`left + width` حول هدف الكاميرا) لتفادي أي قصّ على الحواف.
+* **استورد فقط من `../engine`** — **الأدوات الأساسية المعتمدة (Primary Toolkit):**
+  * **الخلفيات والكاميرا والانتقالات:** `CornerSpotlightBackdrop`، `CameraZoom`، `AxisWhipSwap`، `DirectionalBlurFilter`، `RackFocusBackdrop`، `ZoomLanding`، `CameraImpulseBumps`، `PixelSlitPortalReveal`، `PixelMosaicWipe`، `SilhouetteMatchCut`، `VerticalCollapseWipe`، `RadialZoomThroughCut`، `CircularIrisWipe` (للقرآن والتحول الكريمي فقط)، `FadeToBlack`.
+  * **القصّ والإضاءة والشخصيات والميتافور:** `CharacterPoseSwap` (مع `flipX` لتغيير النظرة)، `SelfGlowWrapper`، `FeatheredCutout`، `ThoughtBubblePop`، `HorizonStackReveal`، `DocumentHighlightCard`، `PortraitQuoteSwapCard`.
+  * **التايبوجرافي:** `PerWordBlurText` (الأساسي للنبضات العربية الضخمة `76–108px`، `1–4` كلمات)، `KineticTrackText`، `QuranCard` (كريمي دافئ 100% بدون أي برواز أو خط أو مؤشر يد).
+  * **الصوت:** `MasterAudioTrack`، `OrganicSfxLayer`.
+  * *(Legacy / Opt-In ONLY — لا تُستخدم افتراضياً إلا عند طلب صريح: `LivingCamera3D`، `LivingCamera2D`، `OpenWorldCanvas`، `AmbientParallaxLayer`، `ConnectedBilingualBlock`).*
+* **تنفيذ نبضات السرد السينمائي الصافي (إلزامي وفق `Beat Sheet` الخطوة 3):** اعتمد التأطير الحميمي (`70–88%` من الكادر، قصّ طبيعي عند منتصف الساق أو الخصر)، تبديل الوضعيات والنظرات (`CharacterPoseSwap` + `flipX`)، النبضات النصية الضخمة بجانب الرأس/الكتف/اليد (`PerWordBlurText`)، تحوّلات الإضاءة (`CornerSpotlightBackdrop`)، والـ Rack-Focus DoF (`RackFocusBackdrop`) بحيث لا يبقى أي كادر ثابتاً لأكثر من `~2 seconds`.
+* **قانون العربية الجريئة أولاً (`Kinetic Arabic-First Focal Typography Law` — إلزامي):**
+  * **الأصل هو العربية الضخمة المتوهّجة (`76–108px`، `1–4` كلمات ضاربة في كل نبضة)** موضوعة مباشرة بجانب رأس الشخصية أو كتفها أو يدها (`40–100px`).
+  * **ممنوع** فقرات الترجمة الإنجليزية الصغيرة الإجبارية أو تثبيت النصوص في سقف الشاشة (`top: 280` أو `top: 525–600`) مع فراغ ميت بين النص والشخصية! (`ConnectedBilingualBlock` اختياري فقط عند طلب المستخدم صراحةً لترجمة إنجليزية).
+  * **منع التكرار فوق اليافطات والوثائق:** عند عرض النص العربي داخل يافطة/وثيقة (`DocumentHighlightCard` / `PortraitQuoteSwapCard`)، يُسلّط عليها الزوم والتمييز مباشرة بدون تكرار النص أعلى الشاشة.
+  * احسب موضع النص وحجمه مع حركة `CameraZoom` لتفادي أي قصّ على الحواف.
 
 > ### قائمة المحظورات المطلقة (صفر تهاون)
-> 1. ❌ **ممنوع** الأعمدة الرأسية المرصوصة كلمة تحت كلمة.
-> 2. ❌ **ممنوع** تقطيع الإنجليزي لقطع منفصلة فوق كل كلمة عربية (الإنجليزي جملة متصلة طبيعية `LTR`).
-> 3. ❌ **ممنوع** رصّ كل المحطات على خط أفقي مسطح واحد (`y = 0`) بمسافات `2400px` فاضية أو إضافة أي خطوط/فواصل عمودية بين المشاهد.
-> 4. ❌ **ممنوع** الزوم البطيء الميت (`1.00 → 1.16` على 10 ثواني) — يجب تحريك الكاميرا بقصد كل `2–3` ثواني، وإضافة **انجراف X/Y مستمر أثناء الثبات** (فقط `Continuous Alive Zoom Creep` `~3.5%/s` في الـ `scale` بدون أي انجراف `X/Y`!).
-> 5. ❌ **ممنوع** تثبيت النصوص في سقف الشاشة (`top: 280`) بمسافة `400–500px` بعيداً عن العناصر أو تكرار العربي فوق يافطة مكتوبة بالفعل.
+> 1. ❌ **ممنوع** ودجات الداشبورد وPowerPoint/SaaS: أشرطة التقدّم (progress bars)، الحلقات الدائرية للنسب المئوية (circular percentage rings)، العدّادات والمؤشرات الرقمية، الخطوط الزمنية بشكل HUD، قوائم التحقق الشركاتية، وودجات SaaS السفلية.
+> 2. ❌ **ممنوع** الزوم الخجول (`1.00 → 1.16` أو سقف `1.62x`) أو تصغير الشخصيات لحشرها كاملة من الرأس للقدم داخل الكادر — الشخصية + النص يجب أن تملأ **`70–88%` من الكادر** مع قصّ طبيعي عند منتصف الساق أو الخصر.
+> 3. ❌ **ممنوع** فرض شبكات النقاط (`dot-grid`) أو الكرات المضيئة الصاخبة (`AmbientParallaxLayer`) أو إضافة انجراف `X/Y` مستمر أثناء الثبات (`Zero Hold Drift`).
+> 4. ❌ **ممنوع** فرض ترجمة إنجليزية كاملة أو فقرات سقفية صغيرة فوق كل نبضة (`ConnectedBilingualBlock` اختياري فقط عند الطلب الصريح) — الأساس **`1–4` كلمات عربية ضخمة متوهّجة (`76–108px`)** بجانب الرأس/الكتف/اليد.
+> 5. ❌ **ممنوع** الأعمدة الرأسية المرصوصة كلمة تحت كلمة، وتقطيع الإنجليزي لقطع منفصلة فوق كل كلمة عربية (عند تفعيله اختيارياً)، وتكرار النص العربي فوق يافطة/وثيقة مكتوبة بالفعل.
 > 6. ❌ **ممنوع** إضافة أي موسيقى خلفية نهائياً (صوت المتحدث `-14 LUFS` + مؤثرات عضوية خفيفة `0.20–0.28` فقط).
 > 7. ❌ **ممنوع** وضع أي برواز أو إطار أو خط أو مؤشر يد على `QuranCard`.
 > 8. ❌ **ممنوع** وضع أي مربعات أو إطارات حول الأيقونات الحرة (`PopAsset`).
-> 9. ❌ **ممنوع** تداخل جملتين أو دخول شخصية فوق نص القراءة الأساسي (`Zero Overlap`).
-> 10. ❌ **ممنوع** رسم مباني أو مشاهد بدائية بالكود أو استخدام تمايل **كاميرا** عشوائي مستمر (`floatX/Y/Rot = 0` على الكاميرا؛ المسموح والمطلوب هو حركة حيّة عضوية ناعمة ومدروسة على الشخصيات والعناصر: تنفّس/طفو خفيف، ميل/مقياس تفاعلي مع النبرات، وذرّات ضوء عائمة).
+> 9. ❌ **ممنوع** تداخل نبضتين أو دخول شخصية فوق نص القراءة الأساسي (`Zero Overlap`).
+> 10. ❌ **ممنوع** رسم مباني أو مشاهد بدائية بالكود أو استخدام تمايل **كاميرا** عشوائي مستمر (`floatX/Y/Rot = 0` على الكاميرا).
 > 11. ❌ **ممنوع** مشاهد «الستيكر الكسول» (`Zero "Lazy Noun-Sticker" Scenes`): قالب `[Hero on right + 1 literal static icon on left + caption on top]` ثابتاً لـ `5–8s` مع Zoom فقط، أو ترك أي كادر ثابتاً بصرياً لأكثر من **`~2 seconds`** دون نبضة إخراجية/تحوّل/مقارنة/كشف ذي معنى.
+> 12. ❌ **Zoom Framing Geometry Law:** NEVER start a shot with a character already at `80–85%` screen height and zoom into their face (`130%` claustrophobic crop). Start comfortably wide (`30–45%` height) and push/pan into intimate framing (`60–75%` height).
+> 13. ❌ **Zero "Hero + Text Only" Shots Law:** NEVER run more than `3 seconds` showing just a lone character standing in an empty void with floating words. Every `2–3 second` beat MUST introduce a concrete, distinct visual world, real prop, spatial contrast, or story object agreed upon in the Visual Storyboard.
 
 ### 8) فحص TypeScript + فريمات QA + الرندر النهائي + المراجعة
 1. تحقق من سلامة الأنواع (0 أخطاء إلزامياً):

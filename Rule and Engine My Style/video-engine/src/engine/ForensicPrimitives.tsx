@@ -14,6 +14,7 @@ import {
   BOTTOM_FEATHER_DEFAULT_PCT,
   CHARCOAL_STUDIO_BG,
   CharacterShadowMode,
+  COLORS,
   CREAM_BG,
   CRIMSON_SPOTLIGHT_BR,
   CRIMSON_STUDIO_BG,
@@ -131,7 +132,7 @@ export const PixelMosaicWipe: React.FC<{
   endFrame,
   tileSize = 28,
   direction = "ltr",
-  accentColor = "#037AFA",
+  accentColor = "#2C1B12",
   children,
 }) => {
   const frame = useCurrentFrame();
@@ -226,7 +227,7 @@ export const PixelShatterOverlay: React.FC<{
   width,
   height,
   tileSize = 20,
-  colors = ["#037AFA", "#4EA4FF", "#FFFFFF", "#0251A8"],
+  colors = ["#D99B43", "#F5D8A8", "#FAF5EE", "#9A5B22"],
 }) => {
   const frame = useCurrentFrame();
   if (frame < startFrame || frame > endFrame) return null;
@@ -471,6 +472,7 @@ export const GlowPillMorph: React.FC<{
   /** Optional scale keyframes for living zoom motion */
   scaleKeys?: Array<[number, number]>;
   words?: [string, string, string];
+  textColor?: string;
 }> = ({
   appearFrame,
   word2Frame,
@@ -483,9 +485,11 @@ export const GlowPillMorph: React.FC<{
   centerXKeys,
   centerYKeys,
   scaleKeys,
-  words = ["طاعة", "والزواج", "رزق"],
+  words = ["...", "...", "..."],
+  textColor = COLORS.bronzeActive,
 }) => {
   const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
   if (frame < appearFrame || frame > exitEndFrame) return null;
 
   const evalKeys = (keys: Array<[number, number]>) => {
@@ -520,7 +524,8 @@ export const GlowPillMorph: React.FC<{
     exitOp = 1 - pExit;
   }
 
-  const appearP = interpolate(frame, [appearFrame, appearFrame + 6], [0, 1], {
+  const appearDur = Math.max(1, Math.round(6 * (fps / 30)));
+  const appearP = interpolate(frame, [appearFrame, appearFrame + appearDur], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: heavyEaseOut,
@@ -543,7 +548,7 @@ export const GlowPillMorph: React.FC<{
   const pillWord =
     frame >= word3Frame ? words[2] : frame >= word2Frame ? words[1] : words[0];
 
-  const clockFrames = Math.max(0, frame - morphPeakFrame);
+  const clockFrames = Math.max(0, frame - morphPeakFrame) * (30 / fps);
   const secDeg = 200 + clockFrames * 6.5;
   const minDeg = 35 + clockFrames * 0.4;
   const hrDeg = 28 + clockFrames * 0.05;
@@ -611,7 +616,7 @@ export const GlowPillMorph: React.FC<{
               fontFamily: FONT_AR,
               fontWeight: 700,
               fontSize: pillWord.length >= 6 ? 68 : 78,
-              color: "#0A64C4",
+              color: textColor,
               direction: "rtl",
               paddingBottom: 6,
             }}
@@ -906,7 +911,7 @@ export const ThoughtBubblePop: React.FC<{
             viewBox="0 0 260 220"
             style={{
               overflow: "visible",
-              filter: "drop-shadow(0 12px 24px rgba(0,25,65,0.28))",
+              filter: "drop-shadow(0 12px 24px rgba(18,10,6,0.45))",
             }}
           >
             <path
@@ -1367,7 +1372,7 @@ export const WhiteCardFlashWipe: React.FC<{
   heightPct?: number;
 }> = ({
   flashFrame,
-  durationFrames = 2,
+  durationFrames,
   color = STUDIO_WHITE,
   leftPct = 21.5,
   topPct = 25.5,
@@ -1375,8 +1380,10 @@ export const WhiteCardFlashWipe: React.FC<{
   heightPct = 49,
 }) => {
   const frame = useCurrentFrame();
-  if (frame < flashFrame || frame >= flashFrame + durationFrames) return null;
-  const p = (frame - flashFrame) / Math.max(1, durationFrames);
+  const { fps } = useVideoConfig();
+  const resolvedDuration = durationFrames ?? Math.max(1, Math.round(2 * (fps / 30)));
+  if (frame < flashFrame || frame >= flashFrame + resolvedDuration) return null;
+  const p = (frame - flashFrame) / Math.max(1, resolvedDuration);
   const opacity = p === 0 ? 1 : lerp(0.92, 0.0, p);
   const scaleX = p === 0 ? 1.0 : 0.96;
   const xOffset = p === 0 ? 0 : 12;
@@ -1556,6 +1563,9 @@ export const DocumentHighlightCard: React.FC<{
   style,
 }) => {
   const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const defaultMarkerDur = Math.max(1, Math.round(8 * (fps / 30)));
+  const defaultBoxDur = Math.max(1, Math.round(7 * (fps / 30)));
 
   return (
     <div style={{ position: "absolute", inset: 0, ...style }}>
@@ -1605,7 +1615,7 @@ export const DocumentHighlightCard: React.FC<{
           {markers.map((m, idx) => {
             const p = interpolate(
               frame,
-              [m.atFrame, m.atFrame + (m.durationFrames ?? 8)],
+              [m.atFrame, m.atFrame + (m.durationFrames ?? defaultMarkerDur)],
               [0, 1],
               { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: heavyEaseOut }
             );
@@ -1633,7 +1643,7 @@ export const DocumentHighlightCard: React.FC<{
           {boxes.map((b, idx) => {
             const p = interpolate(
               frame,
-              [b.atFrame, b.atFrame + (b.durationFrames ?? 7)],
+              [b.atFrame, b.atFrame + (b.durationFrames ?? defaultBoxDur)],
               [0, 1],
               { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: heavyEaseOut }
             );
@@ -1692,24 +1702,25 @@ export const PortraitQuoteSwapCard: React.FC<{
   nameLine,
   quote1,
   quote2,
-  navyBannerColor = "#0D1831",
+  navyBannerColor = "#1E1916",
   quoteBodyColor = "#FDFCFF",
   ruleGradient = "linear-gradient(90deg, #6E1C28 0%, #F5F6E1 35%, #F5F6E1 65%, #6E1C28 100%)",
-  swapStartFrame = 503,
-  swapEndFrame = 506,
+  swapStartFrame = 30,
+  swapEndFrame,
 }) => {
   const frame = useCurrentFrame();
+  const resolvedSwapEnd = swapEndFrame ?? swapStartFrame + 3;
 
-  const swapP = interpolate(frame, [swapStartFrame, swapEndFrame], [0, 1], {
+  const swapP = interpolate(frame, [swapStartFrame, resolvedSwapEnd], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.inOut(Easing.quad),
   });
 
   const swapBlur =
-    frame >= swapStartFrame - 1 && frame <= swapEndFrame + 2
+    frame >= swapStartFrame - 1 && frame <= resolvedSwapEnd + 2
       ? Math.sin(
-          interpolate(frame, [swapStartFrame - 1, swapEndFrame + 2], [0, Math.PI], {
+          interpolate(frame, [swapStartFrame - 1, resolvedSwapEnd + 2], [0, Math.PI], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
           })

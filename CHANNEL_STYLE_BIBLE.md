@@ -62,76 +62,77 @@
 
 ---
 
-## 3. الترجمة والنصوص (ثنائية اللغة متصلة — النص كجزء من المشهد — صفر تداخل)
-* **جملة واحدة فقط في كل لحظة** متزامنة مع النطق (ممنوع تكديس جملتين فوق بعض؛ الجملة القديمة تختفي بالكامل قبل بدء الجملة الجديدة بـ `0.05s` على الأقل).
-* **جملة كاملة تعطي المعنى بالكامل** (ممنوع الاختصار المخلّ لـ 3 كلمات).
+## 3. النصوص الحركية الجريئة — العربية أولاً (`Kinetic Arabic-First Focal Typography Law` — صفر تداخل)
+* **جملة/نبضة واحدة فقط في كل لحظة** متزامنة مع النطق (ممنوع تكديس عبارتين فوق بعض؛ النبضة القديمة تختفي بالكامل قبل بدء النبضة الجديدة بـ `0.05s` على الأقل).
+* **قانون العربية الجريئة الضخمة أولاً (`Kinetic Arabic-First Focal Typography Law` — إلزامي):**
+  * السرد البصري الأساسي يعتمد على **كلمات عربية ضخمة، جريئة، ومتوهّجة (`76–108px`، من `1–4` كلمات ضاربة في كل نبضة)** عبر **`PerWordBlurText`** أو **`KineticTrackText`**.
+  * **ممنوع تماماً** إجبار فقرة ترجمة إنجليزية كاملة فوق كل نبضة أو حشر جمل صغيرة في سقف الشاشة!
+  * **ممنوع** الفجوات الميتة (`400–500px`) بين النص والعنصر المتحدث عنه — يُوضع النص **بجانب رأس الشخصية أو كتفها أو يدها مباشرة (`40–100px`)** ليكون جزءاً لا يتجزأ من التكوين البصري.
 * **الخطوط:**
-  * الإنجليزية بالأعلى: `Inter` Bold (`ltr`).
-  * العربية بالأسفل مباشرة: `IBM Plex Sans Arabic` Bold (`rtl`).
-  * الآيات القرآنية والأحاديث وبطاقات التفسير: `Amiri` Bold/Regular.
-* **القاعدة المعتمدة للربط بين الإنجليزي والعربي (معتمدة نهائياً):**
-  * **الإنجليزي جملة واحدة متصلة طبيعية (`LTR`)** فوق العربي بتتكمل بسلاسة كلمة بكلمة — **ممنوع تقطيع الإنجليزي لفتافيت منفصلة فوق كل كلمة عربية**.
-  * **العربي يتبني كلمة بكلمة من اليمين للشمال (`RTL`)** مباشرة تحت الإنجليزي، مع تمييز الكلمات المحورية بالذهبي `#F5D8A8` والنفي/التحذير بالشارة الحمراء `#D23434`.
-  * **ممنوع العمود الرأسي المرصوص كلمة تحت كلمة** (تم إلغاؤه نهائياً).
-* **قانون النص كجزء من المشهد (`Scene-Integrated Typography` — إلزامي):**
-  * **ممنوع** تثبيت النصوص في سقف الشاشة (`top: 280`) بمسافة `400–500px` بعيداً عن العناصر!
-  * **مسافة قريبة مباشرة (`40–100px`)** فوق أو بجانب أو تحت العنصر المتحدث عنه (مثلاً `top: 525–600` فوق الرأس/الأيقونة بدلاً من `top: 280`).
-  * **منع التكرار فوق اليافطات والأختام:** عندما يُكتب النص العربي داخل يافطة/تاج، تتبني اليافطة نفسها كلمة بكلمة مع زوم الكاميرا عليها، ويُكتفى بسطر إنجليزي رشيق فوق حافة اليافطة مباشرة بدون تكرار العربي في أعلى الشاشة.
-  * **دمج النص مباشرة مع الأيقونات والمقارنات والحوار:** كلمات المعادلات فوق/تحت الأيقونات مباشرة (مثل `مال` فوق الفلوس + `مقابل الزمن` فوق الساعة الرملية + `= ربا!` تحتهم)، المقارنات فوق وتحت كل أيقونة مع Reframing للكاميرا، والحوار فوق كل متكلم في جهته.
-  * **مع الانتقالات/الزوم الجانبي:** يُحفظ النص داخل حاوية مركزة على هدف الكاميرا (`left + width`) لمنع أي قصّ على حواف الشاشة عند الـ Push-In.
+  * النص العربي المحوري: `IBM Plex Sans Arabic` Bold (`rtl`) بحجم **`76–108px`**.
+  * الآيات القرآنية والأحاديث وبطاقات التفسير: `Amiri` Bold/Regular (بطاقة `QuranCard` كريمي دافئ نظيفة 100% بدون أي برواز أو خط أو مؤشر يد).
+  * الإنجليزية (اختيارية فقط عند الطلب الصريح): `Inter` Bold (`ltr`).
+* **الترجمة الثنائية الإنجليزية (`ConnectedBilingualBlock` — Opt-In / Legacy فقط):**
+  * **ليست إلزامية إطلاقاً.** تُستخدم **فقط** كخيار اختياري (`opt-in`) عندما يطلب المستخدم صراحةً ترجمة إنجليزية مصاحبة للفيديو. وعند استخدامها، تكون الإنجليزية جملة `LTR` متصلة طبيعية بدون تقطيعها لفتافيت، وبدون عمود رأسي مرصوص كلمة تحت كلمة.
+* **منع التكرار فوق اليافطات والوثائق والأختام:**
+  * عندما يُكتب النص العربي داخل يافطة/تاج أو وثيقة (`DocumentHighlightCard` / `PortraitQuoteSwapCard`)، يُركّز الزوم والتمييز عليها مباشرة بدون تكرار نفس النص فوقها في أعلى الشاشة.
 * **التنويع المكاني والإخراجي للنص (بدل الثبات في مكان واحد):**
-  1. **فوق الشخصية (Centered Above Hero):** السطر الثنائي المتصل قريباً فوق الرأس (`top: 525–600`).
+  1. **بجانب رأس/كتف/يد الشخصية (Primary Hero Side Punch):** **`1–4` كلمات عربية ضخمة متوهّجة (`76–108px`)** عبر `PerWordBlurText` ملاصقة مباشرة لمساحة الكادر المفتوحة حول الشخصية.
   2. **خلف الشخصية بالعمق (Behind Character Depth Layer):** نص ضخم بارز خلف كتف/ظهر الشخصية لإحساس سينمائي عميق.
-  3. **بجانب الشخصية (Editorial Side Callout):** عنوان إنجليزي مع خط ذهبي متدرج + الجملة العربية بجانب/فوق البطل أو العنصر لما يزيح يمين أو شمال.
-  4. **تقسيم الجملة مكانياً (Split-Clause Placement):** نص الجملة في جهة والنص الثاني/الرد في الجهة المقابلة (خصوصاً وقت المقارنات أو الحوار أو المعادلات البصرية).
-  5. **منتصف الشاشة فوق DoF Blur:** لإبراز القواعد الذهبية أو لحظات الصدمة.
+  3. **تقسيم النبضة مكانياً (Split-Clause Placement):** كلمة/عبارة في جهة والرد أو التباين في الجهة المقابلة (خصوصاً وقت المقارنات أو الحوار).
+  4. **منتصف الشاشة فوق Rack-Focus DoF Blur:** لإبراز القواعد الذهبية أو لحظات الصدمة عبر `RackFocusBackdrop` + `PerWordBlurText`.
+  5. **موضع آمن مع الزوم العنيف:** يُحفظ النص داخل حاوية متوافقة مع محور `CameraZoom` لمنع أي قصّ على حواف الشاشة.
 * **قاعدة Zero Overlap الصارمة:** ممنوع دخول أي شخصية أو عنصر فوق نص القراءة الأساسي في أي فريم (إلا في حالة النص الخلفي المقصود كـ Depth Layer خلف الكتفين مع الحفاظ على وضوح الكلمات).
 
 ---
 
-## 4. فيزياء الكاميرا والعالم المفتوح الـ 2D والانتقالات (قانون الكاميرا الحيّة)
-> **القانون الذهبي للسرعة:** لا سرعة خطفية (`0.25s`) ولا بطء ممل (`0.80s+`)، و**صفر تمايل عشوائي مستمر للكاميرا (`floatX/Y/Rot = 0` على الكاميرا)**. *(أما الشخصيات والعناصر الأساسية فتُعطى حركة عضوية حيّة ناعمة ومدروسة — تنفّس/طفو خفيف، ميل أو تكبير تفاعلي مع النبرات المنطوقة، وذرّات ضوء عائمة — وفق البند **7**).*
+## 4. فيزياء الكاميرا والتأطير الجريء والانتقالات (`Bold Fares Cinema Framing & Camera Law`)
+> **القانون الذهبي للسرعة والجرأة:** تأطير سينمائي قريب وحميمي، انتقالات whip خاطفة ومُشبعة بـ Directional Motion Blur حقيقي، و**صفر تمايل عشوائي مستمر للكاميرا (`floatX/Y/Rot = 0` على الكاميرا)**. *(أما الشخصيات والعناصر الأساسية فتُعطى حركة عضوية حيّة ناعمة ومدروسة — تنفّس خفيف، تأكيد مقياس/ميل تفاعلي مع النبرات، وتبديل وضعيات ونظرات — وفق البند **7**).*
 
-* **قانون العالم المفتوح الـ 2.5D/3D الحقيقي (`LivingCamera3D` — الكاميرا الرسمية الافتراضية للقناة):**
-  * **الكاميرا الافتراضية المعتمدة لجميع فيديوهات القناة** هي **`LivingCamera3D`** (مع `CameraPose = { x, y, scale }` وحساب Motion Blur تلقائي من سرعة `dx/dy` + سرعة `dScale * 260` مع تطبيع `fps / 60` لتطابق `30fps Draft` مع `60fps Master`):
-    * منظور CSS 3D حقيقي: **`perspective: 950px`**.
-    * **Optical Z-Dolly:** زوم بصري عميق محسوب من `pose.scale` (`perspective * (1 - 1 / max(0.55, pose.scale))`).
-    * **Velocity-Coupled 3D Banking:** ميلان ديناميكي ثلاثي الأبعاد مربوط بسرعة الحركة (**`rotateY ±9.5°`**, **`rotateX ±5.5°`**).
-    * **3D Z-Arc Transition Swoops:** قوس تراجع للعمق أثناء الانتقالات السريعة بين المحطات (حتى **`-230px`**).
-    * **Gentle Binocular 3D Orbit:** دوران تنفّسي خفيف مستمر (**`±2.6°` yaw / `±1.1°` pitch**) لإظهار فصل الطبقات (Parallax) حتى أثناء الزوم.
-    * **متغيرات العمق متعددة الطبقات (Multi-Plane Z-Depth CSS Variables):** النصوص `--cam-text-z: 42px` (يحافظ على عمق 3D واضح ويمنع أي قصّ لحروف اليمين أثناء إزاحة لقطات OTS)، العناصر الحرة `--cam-pop-z: 60px`، البطاقات `--cam-card-z: 75px`، الشخصيات عند `0px`، والنصوص الخلفية `--cam-behind-z: -195px`.
-    * *(تبقى `LivingCamera2D` و`OpenWorldCanvas` فقط للتوافق العكسي مع المشاريع القديمة.)*
-  * **ممنوع** رصّ كل المحطات على خط أفقي مسطح واحد (`y = 0`) بمسافات `2400px` فاضية!
-  * **مسافات قريبة متداخلة (`~1150–1550px`)** بحيث يدخل المشهد الجديد الكادر في نفس اللحظة التي يخرج فيها القديم (صفر فراغ أسود).
-  * **طبقة العمق `AmbientParallaxLayer` (`0.45x`) إلزامية** تحت العالم المفتوح (كرات إضاءة رملية ذهبية دافئة + شبكة نقاط `dot-grid` خافتة تتحرك بـ `0.45x` من إزاحة الكاميرا و`1 + (scale - 1) * 0.35` لإحساس ثلاثي الأبعاد شبيه بـ After Effects).
-* **قانون الكاميرا الحيّة (`Living Camera & Accent Push-Ins` — إلزامي):**
-  * **ممنوع** الزوم البطيء الميت (`1.00 → 1.16` على 10 ثواني) الذي يجعل الشاشة تبدو متجمدة!
-  * **حركة كاميرا مقصودة كل `2–3` ثواني:**
-    * **Accent Push-In (`1.22x–1.62x` خلال `0.40–0.55s`)** على الكلمات المحورية واليافطات والأيقونات.
-    * **Reframing** ناعم بين عناصر المشهد (يمين/شمال بين أيقونتين أو متكلمين).
-    * **Pull-Back** لـ Over-the-Shoulder والمقارنات الكاملة.
+* **قانون التأطير الجريء والهيمنة البصرية (`Bold Fares Cinema Framing` — إلزامي):**
+  * **الشخصية + النصوص الحركية معاً لا بد أن تحتل `70–88%` من مساحة الكادر.**
+  * **الشخصيات تُؤطَّر قريباً وحميمياً عمداً** (مقصوصة بشكل طبيعي عند منتصف الساق أو الخصر `mid-calf / waist`) — **ممنوع** تصغير الشخصية فقط لحشرها كاملة من الرأس إلى القدم داخل الكادر!
+  * يُدمج أسفل القصّات بسلاسة عند الحاجة عبر **`FeatheredCutout`** (`bottomFeatherPct = 22`) وهالة ضوئية متطابقة اللون **`SelfGlowWrapper`** (`SELF_GLOW_BLUR_PX = 50`).
+* **قانون هندسة الزوم والتأطير (`Zoom Framing Geometry Law` — إلزامي):**
+  * **NEVER** start a shot with a character already at `80–85%` screen height and zoom into their face (`130%` claustrophobic crop). Start comfortably wide (`30–45%` height) and push/pan into intimate framing (`60–75%` height).
+* **الكاميرا والزوم الجريء الافتراضي (`CameraZoom` + `CameraImpulseBumps` + `AxisWhipSwap`):**
+  * **زوم سينمائي جريء `1.5×–4.35×`** عبر **`CameraZoom`** (تشمل `SLAM_MEDIUM = 1.65`، `SLAM_DRAMATIC = 2.88`، وحتى **`ZOOM_EPIC_DOLLY = 4.35`** للـ Z-dolly التراكمي).
+  * **ممنوع** الزوم الخجول أو البطيء الميت (`1.00 → 1.16` أو حصر الزوم تحت `1.62x`).
+  * **حركة كاميرا مقصودة كل `2–3` ثواني:** `CameraZoom` جريء، هبوط ثقيل بدون ارتداد (`ZoomLanding` بـ `heavyEaseOut`)، ونبضات صدمة متزامنة مع الإيقاع **`CameraImpulseBumps`** (`8f @ 30fps` X-snap + blur).
+  * **سرعات Whip وMotion Blur اتجاهي حقيقي:**
+    * **`WHIP_SNAP_SEC = 0.36s`** (سويتشات خاطفة حاسمة).
+    * **`WHIP_CINEMATIC_SEC = 0.77s`** (`23f @ 30fps` — انتقالات سينمائية عريضة).
+    * **`DirectionalBlurFilter`** اتجاهي (`stdDeviation="x y"`) يصل حتى **`42px`** داخل **`AxisWhipSwap`** (وليس تغبيشاً عاماً ضعيفاً).
+* **خلفية نظيفة غير مزحومة (`CornerSpotlightBackdrop` — صفر ضوضاء بصرية):**
+  * الخلفية الافتراضية المعتمدة هي **`CornerSpotlightBackdrop`** النظيفة (`espresso` / `cream` / `crimson` / `charcoal` / `crimsonStudio` / `blue` / `white`) مع حركة إضاءة overscan-safe ناعمة.
+  * **ممنوع** فرض شبكات النقاط (`dot-grid`) أو الكرات المضيئة العائمة الصاخبة افتراضياً! (`AmbientParallaxLayer` و`LivingCamera3D` / `LivingCamera2D` / `OpenWorldCanvas` مُخفّضة إلى **Legacy / Opt-In فقط** عند الطلب الصريح).
 * **قاعدة الزوم المستمر الحيّ بدون انجراف (`Continuous Alive Zoom Creep — Zoom Only, Zero Drift`):**
-  * في لحظات الثبات/اللقطات الواسعة بين الحركات، تواصل الكاميرا تقريبًا ناعمًا مستمرًا (`~3.5%/ثانية`) فقط فوق الـ `Accent Push-Ins`، **وممنوع إضافة انجراف X/Y مستمر أثناء الثبات (`Zero Hold Drift`)**.
+  * في لحظات الثبات القصيرة بين الحركات، تواصل الكاميرا تقريبًا ناعمًا مستمرًا (`scale` فقط)، **وممنوع إضافة انجراف X/Y مستمر أثناء الثبات (`Zero Hold Drift`)**.
 * **المنحنيات المعتمدة:**
-  * انتقالات الكاميرا والمشاهد: `midSmooth = Easing.bezier(0.38, 0.0, 0.28, 1.0)`
-  * التنفّس الخفيف جداً قبل الـ Push-In: `gentleSin = Easing.inOut(Easing.sin)`
+  * الهبوط الثقيل بدون ارتداد: `heavyEaseOut = Easing.bezier(0.16, 1.0, 0.30, 1.0)`
+  * انتقالات الـ Whip الحادة: `whipExp = Easing.bezier(0.76, 0.0, 0.24, 1.0)`
+  * الانتقالات السلسة: `midSmooth = Easing.bezier(0.38, 0.0, 0.28, 1.0)`
+  * التنفّس الخفيف: `gentleSin = Easing.inOut(Easing.sin)`
   * تلاشي وظهور العناصر: `softOut = Easing.bezier(0.22, 0.08, 0.22, 1.0)`
-  * Spring للكلمات والأيقونات: `{ damping: 18, stiffness: 175, mass: 0.78 }` + مدة opacity `0.18s`.
-* **أرقام المدد والزوم المعتمدة:**
-  * **انتقالات العالم المفتوح (2D Diagonal/Vertical Glide بين المحطات):** **`0.50–0.58s`** (مع Motion Blur اتجاهي مربوط بسرعة الكاميرا `X + Y + Scale`، حد أقصى `7px`).
-  * **Accent Push-In داخل المحطة:** **`0.40–0.55s`** من `1.00–1.07x` إلى **`1.22x–1.62x`** (مع إبقاء الهدف كاملاً داخل الكادر بدون قصّ).
-  * **دخول البطل بظهره (`Over-the-Shoulder + DoF`):** **`0.55s`** (المشهد الحالي يصغر ويتراجع لليمين مع تغبيش خفيف، والبطل ينزلق بظهره في `screen-space` بوضوح كامل أسفل اليسار لعمق Parallax حقيقي).
-  * **الانتقال الدائري (`Circular Iris Wipe`):** **`0.58s`** — يُستخدم **فقط** لبطاقات الآيات والأحاديث وللتبديل بين الخلفية الإسبريسو الغامقة والكريمي الدافئة والعكس.
-  * **الوميض الضوئي السريع (`Light Flash Reveal`):** **`0.38s`**.
-* **الانتقالات الـ 7 المعتمدة في القناة:**
-  1. **كاميرا العالم المفتوح الـ 2.5D/3D (`LivingCamera3D` + `AmbientParallaxLayer`):** لوحة واحدة متصلة بدون أي فواصل عمودية أو `<AbsoluteFill>` منفصلة بين المشاهد داخل نفس الخلفية (تتحرك أفقياً ورأسياً وقطرياً وبالعمق `Z` بمسافات قريبة `~1150–1550px`).
-  2. **الانتقال الدائري (`Circular Iris Wipe`).**
-  3. **إدخال البطل بظهره مع ضبابية الخلفية (`Over-the-Shoulder + DoF`).**
-  4. **التصغير مع تجميع الأيقونات الحرة وعلامة المنع الحمراء (`🚫`)** ثم إزاحتها لليمين مع البطل من اليسار.
-  5. **انتقال الوميض الضوئي السريع (`Light Flash Reveal`):** ومضة إضاءة ناعمة أبيض/ذهبي لمدة `~0.35–0.40s` (المثبتة في المحرك: `0.38s`) مع مؤثر صوتي خفيف عند لحظات الكشف أو التحويل المفاجئ.
-  6. **عزل الخلفية بالضبابية (`Depth-of-Field Blur`):** تغبيش ناعم للخلفية لإبراز الجملة المحورية أو سحابة الكلام أو البطاقات الأفقية.
-  7. **قالب المحتوى العلمي (للفيديوهات العلمية):** خلفية ورقة أو مقال علمي مغبّش مع ظهور النص الرئيسي كلمة بكلمة بخط عريض في المنتصف.
-* **تقنيات مساعدة معتمدة:** سحابة التفكير الكرتونية، البطاقات الأفقية المتتالية بإطار ذهبي رقيق (لأقوال العلماء والنقاط المتعددة)، وتحويل الخلفية تحت نفس الشخصية.
+  * Spring للعناصر: `{ damping: 18, stiffness: 175, mass: 0.78 }`.
+* **أرقام المدد والفيزياء المعتمدة:**
+  * **`WHIP_SNAP_SEC = 0.36s`** | **`WHIP_CINEMATIC_SEC = 0.77s`** (`23f @ 30fps`) | **`AxisWhipSwap` blur max = `42px`**.
+  * **`ZOOM_EPIC_DOLLY = 4.35`** | **`SLAM_DRAMATIC = 2.88`** | **`SLAM_MEDIUM = 1.65`**.
+  * **`IMPULSE_BUMP_FRAMES_30 = 8`** (`~0.267s`) | **`RACK_FOCUS_BLUR_PX = 16`** (`>11×` DoF drop).
+  * **دخول البطل بظهره (`OverTheShoulderHero`):** **`OTS_SEC = 0.55s`**.
+  * **الانتقال الدائري (`CircularIrisWipe`):** **`IRIS_SEC = 0.58s`** — يُستخدم **فقط** لبطاقات الآيات والأحاديث وللتبديل بين الخلفية الإسبريسو الغامقة والكريمي الدافئة والعكس.
+  * **الوميض الضوئي السريع (`LightFlashReveal`):** **`FLASH_SEC = 0.38s`**.
+  * **التلاشي للأسود (`FadeToBlack`):** **`FADE_TO_BLACK_SEC = 0.733s`** (`22f @ 30fps`) أو **`FADE_TO_BLACK_FAST_SEC = 0.667s`** (`20f @ 30fps`).
+  * **المقاس الطيفي:** `SILHOUETTE_STROBE_SEC = 0.15s`.
+* **الانتقالات والتقنيات السينمائية المعتمدة (Fares Cinema Toolkit):**
+  1. **`CameraZoom` + `CameraImpulseBumps` + `ZoomLanding`:** تأطير قريب جريء (`1.5×–4.35×`) ونبضات إيقاعية حية.
+  2. **`AxisWhipSwap` + `DirectionalBlurFilter` (`42px`):** انتقالات X/Y حادة مشبعة بالضبابية الاتجاهية الحقيقية (مع خيار `flashCardColor`).
+  3. **`RadialZoomThroughCut`:** قطع انفجاري بالـ Radial Zoom-Blur نحو المشهد التالي.
+  4. **`PixelSlitPortalReveal` و`PixelMosaicWipe`:** فتح بوابات ضوئية وموزاييك بكسلات درامي.
+  5. **`SilhouetteMatchCut` و`VerticalCollapseWipe`:** قطع مطابقة بالسيليويت ومحو رأسي/منتصف نظيف.
+  6. **`RackFocusBackdrop` (`16px` DoF Bokeh):** عزل درامي للخلفية لإبراز النص العربي الضخم أو سحابة التفكير أو البطاقة الوثائقية.
+  7. **`CircularIrisWipe` و`OverTheShoulderHero` و`FadeToBlack`:** التحول الكريمي للقرآن، لقطة ما وراء الكتف، والخاتمة السينمائية.
+* **البطاقات الوثائقية والمجاز البصري المعتمد:** `ThoughtBubblePop`، `DocumentHighlightCard`، `PortraitQuoteSwapCard`، `HorizonStackReveal`، `FeatheredCutout`، `SelfGlowWrapper`.
 
 ---
 
@@ -141,16 +142,16 @@
   * **قاعدة قص السكتات الذكي بالـ `FFmpeg` (`Smart Silence Trimming`):** يُشغّل أوتوماتيكياً داخل `scripts/prepare_audio.py` قبل معادلة `-14.0 LUFS` واستخراج توقيتات Whisper: إزالة الصمت في البداية والنهاية بالكامل، وقص السكتات الداخلية الأطول من `0.35s` (تحت `-35 dB`) مع إبقاء `0.15s` كنَفس طبيعي للحفاظ على الوقفات الدرامية بدون تقطيع آلي (`stop_silence=0.15` في FFmpeg 8، مع خيار `--no-trim-silence` للتعطيل عند الحاجة فقط).
   * معادلة صوت المتحدث ليكون عالياً وواضحاً جداً **`-14.0 LUFS`** (`48000 Hz` Stereo).
   * **ممنوع إضافة أي موسيقى خلفية نهائياً.**
-  * مؤثرات صوتية عضوية ناعمة فقط من `C:\Users\hazoz\OneDrive\Desktop\Social Media\sound Effect\pro_sfx\` (`pro_whoosh_deep.wav`، `pro_air_swipe.wav`، `pro_wood_pop.wav`، `pro_cinema_boom.wav`، `pro_iris_organic.wav`، `pro_warm_chime.wav`) بمستوى خفيف متزن (`0.20–0.28`).
+  * مؤثرات صوتية عضوية ناعمة فقط من `C:\Users\hazoz\OneDrive\Desktop\Social Media\Fares Engine\sound Effect\pro_sfx\` (`pro_whoosh_deep.wav`، `pro_air_swipe.wav`، `pro_wood_pop.wav`، `pro_cinema_boom.wav`، `pro_iris_organic.wav`، `pro_warm_chime.wav`) بمستوى خفيف متزن (`0.20–0.28`).
 * **استخراج التوقيتات:** عبر `faster-whisper` محلياً من خلال `prepare_audio.py` (تمرير مصفوفة `numpy` 16kHz float32 مباشرة لتفادي خطأ PyAV على Python 3.14).
 * **المسارات الدائمة للمحرك والأدوات:**
-  * **مجلد القواعد والمحرك الدائم:** `C:\Users\hazoz\OneDrive\Desktop\Social Media\Rule and Engine My Style\`
-  * **محرك Remotion 4.0.242 الدائم:** `C:\Users\hazoz\OneDrive\Desktop\Social Media\Rule and Engine My Style\video-engine\`
-  * **دليل عمل الوكيل الإلزامي:** `C:\Users\hazoz\OneDrive\Desktop\Social Media\Rule and Engine My Style\AGENT_PRODUCTION_RULES.md`
-  * **وحدات المحرك المغلقة:** `Rule and Engine My Style\video-engine\src\engine\` (`tokens.ts`، `Typography.tsx`، `CameraAndTransitions.tsx` بما يشمل **`LivingCamera3D`** الافتراضية و`LivingCamera2D` و`AmbientParallaxLayer` و`OpenWorldCanvas`، `AudioLayer.tsx`، `index.ts`)
+  * **مجلد القواعد والمحرك الدائم:** `C:\Users\hazoz\OneDrive\Desktop\Social Media\Fares Engine\Rule and Engine My Style\`
+  * **محرك Remotion 4.0.242 الدائم:** `C:\Users\hazoz\OneDrive\Desktop\Social Media\Fares Engine\Rule and Engine My Style\video-engine\`
+  * **دليل عمل الوكيل الإلزامي:** `C:\Users\hazoz\OneDrive\Desktop\Social Media\Fares Engine\Rule and Engine My Style\AGENT_PRODUCTION_RULES.md`
+  * **وحدات المحرك المغلقة:** `Rule and Engine My Style\video-engine\src\engine\` (`tokens.ts`، `Typography.tsx`، `CameraAndTransitions.tsx`، `ForensicPrimitives.tsx`، `AudioLayer.tsx`، `index.ts`) — الأدوات الأساسية: `CornerSpotlightBackdrop`، `CameraZoom`، `AxisWhipSwap`، `DirectionalBlurFilter`، `RackFocusBackdrop`، `ZoomLanding`، `CameraImpulseBumps`، `CharacterPoseSwap`، `PerWordBlurText`، `QuranCard`، إلخ (مع بقاء `LivingCamera3D`/`ConnectedBilingualBlock`/`AmbientParallaxLayer` كـ legacy/opt-in فقط للتوافق العكسي).
   * **ملفات الفيديوهات:** `Rule and Engine My Style\video-engine\src\videos\`
-  * **سكربتات الأتمتة:** `Rule and Engine My Style\video-engine\scripts\` (`prepare_audio.py`، `cutout_png.py`، `measure_surface.py`، `sync_assets.py`، `render_video.ps1`)
-  * **مخرجات الفيديوهات النهائية:** `C:\Users\hazoz\OneDrive\Desktop\Social Media\my style videos\`
+  * **سكربتات الأتمتة:** `Rule and Engine My Style\video-engine\scripts\` (`prepare_audio.py`، `cutout_png.py`، `measure_surface.py`، `sync_assets.py`، `extract_camera_track.py`، `render_video.ps1`)
+  * **مخرجات الفيديوهات النهائية:** `C:\Users\hazoz\OneDrive\Desktop\Social Media\Fares Engine\my style videos\`
 * **الرندر على Windows:** تشغيل Remotion دائماً عبر `scripts\render_video.ps1` الذي يمرّر `--browser-executable="C:\Program Files\Google\Chrome\Application\chrome.exe"` لتفادي خطأ `MAX_PATH`.
 * **المراجعة الإلزامية قبل التسليم:** فحص فريمات QA (`still`) للأسطح والنصوص الحرجة (خاصة لقطات OTS المزاحة يميناً) أولاً، ثم مسار مراجعة سريع عبر **`30fps` + `-Draft` (`540×960`, `--scale=0.5 --crf=26`)** لاعتماد الإيقاع والعمق الـ 3D قبل الرندر النهائي **`1080×1920 @ 60fps` Master**، ومراجعة فريمات موزعة على كامل مدة الـ MP4 النهائي للتأكد من صفر قصّ أو تداخل قبل التسليم.
 
@@ -166,28 +167,30 @@
 
 ---
 
-## 7. قانون الإخراج البصري لحظة بلحظة والميتافور الحركي (`Beat-by-Beat Visual Directing & Motion-Graphics Metaphors Law — Anti-Lazy-Sticker Rule`)
+## 7. قانون السرد السينمائي الصافي لحظة بلحظة (`Pure Fares Cinema Storytelling Law` — Anti-Lazy-Sticker & Anti-Dashboard Rule)
 
-> **قاعدة جوهرية دائمة على مستوى القناة:** يُلزم تطبيق هذا القانون في كل مشهد من كل فيديو دون استثناء — الهدف هو **مشهد مُخرج سينمائياً وحيّ يعيش مع كل كلمة**، لا مجرد ملصقات ثابتة تتكبّر بالكاميرا.
+> **قاعدة جوهرية دائمة على مستوى القناة:** يُلزم تطبيق هذا القانون في كل مشهد من كل فيديو دون استثناء — الهدف هو **مشهد سينمائي صافي ومُخرج عاطفياً يعيش مع كل كلمة**، لا مجرد ملصقات ثابتة ولا لوحات تحكم (Dashboards).
 
 * **منع مشاهد «الستيكر الكسول» (`Zero "Lazy Noun-Sticker" Scenes — Anti-Template Law`):**
   * **ممنوع نهائياً** الركون إلى القالب المكرر الكسول: `[البطل على اليمين + أيقونة واحدة حرفية ثابتة على اليسار + نص فوقهم]` يبقى ثابتاً بلا تغيير لمدة `5–8` ثوانٍ بينما الكاميرا وحدها تعمل Zoom!
+* **قانون منع لقطات «البطل + نص فقط» (`Zero "Hero + Text Only" Shots Law` — إلزامي):**
+  * **NEVER** run more than `3 seconds` showing just a lone character standing in an empty void with floating words. Every `2–3 second` beat MUST introduce a concrete, distinct visual world, real prop, spatial contrast, or story object agreed upon in the Visual Storyboard.
 * **جدول إخراج الثانية بالثانية الإلزامي (`Mandatory Second-by-Second Director Beat Sheet — 1–2s Micro-Beats`):**
   * قبل توليد أي Assets أو كتابة أي سطر كود Remotion، يجب تقسيم **كل مشهد** إلى نبضات إخراجية دقيقة (**`1–2 second` micro-beats**).
   * كل نبضة (`Beat`) لا بد أن تقدّم **فعلاً بصرياً متعمداً**: حركة، أو تحوّلاً، أو مقارنة، أو سبباً ونتيجة، أو كشفاً (`reveal`) متزامناً بالضبط مع الكلمات المنطوقة.
   * **ممنوع** بقاء أي كادر أو تكوين ثابتاً بصرياً لأكثر من **`~2 seconds`** دون تقدّم بصري ذي معنى.
-* **الميتافور البصري والموشن جرافيكس التحريري بدلاً من الكليبارت الحرفي (`Visual Metaphors & Kinetic Motion Graphics Over Literal Clipart`):**
-  * عبّر عن **الفكرة والتباين العاطفي**، لا عن الأسماء الحرفية فقط.
-  * اجمع بين رسوم القصة المخصّصة والموشن جرافيكس التحريري المبرمج في Remotion، مثل:
-    * قوائم تحقق حيّة بعلامات متحركة **`✓`/`✗`**.
-    * كشف فقاعة الراحة مقابل المقياس الحقيقي بالتراجع الكاميراوي (`comfort-bubble vs. true-scale pull-back reveals`).
-    * عدّادات ومؤشرات قياس متحركة (`animated meters/gauges`).
-    * خطوط زمنية بصرية متعددة الخطوات (**`1 → 2 → 3`**).
-    * تحوّلات تباين المقياس (`scale-contrast morphs`).
-    * انزياح الستائر أو انفتاح الأبواب (`parting veils / opening doors`).
+* **السرد السينمائي الصافي بدلاً من ودجات الداشبورد (`Pure Fares Cinema Storytelling Law`):**
+  * عبّر عن **العاطفة والتباين الدرامي** عبر أدوات السينما النظيفة:
+    * **التأطير الحميمي للشخصيات (`70–88%` من الكادر، قصّ طبيعي عند منتصف الساق أو الخصر).**
+    * **تبديل الوضعيات واتجاهات النظر (`CharacterPoseSwap` + `flipX`).**
+    * **التايبوجرافي العربي الضخم الحركي (`PerWordBlurText` / `KineticTrackText` بحجم `76–108px`).**
+    * **تحوّلات الإضاءة الدرامية والسبوتلايت (`CornerSpotlightBackdrop`).**
+    * **عزل العمق البصري (`RackFocusBackdrop` بـ `16px` bokeh).**
+    * **الميتافور البصري النظيف** (`ThoughtBubblePop`، `DocumentHighlightCard`، `PortraitQuoteSwapCard`، `HorizonStackReveal`، `FeatheredCutout`، `SelfGlowWrapper`).
+  * **ممنوع نهائياً (BANNED):** أشرطة التقدّم (Dashboard progress bars)، الحلقات الدائرية للنسب المئوية (circular percentage rings)، العدّادات والمؤشرات الرقمية، الخطوط الزمنية بشكل HUD، قوائم التحقق الشركاتية، وودجات SaaS السفلية!
 * **حركة حيّة ناعمة ومدروسة على الشخصيات والعناصر (`Subtle Alive Motion on Characters & Props`):**
   * امنح الشخصيات والعناصر المفتاحية حركة عضوية منضبطة غير مزعجة (وليست تمايلاً عشوائياً):
-    * تنفّس / طفو خفيف مستمر (`gentle breathing/floating`).
+    * تنفّس / حضور خفيف مستمر (`gentle breathing`).
     * ميلان أو تأكيد مقياس تفاعلي خفيف عند النبرات والكلمات المحورية (`subtle reactive tilt/scale emphasis on spoken accents`).
-    * ذرّات/حبيبات ضوء محيطية عائمة (`ambient floating light motes`).
-  * الهدف أن تبدو المشاهد **مُخرجة وحيّة** لا كملصقات صلبة ملصوقة فوق الخلفية.
+    * تبديل حاد وواضح في النظرة أو الوضعية (`CharacterPoseSwap` + `flipX`) عند كل تحوّل درامي.
+  * الهدف أن تبدو المشاهد **مُخرجة سينمائياً وحيّة** لا كملصقات صلبة ولا كواجهات PowerPoint/SaaS.

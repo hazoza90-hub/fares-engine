@@ -14,6 +14,10 @@ const SFX_FILES: Record<SfxName, string> = {
   soft_pop: "pro_soft_pop.wav",
   card_slide: "pro_card_slide.wav",
   strobe_hit: "pro_strobe_hit.wav",
+  pixel_materialize: "pro_pixel_materialize.wav",
+  niqab_sub_boom: "niqab_sub_boom_short.wav",
+  niqab_sub_swell: "niqab_sub_swell_intro.wav",
+  niqab_sub_whoosh: "niqab_sub_whoosh_riser.wav",
 };
 
 // ============================================================================

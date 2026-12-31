@@ -80,6 +80,7 @@ export const VIDEO_WIDTH = 1080;
 export const VIDEO_HEIGHT = 1920;
 export const VIDEO_FPS = 60;
 
+/** @deprecated Legacy v1 open-world camera pan duration. Use CameraZoom / AxisWhipSwap / CornerSpotlightBackdrop instead. */
 export const PAN_SEC = 0.50;
 export const OTS_SEC = 0.55;
 export const IRIS_SEC = 0.58;
@@ -87,6 +88,7 @@ export const FLASH_SEC = 0.38;
 export const WORD_FADE_SEC = 0.16;
 export const WHIP_SEC = 0.36;
 export const SILHOUETTE_STROBE_SEC = 0.15;
+/** @deprecated Legacy v1 open-world camera blur cap. Use CameraZoom / AxisWhipSwap / CornerSpotlightBackdrop instead. */
 export const MAX_CAM_BLUR = 7;
 
 // ============================================================================
@@ -245,7 +247,11 @@ export type SfxName =
   | "heavy_slam"
   | "soft_pop"
   | "card_slide"
-  | "strobe_hit";
+  | "strobe_hit"
+  | "pixel_materialize"
+  | "niqab_sub_boom"
+  | "niqab_sub_swell"
+  | "niqab_sub_whoosh";
 
 export type SfxCue = {
   atSec: number;

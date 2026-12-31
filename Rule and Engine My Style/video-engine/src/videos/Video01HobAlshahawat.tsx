@@ -127,18 +127,21 @@ const SCHOLAR_CARDS: InfoCardItem[] = [
     titleEn: "Imam al-Tabari",
     meta: "310 AH",
     bodyAr: "جامع البيان في تأويل آي القرآن باللسان العربي المبين",
+    footerEn: "CLASSICAL TAFSIR TRADITION",
   },
   {
     titleAr: "الإمام ابن كثير",
     titleEn: "Imam Ibn Kathir",
     meta: "774 AH",
     bodyAr: "تفسير القرآن بالقرآن والسنة وأقوال السلف الصالح",
+    footerEn: "CLASSICAL TAFSIR TRADITION",
   },
   {
     titleAr: "الإمام القرطبي",
     titleEn: "Imam al-Qurtubi",
     meta: "671 AH",
     bodyAr: "الجامع لأحكام القرآن واستنباط الدلالات الشرعية واللغوية",
+    footerEn: "CLASSICAL TAFSIR TRADITION",
   },
 ];
 
